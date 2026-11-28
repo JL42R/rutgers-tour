@@ -4,6 +4,18 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-28
 
+### Public Turnstile key and production secret workflow prepared
+- Set the user-supplied public site key; frontend activation remains false. Managed
+  widget, Pages hostname and pre-clearance-off settings are recorded from the user.
+- Added account-pinned, disabled-first production inspection and hidden secret
+  helpers. Writes require current/latest paid-off, route/preview-off state, the
+  reviewed public guard, separate namespace and all 116 facts, before and afterward.
+  Existing HMAC stays installed; no staging secret or ledger is changed.
+- Validation: 1043/1043 tests, build and actual Chrome using the configured public
+  key with fake SDK/provider transport pass. Missing/wrong private secrets, unsafe
+  deployments and accidental public-key-as-secret input fail closed in regression
+  tests. No production deployment, paid requests, secret writes, push or merge.
+
 ### Public browser AI prepared after successful protected search
 - Carried our verified native-Worker redirect fixes, safe diagnostics and controlled
   test tooling into this existing isolated integration without merging branches.

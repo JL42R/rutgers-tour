@@ -54,7 +54,7 @@ test('releasing reviewed records filters unrelated drafts and preserves their ap
 test('frontend and paid staging switches remain disabled while the reviewed staging route is enabled', () => {
   assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
   assert.equal(HOSTED_GUIDE_CONFIG.endpoint, 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist');
-  assert.equal(HOSTED_GUIDE_CONFIG.publicAccess, true); assert.equal(HOSTED_GUIDE_CONFIG.turnstileSiteKey, null);
+  assert.equal(HOSTED_GUIDE_CONFIG.publicAccess, true); assert.equal(HOSTED_GUIDE_CONFIG.turnstileSiteKey, '0x4AAAAAAGXS6jAv0DS_GRS-');
   const config = json('worker/wrangler.staging.jsonc');
   assert.equal(config.vars.GUIDE_ENABLED, '0'); assert.equal(config.vars.GUIDE_ENABLE_WEB_SEARCH, '0');
   assert.equal(config.workers_dev, true); assert.equal(config.preview_urls, false); assert.equal(config.routes, undefined);

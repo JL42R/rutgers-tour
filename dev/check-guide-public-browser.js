@@ -51,14 +51,15 @@ const browserCode = `
 import {Dialogue} from './src/dialogue.js';
 import {createHostedHallwayQuestionProvider} from './src/guide-hallway-hosted.js';
 import release from './src/guide-browser-release.json';
+import {HOSTED_GUIDE_CONFIG} from './src/guide-hosted-config.js';
 window.browserCheck = (async () => {
   document.querySelectorAll('body > *').forEach(el=>{if(!['dialogue','app'].includes(el.id)&&el.tagName!=='SCRIPT')el.remove();});
   let n=0; const widgets=new Map();
   window.turnstile={render(host,options){const b=document.createElement('button');b.type='button';b.textContent='Verify test visitor';
+    if(options.sitekey!=='0x4AAAAAAGXS6jAv0DS_GRS-'||options.action!=='core-guide')throw new Error('Configured public widget mismatch');
     b.onclick=()=>options.callback('fake-browser-proof-'+(++n));host.appendChild(b);const frame=document.createElement('iframe');frame.title='Mock visitor check';host.appendChild(frame);widgets.set(n,b);return n;},remove(id){widgets.get(id)?.remove();}};
   const d=new Dialogue(); window.checkDialogue=d;
-  d.registerQuestionProvider('hallway-guide',createHostedHallwayQuestionProvider({enabled:true,publicAccess:true,turnstileSiteKey:'fake-browser-public-sitekey',
-    endpoint:'https://rutgers-core-guide.hhe7.workers.dev/guide-assist',release}));
+  d.registerQuestionProvider('hallway-guide',createHostedHallwayQuestionProvider({...HOSTED_GUIDE_CONFIG,enabled:true,release}));
   await d.start({id:'hallway-guide',name:'CORE Guide',dialogueFile:'/dialogue/hallway-guide.json'});
   async function ask(question,web){d.showAIQuestionForm();const form=d.choicesEl.firstElementChild;
     const input=form.querySelector('input[type=text]'),button=form.querySelector('button[type=submit]'),cancel=form.querySelector('button[type=button]');

@@ -172,6 +172,7 @@ test('public deployment config remains unrouted and disabled with reviewed model
   const config = JSON.parse(readFileSync(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8'));
   assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.routes, undefined);
   assert.equal(config.main, 'src/public-guide.js'); assert.equal(config.vars.GUIDE_PUBLIC_MODE, 'turnstile-v1');
+  assert.equal(config.account_id, 'e098ee5f6ce13cd7dc6ad6630c286a82');
   assert.equal(config.vars.GUIDE_ENABLED, '0'); assert.equal(config.vars.GUIDE_OPENAI_MODEL, 'gpt-5.4-mini-2026-03-17');
   assert.equal(config.vars.OPENAI_API_KEY, undefined); assert.equal(config.vars.GUIDE_ENABLE_WEB_SEARCH, '0');
   assert.equal(config.vars.GUIDE_TURNSTILE_SECRET_KEY, undefined); assert.equal(config.vars.GUIDE_CLIENT_HASH_SECRET, undefined);

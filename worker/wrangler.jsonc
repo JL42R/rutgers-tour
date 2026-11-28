@@ -1,5 +1,6 @@
 {
   "name": "rutgers-core-guide",
+  "account_id": "e098ee5f6ce13cd7dc6ad6630c286a82",
   "main": "src/public-guide.js",
   "compatibility_date": "2026-11-24",
   "workers_dev": false,

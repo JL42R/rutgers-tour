@@ -87,7 +87,10 @@ The client uses `credentials:'omit'`, sends no Authorization or Cookie header, p
 the public endpoint and maintains ID-only approved-topic context plus the existing
 opt-in public-question follow-up behavior. Live web information remains distinct
 from the 116 approved facts. Both source links and narrated text use the safe renderer.
-The UI stays **disabled** with a missing public site-key placeholder until reviewed.
+The UI stays **disabled**. The user's managed widget public site key is configured
+in the isolated worktree: `0x4AAAAAAGXS6jAv0DS_GRS-` (no square brackets).
+The user reports hostname `jl42r.github.io`, managed mode and pre-clearance off.
+The private secret remains with the user and has not been requested/read/installed.
 
 Public OPTIONS requires the Pages Origin, POST, and only Content-Type plus
 X-Guide-Turnstile. It returns 204 with the exact allow-origin and allow-headers;
@@ -119,10 +122,10 @@ search and SQLite restart checks pass. The existing large-bundle warning remains
 2. In the intended Cloudflare account `e098ee5f6ce13cd7dc6ad6630c286a82`, confirm the
    production name/hostname is available and has no login policy. Leave the existing
    staging Access application and `hhe7.workers.dev` account subdomain unchanged.
-3. Create a **managed Turnstile widget** restricted to `jl42r.github.io`. Put its
-   public site key in the isolated `src/guide-hosted-config.js` `turnstileSiteKey`
-   field, leaving `enabled:false`. The action is supplied by code as `core-guide`.
-   Do not use dummy testing keys for release.
+3. Widget setup is complete per the user: **Managed**, `jl42r.github.io`,
+   pre-clearance **Disabled**. The public site key is configured in the isolated
+   `src/guide-hosted-config.js`; `enabled:false` remains. The action is `core-guide`.
+   Its corresponding private secret is still required by server-side Siteverify.
 4. Only after deployment approval, deploy the production Worker **disabled and
    unrouted first**. Confirm the newly created GuideBudget SQLite namespace is
    separate from staging `729cba6777304894bc65bb6b73f26db0`. Use a dedicated
@@ -130,18 +133,49 @@ search and SQLite restart checks pass. The existing large-bundle warning remains
 
    ```powershell
    Set-Location C:\dev\rutgers-tour-ai-live\tmp\guide-launch-integration
+   $ErrorActionPreference = 'Stop'
    if ((git branch --show-current) -ne 'codex/ai-guide-launch-integration') { throw 'Wrong branch.' }
    $env:CLOUDFLARE_ACCOUNT_ID = 'e098ee5f6ce13cd7dc6ad6630c286a82'
    $env:WRANGLER_SEND_METRICS = 'false'
+   node dev/check-guide-cloudflare-production.js --check-config
+   if ($LASTEXITCODE -ne 0) { throw 'Local disabled baseline verification failed.' }
    & .\worker\node_modules\.bin\wrangler.cmd deploy --config worker/wrangler.jsonc --name rutgers-core-guide
    if ($LASTEXITCODE -ne 0) { throw 'Disabled production upload failed.' }
+   node dev/check-guide-cloudflare-production.js --inspect
+   if ($LASTEXITCODE -ne 0) { throw 'Disabled production verification failed; do not install secrets.' }
    ```
 
-5. With paid flags still `0`, install production-scoped **Worker secrets** in the
-   Cloudflare dashboard's encrypted secret fields: `OPENAI_API_KEY`, a new random
-   `GUIDE_CLIENT_HASH_SECRET` (at least 32 characters), and the widget's
-   `GUIDE_TURNSTILE_SECRET_KEY`. Never paste private values into chat, commands,
-   logs, repository files or `VITE_*` variables. Do not overwrite staging secrets.
+5. With paid flags still `0` and the route/previews off, use the prepared hidden
+   input helper in the same dedicated PowerShell window. These are external secret
+   writes for user execution after approval, not actions executed during preparation:
+
+   ```powershell
+   .\dev\guide-production-private-input.ps1 -Name OPENAI_API_KEY
+   .\dev\guide-production-private-input.ps1 -Name GUIDE_TURNSTILE_SECRET_KEY
+   .\dev\guide-production-private-input.ps1 -Name GUIDE_CLIENT_HASH_SECRET
+   node dev/check-guide-cloudflare-production.js --inspect
+   if ($LASTEXITCODE -ne 0) { throw 'Disabled production verification failed.' }
+   ```
+
+   The first two commands prompt with `Read-Host -AsSecureString`; enter only the
+   actual private value, never the public site key or brackets. HMAC is generated
+   privately from 32 random bytes; an existing HMAC is retained. Private input is
+   passed to a child process in a temporary environment variable and then Wrangler
+   stdin, never command arguments or files. The environment variable and BSTR are
+   cleared in `finally`; stdout/stderr from Wrangler are captured and not echoed.
+   No transcript, verbose HTTP log, screenshots of input or shell literals with
+   credentials. Clear the clipboard afterward if used. Never put secrets in chat,
+   Git or `VITE_*` variables. Staging secrets are not read or overwritten.
+
+   The underlying write is `wrangler secret put <NAME> --config worker/wrangler.jsonc
+   --name rutgers-core-guide`, pinned to the specified account. **Secret put deploys
+   a new Worker version.** The helper checks current/latest disabled/unrouted state,
+   namespace separation and 116 deployed facts before and after every write. It
+   rejects enabled flags, routing/previews, pending versions, plaintext credentials,
+   a staging target/namespace and the public site key used as private input.
+   Avoid concurrent dashboard/CLI configuration changes during these steps.
+   Secret writes do not edit Access, routing or the two paid flags.
+   [Cloudflare secret deployment behavior](https://developers.cloudflare.com/workers/configuration/secrets/).
    Confirm provider project/model/search access and monitor actual billed usage.
 6. Review the proposed public money/request caps. With approval, enable only the
    production workers.dev route while **both paid flags remain off**. Keep previews
@@ -163,6 +197,42 @@ production command above with the committed config (both flags `0`, route off).
 Disable the frontend switch and publish only after separate approval. Retain the
 same Worker name, class, object name, namespace, secrets and ledger. Staging rollback
 remains its own disabled staging configuration; never use its namespace as a public one.
+
+Exact backend rollback, from the integration worktree after separately authorized
+deployment (the repository config remains disabled/unrouted):
+
+```powershell
+$env:CLOUDFLARE_ACCOUNT_ID = 'e098ee5f6ce13cd7dc6ad6630c286a82'
+node dev/check-guide-cloudflare-production.js --check-config
+if ($LASTEXITCODE -ne 0) { throw 'Restore the reviewed disabled baseline before rollback; do not deploy modified enabled configuration.' }
+& .\worker\node_modules\.bin\wrangler.cmd deploy --config worker/wrangler.jsonc --name rutgers-core-guide
+if ($LASTEXITCODE -ne 0) { throw 'Rollback failed; retry only the disabled deployment.' }
+node dev/check-guide-cloudflare-production.js --inspect
+if ($LASTEXITCODE -ne 0) { throw 'Rollback verification failed.' }
+```
+
+Installing secrets leaves the entry guard `GUIDE_ENABLED !== '1'` returning 503
+before credentials, challenge validation or budget reservations. Web search is also
+off independently. The prepared commands cannot enable paid responses. After an
+authorized upload, production inspection must show all three **secret names only**,
+both flags `0`, route/previews `false`, the public guard, a separate namespace and
+116 matching facts. Until the Worker exists this inspection intentionally stops;
+it never creates or deploys a Worker as a side effect.
+Keep `worker/wrangler.jsonc` as the disabled/unrouted rollback baseline. Future
+activation must use a separate reviewed configuration; never enable this baseline
+in place. The local `--check-config` guard makes no remote request and refuses an
+enabled, rerouted or staging-bound configuration before deploy/rollback commands.
+
+Current preparation validation: **1016/1016 AI tests**, **1043/1043 integration
+tests**, both production builds, 52/52 approved-release and 64/64 draft gates,
+Worker dry-run, PowerShell syntax parsing and actual Chrome CORS/NPC checks using
+the configured site key with mocked Siteverify/provider transport pass. These
+checks cover missing/wrong private secrets, replay, budgets and safe errors;
+the actual private secret's validity remains untested until the user installs it
+and separately authorizes real edge acceptance. An anonymous read-only staging
+GET returned 302 to Access; administrative inspection confirmed its unchanged
+disabled version and all 116 facts. Production settings still return administrative
+404 (Worker not created). No private input, secret write or deployment was executed.
 
 Validation commands (offline/fake only):
 
