@@ -5,6 +5,7 @@ import {
 } from './guide-api-contract.js';
 
 export const LOCAL_GUIDE_ENDPOINT = 'http://127.0.0.1:4188/guide';
+export const LOCAL_GUIDE_LIVE_ENDPOINT = 'http://127.0.0.1:4189/guide';
 
 export const LOCAL_GUIDE_CATALOG = Object.freeze({
   topicIds: Object.freeze(['folded-machines', 'glass-gardens']),
@@ -66,7 +67,7 @@ function requestId() {
   return `local-${Date.now().toString(36)}-${fallbackRequestSequence.toString(36)}`;
 }
 
-function assertLoopbackEndpoint(endpoint) {
+function assertLoopbackEndpoint(endpoint, provider) {
   let url;
   try {
     url = new URL(endpoint);
@@ -74,7 +75,8 @@ function assertLoopbackEndpoint(endpoint) {
     throw new TypeError('The local guide endpoint is invalid.');
   }
   if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' ||
-      url.port !== '4188' || url.pathname !== '/guide' || url.search || url.hash ||
+      url.port !== (provider === 'openai' ? '4189' : '4188') ||
+      url.pathname !== '/guide' || url.search || url.hash ||
       url.username || url.password) {
     throw new TypeError('The guide preview accepts only the fixed loopback endpoint.');
   }
@@ -175,13 +177,19 @@ class LocalGuideClientError extends Error {
  * memory-only and contains canonical IDs, never questions or transcripts.
  */
 export function createLocalGuideSession(options = {}) {
-  const endpoint = assertLoopbackEndpoint(options.endpoint ?? LOCAL_GUIDE_ENDPOINT);
+  const provider = options.provider ?? 'mock';
+  if (!['mock', 'openai'].includes(provider)) {
+    throw new TypeError('The local guide provider is invalid.');
+  }
+  const endpoint = assertLoopbackEndpoint(options.endpoint ?? (
+    provider === 'openai' ? LOCAL_GUIDE_LIVE_ENDPOINT : LOCAL_GUIDE_ENDPOINT
+  ), provider);
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   const catalog = options.catalog ?? LOCAL_GUIDE_CATALOG;
   const requestTimeoutMs = Number.isInteger(options.requestTimeoutMs) &&
     options.requestTimeoutMs > 0 && options.requestTimeoutMs <= 30000
     ? options.requestTimeoutMs
-    : 4000;
+    : (provider === 'openai' ? 15000 : 4000);
   if (typeof fetchImpl !== 'function') {
     throw new TypeError('The local guide requires a fetch implementation.');
   }

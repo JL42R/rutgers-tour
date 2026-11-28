@@ -1,0 +1,690 @@
+{
+  "preparedAt": "2026-11-28",
+  "authorization": {
+    "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+    "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+    "reviewedAt": "2026-11-28"
+  },
+  "inspectedMain": "4b9ffab0c10e64b024be8e491f98ecc541e9126b",
+  "originalCandidates": 112,
+  "approvedOriginals": 109,
+  "deduplicated": 2,
+  "unresolved": 1,
+  "excludedForCredentialsOrPrivateData": 0,
+  "addedVerifiedRealFacts": 7,
+  "approvedReleaseFacts": 116,
+  "note": "All original draft files remain unchanged. No synthetic fixture was used as input. Source permission is user-confirmed; historical experiments were not independently reproduced.",
+  "decisions": [
+    {
+      "factId": "fact-ise-definition",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-definition",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-applications",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-applications",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-team-learning",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-team-learning",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-coursework",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-coursework",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-senior-design",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-senior-design",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-research-areas",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-research-areas",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-ai-research",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-ai-research",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-ise-office-address",
+      "decision": "approved",
+      "releaseFactId": "fact-ise-office-address",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-rutgers-founded",
+      "decision": "approved",
+      "releaseFactId": "fact-rutgers-founded",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-rutgers-locations",
+      "decision": "approved",
+      "releaseFactId": "fact-rutgers-locations",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-nb-flagship",
+      "decision": "approved",
+      "releaseFactId": "fact-nb-flagship",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-nb-campuses",
+      "decision": "approved",
+      "releaseFactId": "fact-nb-campuses",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-soe-history",
+      "decision": "approved",
+      "releaseFactId": "fact-soe-history",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-soe-ise-department",
+      "decision": "approved",
+      "releaseFactId": "fact-soe-ise-department",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-core-name-campus",
+      "decision": "approved",
+      "releaseFactId": "fact-core-name-campus",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-core-address",
+      "decision": "approved",
+      "releaseFactId": "fact-core-address",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-tour-environments",
+      "decision": "approved",
+      "releaseFactId": "fact-tour-environments",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-tour-controls",
+      "decision": "approved",
+      "releaseFactId": "fact-tour-controls",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-01",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-02",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-03",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-04",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-05",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-paint-crawler-2008-06",
+      "decision": "approved",
+      "releaseFactId": "fact-paint-crawler-2008-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-01",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-02",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-04",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-06",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "decision": "approved",
+      "releaseFactId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-01",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-02",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-03",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-04",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-05",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-06",
+      "decision": "approved",
+      "releaseFactId": "fact-revenue-maximization-cutting-2011-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-01",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-02",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-03",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-04",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-05",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-06",
+      "decision": "approved",
+      "releaseFactId": "fact-elbow-simulator-2012-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-01",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-02",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-03",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-04",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-05",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-06",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-07",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-07",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-08",
+      "decision": "approved",
+      "releaseFactId": "fact-mobile-beverage-serving-unit-2015-08",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-01",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-01",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-02",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-02",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-03",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-03",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-04",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-04",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-05",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-05",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-06",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-06",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-07",
+      "decision": "approved",
+      "releaseFactId": "fact-scaffold-writer-2015-07",
+      "reason": "User-authorized historical extraction; preserve year, proposal and source-reported performance qualifiers."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-start",
+      "decision": "deduplicated",
+      "retainedFactId": "fact-public-ezzat-fields",
+      "reason": "Prefer the corroborating public professional source over a repeated script introduction."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-printer",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-bambu-printer",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ams-intro",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-bambu-ams-intro",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-prototype",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-bambu-prototype",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-tradeoffs",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-bambu-tradeoffs",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ai",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-bambu-ai",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-sca-machine",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-sca-machine",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-sca-support",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-sca-support",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-sca-workflow",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-sca-workflow",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-sca-metrics",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-sca-metrics",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-printer",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-stratasys-printer",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-fdm",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-stratasys-fdm",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-material",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-stratasys-material",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-supports",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-stratasys-supports",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-tradeoffs",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-stratasys-tradeoffs",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-machine",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-ultimaker-machine",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-dual",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-ultimaker-dual",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-materials-main",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-ultimaker-materials-main",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-postprocess-time",
+      "decision": "approved",
+      "releaseFactId": "fact-script-johnny-ultimaker-postprocess-time",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-start",
+      "decision": "deduplicated",
+      "retainedFactId": "fact-public-max-powers-role",
+      "reason": "Prefer the corroborating public professional source over a repeated script introduction."
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-intro",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-tennis-intro",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-mech",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-tennis-mech",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-challenge",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-tennis-challenge",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-metrics",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-tennis-metrics",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-intro",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-golf-intro",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-rake",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-golf-rake",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-drive",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-golf-drive",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-sensors",
+      "decision": "unresolved",
+      "reason": "The current script implies underwater sensor use, while the historical prototype report explicitly limits its ultrasonic sensors. Do not assume these are identical builds or operationally submerged sensors."
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-path",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-golf-path",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-2-ise-metrics",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-2-ise-metrics",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-start",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-start",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-background",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-background",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-concept",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-concept",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-process",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-process",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-heating",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-heating",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-alignment",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-alignment",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-room116-project-3-measure",
+      "decision": "approved",
+      "releaseFactId": "fact-script-room116-project-3-measure",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-ergonomics",
+      "decision": "approved",
+      "releaseFactId": "fact-script-vishan-ergonomics-ergonomics",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-human-factors",
+      "decision": "approved",
+      "releaseFactId": "fact-script-vishan-ergonomics-human-factors",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-eye-limits",
+      "decision": "approved",
+      "releaseFactId": "fact-script-vishan-ergonomics-eye-limits",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-test-improvement",
+      "decision": "approved",
+      "releaseFactId": "fact-script-vishan-ergonomics-test-improvement",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-automation-equipment",
+      "decision": "approved",
+      "releaseFactId": "fact-public-automation-equipment",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-automation-capstones",
+      "decision": "approved",
+      "releaseFactId": "fact-public-automation-capstones",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-energy-equipment",
+      "decision": "approved",
+      "releaseFactId": "fact-public-energy-equipment",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-human-machine-equipment",
+      "decision": "approved",
+      "releaseFactId": "fact-public-human-machine-equipment",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-manufacturing-processing",
+      "decision": "approved",
+      "releaseFactId": "fact-public-manufacturing-processing",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-manufacturing-research",
+      "decision": "approved",
+      "releaseFactId": "fact-public-manufacturing-research",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-quality-reliability",
+      "decision": "approved",
+      "releaseFactId": "fact-public-quality-reliability",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-max-powers-role",
+      "decision": "approved",
+      "releaseFactId": "fact-public-max-powers-role",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-elsayed-fields",
+      "decision": "approved",
+      "releaseFactId": "fact-public-elsayed-fields",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-ezzat-fields",
+      "decision": "approved",
+      "releaseFactId": "fact-public-ezzat-fields",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-engineering-ten-majors",
+      "decision": "approved",
+      "releaseFactId": "fact-public-engineering-ten-majors",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    },
+    {
+      "factId": "fact-public-engineering-introduction",
+      "decision": "approved",
+      "releaseFactId": "fact-public-engineering-introduction",
+      "reason": "User-authorized source-grounded factual summary; no operating permission inferred."
+    }
+  ]
+}

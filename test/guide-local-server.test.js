@@ -285,7 +285,7 @@ test('localhost bridge: adapter timeout aborts the delayed fake transport', fini
   } }, async (app, base) => {
     const response = await call(base);
     assert.equal(response.status, 503);
-    assert.equal(response.body.error.code, 'provider_unavailable');
+    assert.equal(response.body.error.code, 'provider_timeout');
     assert.equal(signal.aborted, true);
   });
 });

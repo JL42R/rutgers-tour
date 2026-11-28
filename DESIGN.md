@@ -5,6 +5,42 @@ This document records the final stack decisions and architecture for the project
 
 ---
 
+## AI publication preparation authorization — 2026-11-28
+
+The user confirmed prior faculty/department/team content approvals and authorized
+minimal shared UI integration on an isolated latest-main worktree. The approved
+116-fact release includes the real Room 116 folding machine; synthetic fixtures
+remain separate. See `docs/GUIDE_PUBLICATION_AUTHORIZATION.md`. Existing scripted
+NPCs, three environments, geometry/navigation and progress rules stay intact.
+Cloudflare preparation remains disabled; paid requests, pushing, merging and
+public deployment still require explicit authorization.
+
+## AI preparation authorization — 2026-11-24
+
+The user authorized continued work on an opt-in conversational mode, Responses
+web-search preparation, and the minimum Cloudflare Worker integration, with no
+public deployment, paid requests, push or merge. Existing canonical mode remains
+the default; generated prose requires a separate evidence check and falls back
+to canonical text. Approved-only loading and canonical routing remain mandatory.
+All 59 real-source proposals are draft/unloaded. See `docs/GUIDE_NEXT_STAGE.md`.
+This authorizes preparation without asserting content or release approval.
+
+## Local AI runtime increment — 2026-11-17
+
+The following browser increment adds an explicit development-only `guideLive=1`
+connection from the existing hallway Guide to port 4189, with fictional-test/real
+OpenAI disclosure. Mock mode remains on 4188. Fake provider HTTP verifies both
+modes; no paid request or production activation is included. An eight-fact public
+Rutgers shortlist remains draft-only, unapproved and unloaded.
+
+The user authorized an isolated, configurable server-side OpenAI runtime and an
+explicit local Node opt-in on a separate loopback port (4189). The existing mock
+remains the default on 4188. The runtime preserves approved-only retrieval, canonical
+answers/routes and the existing frontend. Verification uses injected fake HTTP only;
+no credential, paid request, public backend or deployment is introduced. Hosted
+backend/model selection and live testing remain separate decisions. See
+`docs/GUIDE_RUNTIME.md` for configuration, finite development limits and remaining work.
+
 ## Scope and implementation addendum — 2026-10-30
 
 The current deliverable contains exactly CORE Hallway (`hallway`), 3D Printing Room (`printing-room`) and Project Studio / Room 116 (`project-studio`). Machine Shop and Computer Lab are excluded for this cohort; their earlier plans/research are retained for future groups. This addendum supersedes earlier four/five-zone planning without changing the stack or coordinate system.

@@ -37,12 +37,15 @@ test('local connector: actual main guard never imports or registers in productio
   assert.ok(start > 0 && end > start);
   const guard = main.slice(start, end).replace('import.meta.env.DEV', 'IS_DEV')
     .replace("import('./guide-hallway-local.js')", 'loadConnector()');
-  for (const [IS_DEV, search, expected] of [[false, flags, 0], [true, '', 0],
-    [true, '?guideMock=1', 0], [true, '?guideBackend=local', 0], [true, flags, 1]]) {
+  const live = '?guideLive=1&guideBackend=local';
+  for (const [IS_DEV, search, expected, hostname = '127.0.0.1'] of [[false, flags, 0], [true, '', 0],
+    [true, '?guideMock=1', 0], [true, '?guideBackend=local', 0], [true, flags, 1],
+    [false, live, 0], [true, live, 1], [true, live, 0, 'remote.example.test'],
+    [true, live + '&guideMock=1', 0], [true, live + '&guideLive=1', 0]]) {
     let imports = 0, disclosures = 0;
     const registrations = [];
     vm.runInNewContext(guard, {
-      IS_DEV, URLSearchParams, window: { location: { search } }, console: { warn() {} },
+      IS_DEV, HOSTED_GUIDE_CONFIG: { enabled: false }, URLSearchParams, document: {}, window: { location: { search, hostname } }, console: { warn() {} },
       dialogue: { registerQuestionProvider: (...args) => registrations.push(args) },
       loadConnector: () => {
         imports++;
@@ -55,6 +58,12 @@ test('local connector: actual main guard never imports or registers in productio
     assert.equal(disclosures, expected);
     if (expected) assert.equal(registrations[0][0], 'hallway-guide');
   }
+  let conflictingImports = 0;
+  vm.runInNewContext(guard, { IS_DEV: true, HOSTED_GUIDE_CONFIG: { enabled: true }, URLSearchParams,
+    document: {}, window: { location: { search: flags, hostname: '127.0.0.1' } }, console: { warn() {} },
+    dialogue: { registerQuestionProvider() { assert.fail('Hosted provider must not be replaced.'); } },
+    loadConnector() { conflictingImports++; } }, { timeout: 500 });
+  assert.equal(conflictingImports, 0);
   // The automatic welcome must still forbid the question provider; other options (e.g. initialWelcome, PR #82) may follow.
   assert.match(main, /dialogue\.start\(hallwayGuide, \{ allowQuestionProvider: false(?:, [^}]*)? \}\)/);
 });

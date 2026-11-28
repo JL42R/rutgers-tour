@@ -1,0 +1,125 @@
+import { GUIDE_API_SCHEMA_VERSION, validateGuideResponse } from './guide-api-contract.js';
+import { officialRutgersUrl } from './guide-web-result.js';
+
+const emptyContext = () => ({ topicIds: [], specialistNpcIds: [], destinationZoneIds: [] });
+const unavailable = () => ({ kind: 'client_error', answerText: 'The Guide is unavailable. Please try again later or use the scripted guides.' });
+const publicFollowUps = new Set(['tell me more', 'tell me more about that', 'explain that more simply']);
+function untilAbort(promise, signal) {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(new Error('Guide request cancelled.'));
+    signal.addEventListener('abort', abort, { once: true });
+    if (signal.aborted) abort();
+    Promise.resolve(promise).then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+  });
+}
+
+export function safeGuideSourceUrl(value) {
+  if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f]/.test(value)) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+      (url.hostname === 'rutgers.edu' || url.hostname.endsWith('.rutgers.edu') || url.hostname === 'github.com' || url.hostname === 'patents.google.com') ? url.href : null;
+  } catch { return null; }
+}
+
+/** Trusted build configuration only. The shared tour does not import/activate this yet. */
+export function createHostedGuideClient({ enabled = false, endpoint, release, fetchImpl = globalThis.fetch,
+  pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false } = {}) {
+  let url;
+  try { url = new URL(endpoint); } catch { if (enabled) throw new TypeError('Invalid Guide endpoint.'); }
+  const allowedTransport = url && ((url.protocol === 'https:' && !url.port && pageOrigin === 'https://jl42r.github.io') ||
+    (development === true && pageOrigin === 'http://127.0.0.1:4179' && url.origin === 'http://127.0.0.1:4189'));
+  if (enabled && (!release?.catalog || release.catalog.knowledgeVersions?.length !== 1 ||
+      release.catalog.knowledgeVersions[0] !== release.knowledgeVersion || !release.sources ||
+      !url || url.pathname !== '/guide-assist' || url.search || url.hash || url.username || url.password || !allowedTransport)) {
+    throw new TypeError('Invalid Guide activation configuration.');
+  }
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000 || typeof fetchImpl !== 'function') throw new TypeError('Invalid Guide transport.');
+  let context = emptyContext();
+  let publicQuestion = null;
+  let active;
+  let sequence = 0;
+  const cancel = () => { active?.abort(); active = null; };
+  return Object.freeze({
+    cancel,
+    reset() { cancel(); context = emptyContext(); publicQuestion = null; },
+    async ask(question, { webConsent = false } = {}) {
+      cancel();
+      if (!enabled) return { kind: 'disabled', answerText: 'The AI Guide is awaiting activation. Please use the scripted tour guides.' };
+      if (typeof question !== 'string' || !question.trim() || question.length > 300 || typeof webConsent !== 'boolean') return unavailable();
+      const publicFollowUp = publicQuestion && publicFollowUps.has(question.toLowerCase().replace(/[?.!]+$/g, '').trim());
+      const submittedQuestion = publicFollowUp ? `${publicQuestion} — ${question}` : question;
+      if (submittedQuestion.length > 300) return { kind: 'client_error', answerText: 'Please include the public topic in a shorter question.' };
+      const controller = new AbortController(); active = controller;
+      const requestId = `hosted-${++sequence}`;
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await untilAbort(fetchImpl(url.href, { method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+          body: JSON.stringify({ request: { schemaVersion: GUIDE_API_SCHEMA_VERSION, requestId, question: submittedQuestion, temporaryContext: context }, webConsent }) }), controller.signal);
+        // Limit streaming bytes; never trust Content-Length alone.
+        const reader = response.body?.getReader();
+        if (!reader) throw new Error();
+        let total = 0; const chunks = [];
+        try {
+          while (true) {
+            const { done, value } = await untilAbort(reader.read(), controller.signal); if (done) break;
+            total += value.byteLength; if (total > 16384) throw new Error(); chunks.push(value);
+          }
+        } catch { void reader.cancel().catch(() => {}); throw new Error(); }
+        finally { reader.releaseLock(); }
+        if (active !== controller || controller.signal.aborted) return { kind: 'cancelled' };
+        const bytes = new Uint8Array(total); let offset = 0;
+        for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+        const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        if (value.kind === 'live_web') {
+          if (!response.ok || !['answered', 'consent_required', 'disabled', 'not_needed', 'unsupported', 'unavailable'].includes(value.status) ||
+              typeof value.answerText !== 'string' || value.answerText.length > 1600 || !Array.isArray(value.citations) ||
+              (value.status === 'answered' ? value.citations.length < 1 || value.citations.length > 6 ||
+                value.citations.some(c => !officialRutgersUrl(c.url) || typeof c.title !== 'string' || !c.title.trim() || c.title.length > 160)
+                : value.citations.length !== 0)) throw new Error();
+          // Live web answers never create approved context IDs or update the catalog.
+          if (value.status === 'answered') { context = emptyContext(); if (!publicFollowUp) publicQuestion = question; }
+          return value;
+        }
+        if (value.kind !== 'approved_local' || value.response?.requestId !== requestId ||
+            !validateGuideResponse(value.response, { catalog: release.catalog }).valid) {
+          context = emptyContext(); throw new Error();
+        }
+        if (!response.ok) return unavailable();
+        const answer = value.response;
+        if (answer.outcome === 'answered') { publicQuestion = null; context = {
+          topicIds: answer.topicId ? [answer.topicId] : [],
+          specialistNpcIds: answer.specialistNpcId ? [answer.specialistNpcId] : [],
+          destinationZoneIds: answer.destinationZoneId ? [answer.destinationZoneId] : []
+        }; }
+        return value;
+      } catch { return active !== controller ? { kind: 'cancelled' } : unavailable(); }
+      finally { clearTimeout(timer); if (active === controller) active = null; }
+    }
+  });
+}
+
+export function renderApprovedGuideResult(container, envelope, release, documentRef = document) {
+  if (!validateGuideResponse(envelope, { catalog: release.catalog }).valid) throw new TypeError('Invalid approved Guide result.');
+  const label = documentRef.createElement('p'); label.textContent = envelope.outcome === 'answered' ? 'Approved local tour knowledge' : 'Local Guide response';
+  const answer = documentRef.createElement('p'); answer.textContent = envelope.answerText;
+  const list = documentRef.createElement('ul');
+  for (const sourceId of new Set(envelope.factReferences.map(ref => ref.sourceId))) {
+    const source = release.sources[sourceId]; if (!source) throw new TypeError('Missing released source.');
+    const item = documentRef.createElement('li'); const href = safeGuideSourceUrl(source.reference);
+    const text = `${source.title} — ${source.location}`;
+    if (href) {
+      const link = documentRef.createElement('a'); link.textContent = text; link.href = href;
+      link.target = '_blank'; link.rel = 'noopener noreferrer'; item.appendChild(link);
+    } else item.textContent = text;
+    list.appendChild(item);
+  }
+  const directions = [];
+  if (envelope.canonicalDirections) {
+    const route = documentRef.createElement('p');
+    route.textContent = envelope.canonicalDirections;
+    directions.push(route);
+  }
+  container.replaceChildren(label, answer, list, ...directions);
+}

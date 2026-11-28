@@ -1,0 +1,1132 @@
+{
+  "preparedAt": "2026-11-28",
+  "reference": "origin/main",
+  "commit": "4b9ffab0c10e64b024be8e491f98ecc541e9126b",
+  "status": "review_required",
+  "note": "Exact script evidence only. No AI content approval, exhibit validation or permission is inferred.",
+  "dialogues": [
+    {
+      "path": "public/dialogue/hallway-guide.json",
+      "npcId": "hallway-guide",
+      "name": "CORE Guide",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "cf2889cb6d9cf8101609f6a5b23b4289a762f43c77755ed2b7829c7f19bf5a78",
+          "opening": "Welcome to the Rutgers CORE Building! I'm here to help you explore the spaces our Industrial & Systems Engineering students use to learn, design,"
+        },
+        {
+          "id": "controls",
+          "textSha256": "7f983a704ee19b82799985a0c62da3b3ac409d3eb27f90be480d59ef276b3405",
+          "opening": "Use WASD or your arrow keys to move, your mouse to look around, and E to talk to guides. The tracker in the corner shows who you've met and which"
+        },
+        {
+          "id": "where_to_start",
+          "textSha256": "01cba8d99e6704b84e586f1a8e402590e69f36afc28bd889a7a040de66390cca",
+          "opening": "I recommend starting with the 3D Printing Room, where you can see how students turn their designs into real objects. But feel free to explore whe"
+        },
+        {
+          "id": "goodbye",
+          "textSha256": "edbc810116e505889045aa23e9c5ff4494f5a201e2f2ddf8dddd5254be299ffe",
+          "opening": "Enjoy exploring Rutgers CORE! Feel free to come back if you need a reminder of how the tour works."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/johnny-bambu.json",
+      "npcId": "johnny_bambu",
+      "name": "Dr. Ahmed Aziz Ezzat",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "617ac3b89987da7672b7da645bc0699c45325a7cd7e5e18f37a7f3a166a5ee2f",
+          "opening": "Hi! I'm Dr. Ahmed Aziz Ezzat, an Industrial and Systems Engineering professor here at Rutgers. My work brings together data science, AI, and engi"
+        },
+        {
+          "id": "challenge",
+          "textSha256": "6bad56a4e00373a8cd0d8e8d3fbd4c67fa5cbcbb0434f54c923d4deb966bd432",
+          "opening": "Let me ask you something: if you could turn an idea into a physical part, how would you know whether the process was actually working well?"
+        },
+        {
+          "id": "research",
+          "textSha256": "26c935844f06deaed0a07a9d24422155e3c1c1e7aa7572a4cd5098d91ab800f2",
+          "opening": "I work on data-driven problems involving forecasting, quality, and reliability, including energy and industrial systems. The interesting part is "
+        },
+        {
+          "id": "reliability",
+          "textSha256": "22687b17b8582ce66512b2bc85a802588e89968c88cba78e74c343fd5fa461aa",
+          "opening": "Reliability asks whether a system performs as expected over time. Even a sophisticated machine is only useful if you can depend on its results."
+        },
+        {
+          "id": "printer",
+          "textSha256": "83d1df98c07ca0ad2c1dd760b899b7876577c756238e892a13a620296d2391f0",
+          "opening": "This is the Bambu Lab X1E. It takes a digital design and builds a physical object one layer at a time using filament."
+        },
+        {
+          "id": "measure_intro",
+          "textSha256": "35f2575c843fa23d1525cccae84a76ab9e0ac7f9ee93ef34fa252f5007630852",
+          "opening": "Good question. You could track how often a print succeeds, how long it takes, and how much material it uses. One successful print doesn't tell th"
+        },
+        {
+          "id": "prototype",
+          "textSha256": "24f6bd241f7b83265afc277efdb93aec2d5e0fe15919412628e462d3d8775334",
+          "opening": "A prototype lets you test an idea before committing to a final design. Sometimes the most useful result is discovering what needs to change."
+        },
+        {
+          "id": "ams_intro",
+          "textSha256": "b8f0087200f903c4ff52a36ddaf37b86296ba820267af28150459e39e60b2d6c",
+          "opening": "The X1E can work with an Automatic Material System, or AMS. It manages loaded filament spools and can switch between compatible filaments during "
+        },
+        {
+          "id": "ams",
+          "textSha256": "37c27be8e8ac6118c96e2a2f42c25cd31c404c7465bb67417b9660b7168acf26",
+          "opening": "It gives designers more flexibility with colors and compatible materials. But remember: more options also mean more decisions about settings, cos"
+        },
+        {
+          "id": "ise",
+          "textSha256": "b6083774a17908e4e338d6a6d6a591d6a3c95c9fe631bfc1cff2e00d92ea4513",
+          "opening": "ISE students don't just ask, 'Can we make the part?' They also ask, 'Can we make it consistently, efficiently, and with less waste?'"
+        },
+        {
+          "id": "optimization",
+          "textSha256": "e26d4d13f0f48140aaeb9e964dac72c2046e6c85f02289069d2d05c067c00f65",
+          "opening": "Suppose two print settings produce acceptable parts, but one is faster and the other uses less material. Which would you choose? It depends on wh"
+        },
+        {
+          "id": "tradeoffs",
+          "textSha256": "4b692c2a2471102b84aed060b83f12de9895aa555b099efba718b75b3801070f",
+          "opening": "That's an engineering tradeoff. You could compare print time, material cost, quality, and the chance of failure before choosing a process."
+        },
+        {
+          "id": "metrics",
+          "textSha256": "84ef2cf4275a37b42bce1060102e69034004bb5d30d483f6a64a937a7b940175",
+          "opening": "I would start with data: print time, material consumption, dimensional accuracy, and failure rate. Once you measure a process, you can start to i"
+        },
+        {
+          "id": "failure",
+          "textSha256": "b8f734c27e9d1e9565f1eeb626fa416e5c8a7d8e8df3599ed8c8a22d359f1d92",
+          "opening": "A failed print is information, not just wasted material. Look for patterns: was there a setting change, a material issue, or something else worth"
+        },
+        {
+          "id": "variation",
+          "textSha256": "9ac24ecfbbf712460d7cfa226bd9a266377671c4e4000892824cf11b21e7159e",
+          "opening": "Two prints made from the same design may not be identical. Engineers study that variation to understand whether the process is stable and what af"
+        },
+        {
+          "id": "ai",
+          "textSha256": "12ff9da0fe1c15ee913115953ded50d3473c67a7c90186e5b8faff10d37fbbb3",
+          "opening": "With enough useful data, AI and statistical models may help identify patterns or flag possible failures. But a model still needs good measurement"
+        },
+        {
+          "id": "judgment",
+          "textSha256": "ff0900dca0d96e115c7e4159a30e3b096fc0a2a9d43f57ccb494bfbb66d08b2a",
+          "opening": "Exactly. Data gives you evidence; engineering helps you ask the right question and decide what to do with the answer. Don't stop at the first res"
+        },
+        {
+          "id": "student",
+          "textSha256": "0584306909af65e4f2a7a7a975b67366dfa81572e7ab7fa79a2f0eed288614a4",
+          "opening": "A student might print a bracket, test its fit, revise the CAD design, and repeat. Then they could compare each version for quality, time, and mat"
+        },
+        {
+          "id": "closing",
+          "textSha256": "94967c13510d7156065d6f6759d6ecfd2b47027b6f3550af22b666347612e738",
+          "opening": "Here's my challenge to you: don't just admire a machine because it works. Ask how you'd measure its performance, why it sometimes fails, and what"
+        },
+        {
+          "id": "finish",
+          "textSha256": "8c9a2cb0cee7f735e09e5aab3cf84a28f9609adb17b50e2d1f50dad445a8c64c",
+          "opening": "Keep asking those questions wherever you go in the lab. That's how we turn an interesting technology into a better engineering system. Enjoy expl"
+        },
+        {
+          "id": "bye",
+          "textSha256": "3e86cd65fc0c58bf45a937e82d0b558cd76b03ce9067181b384f81b418c20861",
+          "opening": "Of course! Feel free to come back if another question comes to mind. Enjoy exploring the room."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/johnny-sca.json",
+      "npcId": "johnny_sca",
+      "name": "Rhea Sridhar",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "e5fbc1c40c81d9596547f67b15f683eaa1662cd4237fcc120ba4c14cef9dd701",
+          "opening": "Hi! I'm Rhea Sridhar, an Industrial and Systems Engineering student at Rutgers. I love figuring out how to make processes work better."
+        },
+        {
+          "id": "background",
+          "textSha256": "bdde0013c9b6646e1b0be10a18c4e15e4ee59dcef9d95eb3ef20676f4633becc",
+          "opening": "I've worked on manufacturing and operations projects, especially improving workflows. I like talking to people who use a process before deciding "
+        },
+        {
+          "id": "people",
+          "textSha256": "4b075fd737f50f410d3fb0acc23b4b0eefccfd58faff258e7eae1bc9629c3558",
+          "opening": "They usually notice the small problems that numbers alone can miss. Combining their experience with data gives you a much better picture."
+        },
+        {
+          "id": "hook",
+          "textSha256": "b3f839d580a9684f1d830f8f945ae03d99c0fa137af091d49647f40bf2326285",
+          "opening": "Here's something people don't always expect: a part isn't necessarily finished when the 3D printer stops. Sometimes there's still material to rem"
+        },
+        {
+          "id": "machine",
+          "textSha256": "b5dbf5ae403fa4e63fd8b6d2736991857f3468c44521fa1b958874e7f98b1d99",
+          "opening": "This is the SCA-1200HT, a Support Cleaning Apparatus. It helps remove compatible soluble support material from certain 3D-printed parts."
+        },
+        {
+          "id": "support",
+          "textSha256": "7249667d51691e3ef000e76c3fd49a8c43b58325cc9eff330c8287b6b63beb7e",
+          "opening": "Think of supports as temporary scaffolding. They hold up parts of a shape during printing, but they're not meant to stay on the finished piece."
+        },
+        {
+          "id": "process",
+          "textSha256": "18bfe5fd5af892c9a412a48c9ae0a9d6c5dc9dc070ca8ecec5d21d2ace154048",
+          "opening": "For compatible materials, the SCA circulates a heated cleaning solution around the printed part to dissolve its soluble supports. It's a post-pro"
+        },
+        {
+          "id": "manual",
+          "textSha256": "7db654b29443cda3846164a3529f3ce9ec6d2b749250caf28e216777f7f257b0",
+          "opening": "Some supports are tucked inside openings or around delicate features. Dissolving compatible supports can be more practical than trying to reach e"
+        },
+        {
+          "id": "compatibility",
+          "textSha256": "7ea3c1bd0336a8171a35234329c335c594f145bca77a37fb9a8c437c7f63a60c",
+          "opening": "The process has to match the printed part and support material. Engineers follow the equipment's approved settings so the support is removed with"
+        },
+        {
+          "id": "workflow",
+          "textSha256": "6deff088a765aa7df7a5a3802d836d37c9eec9aebde94469ac8ccfc3d553d50d",
+          "opening": "I like looking at the whole process: design, print, clean, inspect, and then use the part. Every step affects how long the finished product takes"
+        },
+        {
+          "id": "bottleneck",
+          "textSha256": "42feb5d9a3e3bc9fc1cb4916bedacc7b6e9dcd6bb0eb96c304938ccad2338aaf",
+          "opening": "Definitely. Imagine prints are ready quickly, but cleaned parts keep piling up. Making the printer faster wouldn't solve the delay after it."
+        },
+        {
+          "id": "improve",
+          "textSha256": "deff993d2474f6fd2484ec4e91f7123e296365adae5eb91ac5134606faacbc80",
+          "opening": "I'd first learn where the time goes and which steps can safely be organized better. Then I'd test a change and see if the overall workflow actual"
+        },
+        {
+          "id": "metrics",
+          "textSha256": "3071942f561da191ac721c3349a528a92ec46264619de8f3b9538921eaf64e02",
+          "opening": "You could compare turnaround time, time spent waiting, how often parts need rework, and how many usable parts finish the whole process."
+        },
+        {
+          "id": "quality",
+          "textSha256": "4bde3a8de21f16ecebde4bf9e48edc5f09d64d9d9462f2d6cf1ce51b1344fde8",
+          "opening": "A part that looks finished isn't always ready to use. You still need to check for leftover support, damage, and whether it meets the design's req"
+        },
+        {
+          "id": "troubleshoot",
+          "textSha256": "7227ed39d469db5d80bf0f39acd8fa512db4fcb7ce7aedf85b159c17d86b2583",
+          "opening": "I'd look for patterns before jumping to a fix. Is the issue tied to part geometry, material compatibility, waiting time, or how the workflow is o"
+        },
+        {
+          "id": "ise",
+          "textSha256": "f15962b90b0345f8e26ff88cd051666ff1eaaeaf66ea82ccd8ecd6d7cf536101",
+          "opening": "That's why I like ISE: we don't just focus on one machine. We look at people, equipment, quality, and timing together to improve the whole system"
+        },
+        {
+          "id": "internship",
+          "textSha256": "6b99fa26db10b0061ff8838dbb435f0e5a76552e58b393a48fe6f6ba347728e8",
+          "opening": "In my manufacturing and operations internships, I've learned that understanding the people doing the work is just as important as measuring perfo"
+        },
+        {
+          "id": "connection",
+          "textSha256": "9476b756a0142c3dd2f6be9c2cddbede200364512fe89197d57a7cb616c11b53",
+          "opening": "Here, the same thinking means understanding both printing and cleaning before changing either step. A local fix only helps if it improves the fin"
+        },
+        {
+          "id": "wrap",
+          "textSha256": "f8a3d9b81a0d3cc14987ceb6f9d4c506a20e52e609cb5385ff18e497af213412",
+          "opening": "The SCA is a great reminder that manufacturing isn't only about making something. It's also about finishing it reliably and getting it ready for "
+        },
+        {
+          "id": "questions",
+          "textSha256": "1c8955577288c1eb91e1b912436ada5c96946f48643280c8d95a879d603592a7",
+          "opening": "Of course! There's always another angle to explore. Which part are you curious about?"
+        },
+        {
+          "id": "closing",
+          "textSha256": "f4d3c98e11203c0c61dbacfa884353cbba01f91a3cc640bb0b2b14e82e91e3f5",
+          "opening": "I hope this gave you a different way to look at the process! Sometimes the biggest improvements happen in the steps people barely notice. Enjoy e"
+        },
+        {
+          "id": "bye",
+          "textSha256": "3fad1f6f59bf4db03b8d1f91f75946a8f1e8b98a33e5a1635a2f9520d071d8e6",
+          "opening": "Of course! Have fun exploring the room, and feel free to come back with more questions."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/johnny-stratasys.json",
+      "npcId": "johnny_stratasys",
+      "name": "Johnny Lago",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "09b4202848ba2701e82bf4bee8adc008c5a93b409e935148ab183c3eb1b30225",
+          "opening": "Hi! I'm Johnny Lago, an Industrial and Systems Engineering student at Rutgers. I love getting hands-on and finding out how things actually work."
+        },
+        {
+          "id": "curiosity",
+          "textSha256": "2417c8d3304d90bca9aafcc38b2add0dafde813e849b60b85101280bfd2499fb",
+          "opening": "For me, the best part is trying something new. You can learn a lot from a design that doesn't work the first time!"
+        },
+        {
+          "id": "ise_intro",
+          "textSha256": "d437a55bf531bc58c84997afe257d7b2196d7e43768430dbc4bd370f573db5c1",
+          "opening": "ISE isn't just equations and schedules. We also look at how real processes perform, where they struggle, and what we can do better."
+        },
+        {
+          "id": "printer",
+          "textSha256": "5ca8575943c504e977e2a39ec5530739dcd31f0ddaf6074864a564ed280ad4fc",
+          "opening": "This is the Stratasys uPrint SE / SE Plus, an FDM 3D printer. It builds physical parts one layer at a time from heated plastic."
+        },
+        {
+          "id": "fdm",
+          "textSha256": "b11be8f9f204c742de62ca7bdb66d36198dc0645b876d9f03777123a59e2da91",
+          "opening": "FDM stands for Fused Deposition Modeling. The printer deposits thin paths of thermoplastic, building each new layer on the last."
+        },
+        {
+          "id": "material",
+          "textSha256": "04b8ffc6a6871f2c7c11193ef3807ee5cc10104bb2712ff2276d9be88f8161d4",
+          "opening": "This system uses ABSplus model material, which can be useful for durable prototypes. The material matters because a part has to do more than look"
+        },
+        {
+          "id": "example",
+          "textSha256": "6fdaa03524ae16d77dc5d99021af12b62be768930169507c07bffe63a478b296",
+          "opening": "Imagine designing a bracket in CAD. It looks perfect on screen, but when you print it, you discover the holes don't quite line up."
+        },
+        {
+          "id": "functional",
+          "textSha256": "ff8158549acb9eaf394bf746c114f1f40e6af7f328cac0d0fd6235fbb5f0c3bb",
+          "opening": "A functional prototype lets you check things like fit and handling before committing to a final design. It's a way to test an idea in the real wo"
+        },
+        {
+          "id": "iteration",
+          "textSha256": "6329543fd8023762f2556ae3a9aa2255d095dfb53e6d096cb8081f4371e2acfc",
+          "opening": "I'd change the design, print another version, and test again. That cycle of building, learning, and improving is what makes this exciting."
+        },
+        {
+          "id": "supports",
+          "textSha256": "d9c03fa73bec8f7a12809db154a24ed17cd62f773a5d0568cbbc1a76e61f0f47",
+          "opening": "Some designs have overhangs or spaces that can't be printed in midair. The printer can add temporary support material while the part is being mad"
+        },
+        {
+          "id": "cleaning",
+          "textSha256": "1fd10c05f7dab072f7114bc5a4baffedef87c4588ea842fe3397ed6941f467f8",
+          "opening": "Compatible soluble supports can be removed in a separate cleaning process. There's a support-cleaning machine elsewhere in this room if you want "
+        },
+        {
+          "id": "tradeoffs",
+          "textSha256": "6a92bf45567db35a24422439cf4a44013c60bdb48c32c68a7e6c8411307c69cb",
+          "opening": "A complicated shape may be possible to print, but it can take more time, material, and cleanup. Engineers have to weigh those tradeoffs."
+        },
+        {
+          "id": "workflow",
+          "textSha256": "923525028850f1076cae8f18a07a90974f53160013d8f11009dd3b818e2b73ee",
+          "opening": "That's a good reminder that manufacturing doesn't end when the printer stops. Removing supports and checking the finished part are steps in the p"
+        },
+        {
+          "id": "design",
+          "textSha256": "17255389838a4f31a6ca9b0812befb832b4b50750ee935d60109aeda891ca8aa",
+          "opening": "For ISE students, it's a chance to connect design with manufacturing. We can test whether a part works and whether the whole process is efficient"
+        },
+        {
+          "id": "metrics",
+          "textSha256": "42bfbe4f13d93e0b64ec5ecfae689f64ed9b123d40beaaea37560fa03b463dd0",
+          "opening": "I'd look at build time, material used, fit, failed prints, and how often the process needs rework. Then I'd ask what we could change and test nex"
+        },
+        {
+          "id": "failures",
+          "textSha256": "6d5208179da4785e55585fd435cf9b585928ee1568ea36e973be7d78f8d4a075",
+          "opening": "A failed print isn't just a setback. It's information: maybe the settings, geometry, support, or material choice needs another look."
+        },
+        {
+          "id": "takeaway",
+          "textSha256": "8643c6ed610b81face5d769f6b8de0b567473b5f1cf3ae85e26bee26e3779cda",
+          "opening": "Here's what I'd remember: you don't really know how good a design is until you try it. Be curious, test your ideas, and keep improving them."
+        },
+        {
+          "id": "ise_wrap",
+          "textSha256": "73866de00a51b373562e645f814710e4db9c2ab12371ca63bf840799063e9974",
+          "opening": "That's the ISE mindset I like: understand the system, ask better questions, and keep looking for ways to make it work better."
+        },
+        {
+          "id": "finish",
+          "textSha256": "219126e6f96ae4093041f62923feb47f37735ad1dc2ffee2df8d4ffca1aaf21d",
+          "opening": "Thanks for stopping by! Feel free to explore the printers in any order. If you're curious about post-processing, look for the support-cleaning ma"
+        },
+        {
+          "id": "early_exit",
+          "textSha256": "4a8d811b1c6601706683e8a12208a5f45421914616ee6b6f622943d86b4503df",
+          "opening": "Of course! Enjoy looking around, and come back if you want to keep talking about the uPrint."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/johnny-ultimaker.json",
+      "npcId": "johnny_ultimaker",
+      "name": "Hamza Eskombaji",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "2f2d73497fa043a82fa290408c36562d13ecf9d617976c58eb69b6c10c361e86",
+          "opening": "Hi! I’m Hamza Eskombaji, an Industrial and Systems Engineering student at Rutgers. I also served as president of the Saudi Student Association."
+        },
+        {
+          "id": "saudi_association",
+          "textSha256": "d75d715fc652303f6d02412296ad9a17ab381d057fb951ea5b9ae36d8fa31602",
+          "opening": "It’s a student organization that brings people together through community and campus events. Being involved helped me connect with students outsi"
+        },
+        {
+          "id": "student_leadership",
+          "textSha256": "12109f3c362d6c07d88a18d8f25ae4cd728a0f92065cb7d2114dd4417146fc74",
+          "opening": "In both settings, communication and organization matter. It’s important to understand what people need and coordinate the resources to make thing"
+        },
+        {
+          "id": "intro",
+          "textSha256": "54cb1d18ddf4ee6d75d0e87f5954933ada3fda80591cceb533b4901a16b54d31",
+          "opening": "Good to meet you! Here’s the UltiMaker S-Series printer. It’s a useful example of how manufacturing choices depend on what you need to produce."
+        },
+        {
+          "id": "machine",
+          "textSha256": "5a0c6d862e01be87a7558b3b9183f5a89505245e9e1a4ea11cc41ec9a8ca6fa3",
+          "opening": "This printer builds parts layer by layer from a digital design. Its dual-extrusion setup lets it use two compatible print materials or material r"
+        },
+        {
+          "id": "dual",
+          "textSha256": "e020016e9dd2fbafdc6de6046bc6de9c5a44b4e14e23a7e1db92de652544ddf2",
+          "opening": "Dual extrusion means there are two print cores. For example, one can print the actual part while the other prints compatible temporary support ma"
+        },
+        {
+          "id": "supports",
+          "textSha256": "daf424f34a0427f32b2018aa6d3ce38cb5d1789e7259b39ffd8aa3a33f510aab",
+          "opening": "Supports act like temporary scaffolding beneath difficult overhangs or shapes. They help the part print successfully and are removed afterward."
+        },
+        {
+          "id": "removal",
+          "textSha256": "0db7ae1231ff8f1a3cbcb2824552bf36e455a6a07a2fefb4771e06bf224cfb5e",
+          "opening": "It depends on the material and print setup. Some supports are removed by hand; certain compatible soluble supports can be dissolved during post-p"
+        },
+        {
+          "id": "cleaner",
+          "textSha256": "23a00a41800328db2b52a25447a285b573f25c3d59fe43c1e8d71dd55eaa758e",
+          "opening": "There’s a support-cleaning apparatus elsewhere in this room that illustrates that finishing step. You can explore it whenever you want—there’s no"
+        },
+        {
+          "id": "materials_main",
+          "textSha256": "21dc2cdd615cbefd1e7716efbe83f1c5ee5b01f95e517f818f5ceb6a3230942f",
+          "opening": "Choosing materials is not just about what looks good. Strength, flexibility, print time, and the shape of the part all affect the decision."
+        },
+        {
+          "id": "material_tradeoffs",
+          "textSha256": "67bc508bbad286eed34a88762162c524a66f7b363d397ad3661855ccacd5049b",
+          "opening": "Start with what the part must do. Then compare compatible materials based on the properties you need and the limits of the printing process."
+        },
+        {
+          "id": "air_main",
+          "textSha256": "259be7e670a7b69062903aa012120815701bf0ee5db695a464ac1473ebb9dd55",
+          "opening": "This setup also includes an Air Manager. It helps enclose the printing area and filter air while the printer runs."
+        },
+        {
+          "id": "air_detail",
+          "textSha256": "3123ed06cd3d7104eb6fcda8daad091eb9a8841c763f03776b2be1e46bdbeb64",
+          "opening": "A more controlled printing environment and filtration can be useful for managing the process. Specific conditions still depend on the material an"
+        },
+        {
+          "id": "ise_main",
+          "textSha256": "bcac213711762aecc23f1a95f597a6478834e967061365f4b5fcba4695fb625e",
+          "opening": "Here’s where ISE comes in. If several teams need prints, you have to think about available machines, material use, scheduling, and turnaround tim"
+        },
+        {
+          "id": "scheduling",
+          "textSha256": "8d84e726d4e81c023dad6d7062dae0910385648628d6da8cda9e31dca5c7881f",
+          "opening": "You’d look at job durations, deadlines, machine availability, and which materials each job needs. Then you can plan an order that makes sense."
+        },
+        {
+          "id": "bottleneck",
+          "textSha256": "acd549d13731d21536acf844acd77adc4bff40b65fa6f3558cca3bc6f5b54b41",
+          "opening": "Definitely. A machine might be available, but the correct material, a print core, or post-processing capacity could still hold up the next job."
+        },
+        {
+          "id": "postprocess_time",
+          "textSha256": "6ab3b87f9a10e523c27452df07cefa086af0c07642cd67004a27fb91b11ac269",
+          "opening": "Because the total job isn’t finished when printing stops. If support removal takes time, that affects the actual turnaround and what can start ne"
+        },
+        {
+          "id": "planning",
+          "textSha256": "3b809b790523f93eec7cde74af164e2dbc700cb1141af9ab45f290a7fc628801",
+          "opening": "It’s one more constraint to consider. Production planning is about managing practical requirements together, not optimizing just one number."
+        },
+        {
+          "id": "example_main",
+          "textSha256": "52aea5d93df88d7205ad7a92be17c623c75ff4eb5f1bc142383e8f2182adcbca",
+          "opening": "Suppose two student teams need different parts by tomorrow. Even with a capable printer, deciding what to print first becomes a planning problem."
+        },
+        {
+          "id": "priority",
+          "textSha256": "91918d7fe56a170b09930a84579ab127b82447e5824af736b06d4f954f46b66b",
+          "opening": "I’d compare deadlines, estimated print times, required materials, and any finishing steps. Then I’d choose a schedule that meets the most importa"
+        },
+        {
+          "id": "metrics",
+          "textSha256": "ed90cb671d35a8bdbd39e6d07968bc96c5b4f599aba0a4f6c71d51481226144c",
+          "opening": "You could track turnaround time, missed deadlines, reprints, and how often the printer is busy. Those measurements help show where changes would "
+        },
+        {
+          "id": "improve",
+          "textSha256": "4b920de84761c57e6f43524c207cd434c6e4e9f4ee60f10eb3c8454145cde07d",
+          "opening": "Maybe group compatible jobs, prepare materials earlier, or adjust the schedule to reduce delays. The right improvement depends on the constraints"
+        },
+        {
+          "id": "wrap",
+          "textSha256": "042e48d254058b182c116a181224b95b794056f25430a3cfbd18490287089242",
+          "opening": "That’s why I find ISE useful here: a printer makes the part, but planning helps the entire workflow run effectively. Thanks for stopping by!"
+        },
+        {
+          "id": "finish",
+          "textSha256": "78814f720ad0145369420c513df939909b69d6b99b5ae96fbaa5cb63de2e01e3",
+          "opening": "Glad I could explain it! Feel free to explore the other equipment in whatever order interests you."
+        },
+        {
+          "id": "bye",
+          "textSha256": "07426bd9d6e18026b6b4f6eb6aec69d0c5fbae25b3d1051c128ed064091e22ae",
+          "opening": "No problem! Enjoy looking around, and feel free to come back if you have questions."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/johnny_bambu.json",
+      "npcId": "johnny_bambu",
+      "name": "Johnny",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "05636d8490a63e369f416f4935d5f82549136309b15cbe6c57d2d2e9c44d1a4a",
+          "opening": "Hey! This is our Bambu Lab X1E with the AMS. Students use this for projects, including Senior Design."
+        },
+        {
+          "id": "main2",
+          "textSha256": "5f9090da9b612662d35fd94cb9ffc523abb9f14ba227018b79ec129017595df6",
+          "opening": "It's great when you want to turn a CAD design into a real part. That makes it really useful for prototypes and project ideas."
+        },
+        {
+          "id": "main3",
+          "textSha256": "c96051358a1423b3f71ab9c8649bb609d0f76d970824067f53413e467f400645",
+          "opening": "The X1E can work with many standard and engineering materials. That gives students options depending on what their design needs."
+        },
+        {
+          "id": "main4",
+          "textSha256": "516bb0d76a7617de2e781881c1fc31c17c65b89bdacb1c4d0006d1fc72c13fdb",
+          "opening": "The big idea is being able to design, print, test, and improve. You can learn a lot once your design becomes a physical object."
+        },
+        {
+          "id": "main5",
+          "textSha256": "8201a773d429e1898aac8edf752b6aa8959a81346af6fb3e23c71c97ae7730f4",
+          "opening": "That's the Bambu Lab X1E! Ask me anything else, or check out the other machines."
+        },
+        {
+          "id": "ams",
+          "textSha256": "cf5935a2be00292a1eb33a879939f938fd9f6e36168b069bc3cf4d394541c047",
+          "opening": "AMS stands for Automatic Material System. It can automatically manage different filament spools for the printer."
+        },
+        {
+          "id": "ams_switching",
+          "textSha256": "708ac65a74c8c9c077464252cc23eacc4321891c42beea8f84e234f5a06b0ce3",
+          "opening": "Exactly! That can make multi-material or multi-color printing easier. The system handles switching between the loaded filaments."
+        },
+        {
+          "id": "student_projects",
+          "textSha256": "bc7c03efcbf13ab48b6c5cd5d5b156ccf1e75182c882ecdcb2156a91ea2f9c9d",
+          "opening": "It could be a prototype, enclosure, bracket, or project component. The exact part really depends on what they're designing."
+        },
+        {
+          "id": "materials",
+          "textSha256": "5d8764a676bd332fc3ea2fbaff24f5142d805846c07ccf224e7b072922921e2a",
+          "opening": "Different materials can behave differently in strength and flexibility. Engineers choose materials based on what the part needs to do."
+        },
+        {
+          "id": "senior_design",
+          "textSha256": "89140d0428327054c0f807e21edac98f1a0e07d3ee2e6bd1553d3af5d538ada1",
+          "opening": "Senior Design teams often need to turn ideas into real prototypes. Printing lets them test a design instead of only seeing it on-screen."
+        },
+        {
+          "id": "prototype",
+          "textSha256": "6cff601dd5562640fdffd15bd114955da9e6554c76373fbf14b2c5e5dd91d2c8",
+          "opening": "Think of a prototype as a test version of your design. You build it, find problems, improve it, and try again."
+        },
+        {
+          "id": "iteration",
+          "textSha256": "def506061f091508f8a541272cf69b4d44a7316267f155efcdfd45a13499631e",
+          "opening": "Exactly! That repeated improvement is called iteration. It's a really important part of engineering design."
+        },
+        {
+          "id": "bye",
+          "textSha256": "2c60ab283ea1de232501c384d61d702a50cbac308e3c8666e494ca55cc041a4c",
+          "opening": "Sounds good! Feel free to keep looking around. Come back if you want to learn more."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/mohsen_jafari.json",
+      "name": "Mohsen Jafari",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "f8d0325876595bda6d1202531e8637878924b1ae6b745ef3274858874960e112",
+          "opening": "Hello, I'm Dr. Mohsen Jafari, chair of the ISE department and your professor for Senior Design"
+        },
+        {
+          "id": "topic1",
+          "textSha256": "f2bb1d292bad9b8586dc75392fc9fa6c2c219fe978eb7673e00879cb7ec0309f",
+          "opening": "You're getting an A!"
+        },
+        {
+          "id": "bye",
+          "textSha256": "2b687db6298b629d3bcb482f16aa774a55eb5ae768407b8fba9982387b6c6f81",
+          "opening": "Goodbye."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/printing-room-guide.json",
+      "name": "Printing Room Guide",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "6f7c3a93972e26c5663698103810ee672d26bb399573dd68fd6fd65c9e0254ef",
+          "opening": "Welcome! What would you like to know about this room?"
+        },
+        {
+          "id": "about",
+          "textSha256": "4f6a51b19c8af5dba3d8751faee7a6183c0e401bdbe5939413c22946a2522497",
+          "opening": "[CONTENT NEEDED: describe what students use the printing room for.]"
+        },
+        {
+          "id": "equipment",
+          "textSha256": "67ce38bd64ce56ab06b2eb868925a772f55b8d820fd4f4242c9f3e0f0f309075",
+          "opening": "[CONTENT NEEDED: list the equipment in the printing room.]"
+        },
+        {
+          "id": "projects",
+          "textSha256": "c91322e1d0828a1f3ac684de598a23e8199606f9b313cab2c6850098a3d4bb4c",
+          "opening": "[CONTENT NEEDED: describe what students make in the printing room.]"
+        },
+        {
+          "id": "safety",
+          "textSha256": "7592edbce09835e0864264e88f2741fdc173b2bcf44344566742636b504008d7",
+          "opening": "[CONTENT NEEDED: provide verified safety rules for the printing room.]"
+        },
+        {
+          "id": "bye",
+          "textSha256": "d933c4e17d0b5855023c40afaec367cb897842320a3fb9a471c0788a6fc865ce",
+          "opening": "Enjoy exploring!"
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-1.json",
+      "npcId": "room116-project-1",
+      "name": "Room 116 Project 1",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "07224aa099fff587e9e4d98798338754095478dd878f9671af4c49a680342e35",
+          "opening": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!"
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-2.json",
+      "npcId": "room116-project-2",
+      "name": "Max Powers",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "d606df7b41c8f0c1888abe64d98d8ddb1bc6549a546c9c91d8b8712bc11e8923",
+          "opening": "Hey! I'm Max Powers, the Lab Facilities Specialist for Industrial and Systems Engineering here at Rutgers. Welcome to Room 116!"
+        },
+        {
+          "id": "role",
+          "textSha256": "4d2b333989f6a989010d2e3183d26adb495323fe0bdece9303e26738d1932cf4",
+          "opening": "I support the department's laboratory facilities, helping keep equipment and workspaces available for student learning and engineering projects."
+        },
+        {
+          "id": "role_more",
+          "textSha256": "01c3b9e9535d740ebf34c2ed62dc3b6e707cd82e1d06316799ee25412fcfd75f",
+          "opening": "Student engineering projects can involve prototyping, automation, and testing ways to make repetitive work easier. Here are two collectors that s"
+        },
+        {
+          "id": "overview",
+          "textSha256": "05fd3cb7268b938d2c8537d874c5022c7b206ad32a6fe987ef5415684fa47519",
+          "opening": "There are two projects here: the blue underwater golf ball collector on your left and the tennis ball collector on your right. Which would you li"
+        },
+        {
+          "id": "tennis_intro",
+          "textSha256": "f5502ff05e2647f176542f144892af452032eb8c78772cf1924092167d823836",
+          "opening": "On your right is the tennis ball collector. Its goal is to gather scattered tennis balls without someone having to pick up each ball by hand."
+        },
+        {
+          "id": "tennis_value",
+          "textSha256": "c4cda7860248ccb6ec8e3c0ae13e2bd83c0b6278a3f081dee62e4e9bfedf974e",
+          "opening": "Collecting balls by hand is repetitive, especially during a long practice. An automated collector could give players and coaches more time for tr"
+        },
+        {
+          "id": "tennis_mech",
+          "textSha256": "784448f0d25b855ab886980b54a1edf09340330da7248df175919702a73fe127",
+          "opening": "The prototype uses a wheeled platform and a rotating pickup assembly to guide tennis balls toward a collection basket. Its motion and pickup mech"
+        },
+        {
+          "id": "tennis_rotating",
+          "textSha256": "04a412e8c6454315dffa0826607eb54a93f55a745eb1b74d17019a4d553d912d",
+          "opening": "A rotating mechanism can move balls into the collector continuously as the machine travels. The spacing and speed would need testing to prevent m"
+        },
+        {
+          "id": "tennis_motion",
+          "textSha256": "b384d9552dacbc72d6b2cd759e981f045f669603d387ce9b415dd466ce151448",
+          "opening": "The machine needs to approach balls without simply pushing them away. Maneuvering and lining up the collection opening are important parts of the"
+        },
+        {
+          "id": "tennis_challenge",
+          "textSha256": "82170a11724f911ef0569cba8b596abb0e7768df72b658d60bb799a2399cbe8b",
+          "opening": "One challenge is consistent collection as the ball positions change. A good design also needs to consider maneuvering, collection capacity, and r"
+        },
+        {
+          "id": "tennis_metrics",
+          "textSha256": "8ceb13f4ac697f7aef8c283369adda090e7a364bf60485e2096bc988d2939443",
+          "opening": "Engineers could track pickup rate, the number of balls missed, and the time required to clear a test area. Comparing results helps identify impro"
+        },
+        {
+          "id": "tennis_improve",
+          "textSha256": "60ce0ac9d947501dfecad9db5fd78e42184f1b127809ffa942fc8e6c03a02924",
+          "opening": "They could experiment with collection alignment, pickup speed, or court coverage. Testing would show which changes improve the results rather tha"
+        },
+        {
+          "id": "tennis_wrap",
+          "textSha256": "98c1fa2bd29131daa422d5398bb380630de53d5da4c4956766d49779efb68aea",
+          "opening": "That's the tennis collector: automation for gathering balls from a court. The underwater golf collector solves a similar task in a very different"
+        },
+        {
+          "id": "golf_intro",
+          "textSha256": "df575150b3d5a5de2ddfefefc19018acfb2e7cc4b535b3f72408a5f763ea9f73",
+          "opening": "The blue machine on your left is an underwater golf ball collector. It was designed to travel along the floor of a water hazard and retrieve golf"
+        },
+        {
+          "id": "golf_rake",
+          "textSha256": "44ef7469466b5d3294ff3f1e206c2c17666d5eb02c4ad3c724c8751e6d7c2b09",
+          "opening": "A rotating rake at the front lifts golf balls from the bottom and guides them toward an onboard bin. The rake has flexible metal tines to work th"
+        },
+        {
+          "id": "golf_tines",
+          "textSha256": "57181dca463ead59dac08bb2088d796719dea8223dee9de25603a2c97dc00108",
+          "opening": "The tines need to be firm enough to lift a ball, but flexible enough to give when they hit something harder. That's a tradeoff between effective "
+        },
+        {
+          "id": "golf_bin",
+          "textSha256": "b754b468b4a13b3387cd41fbf33a12ea74a432ac20a2706ee1384c9b7805c982",
+          "opening": "The rake carries balls toward a bin in the robot's frame. The design also uses a switch to count collected balls and prevent the bin from being o"
+        },
+        {
+          "id": "golf_drive",
+          "textSha256": "52f6bdea8e877a68d09b594f2d85d50c5059d9ce0db7ef388611cc5ac297327f",
+          "opening": "Instead of ordinary wheels, the golf collector uses two independently driven tracks. The tracks help it move and turn across uneven ground on the"
+        },
+        {
+          "id": "golf_tracks",
+          "textSha256": "e97b159336a6b16dc90ba1e0267d18ed714d68d8ec0890ba1f94502ee04c8a58",
+          "opening": "Tracks spread contact across a wider area and can help maintain traction on uneven or soft surfaces. Separate motors let the robot steer by chang"
+        },
+        {
+          "id": "golf_sensors",
+          "textSha256": "f649d0094e4b4a509579e63bb6ff21928ba9aa4c63d41d1e20b57dadcd970d86",
+          "opening": "The design uses ultrasonic sensors to measure distances to nearby objects and the hazard's edge. An Arduino controller uses those readings to adj"
+        },
+        {
+          "id": "golf_path",
+          "textSha256": "bd2f9e3e0b51026c9d4b83d59e2552fc6672552cd07b99f36ad245ff5276a786",
+          "opening": "The routing plan follows the hazard boundary and shifts inward over repeated passes. This helps the collector cover more of the bottom rather tha"
+        },
+        {
+          "id": "golf_finish",
+          "textSha256": "21549624ce5f65039681d825467beefd6c33ad6440fab16de1df39d77dde79d1",
+          "opening": "The design uses a switch to count collected balls and detect when the bin reaches capacity. It also includes a homing method for returning toward"
+        },
+        {
+          "id": "golf_challenge",
+          "textSha256": "6b8502deb3ab48e2355acc50f5b40a389ec4b7529f1f580f5b5b59140ee2b1b3",
+          "opening": "Underwater operation adds obstacles that a tennis court doesn't have: uneven ground, limited visibility, corrosion risk, and water-sensitive elec"
+        },
+        {
+          "id": "golf_waterproof",
+          "textSha256": "d1043ee38037abad1fb913ff1bd3f7e2eb2fa3b64a7923dcef2e1905c8a1d6ce",
+          "opening": "The project uses a sealed enclosure to protect its electronics from water. Its sensors support navigation around obstacles and boundaries."
+        },
+        {
+          "id": "golf_wrap",
+          "textSha256": "77f035b6d5703aacfc8b6de5a754c562b08a2f0b32f1f6ddf543f84670659ea0",
+          "opening": "That's the blue underwater collector! Its design brings together tracked movement, a rotating rake, sensors, and protection for the electronics."
+        },
+        {
+          "id": "compare",
+          "textSha256": "5d90114a633657e2923185ab70a287b18988533e3ed02265971d020f17640a74",
+          "opening": "Both machines automate collecting balls, but they face different conditions. The tennis collector operates on a court; the golf collector must tr"
+        },
+        {
+          "id": "ise",
+          "textSha256": "2627950ca3f3fddd63bc35b0d01830def9456ae206ca4edb5b3a919b11460594",
+          "opening": "Both projects connect mechanical design and automation to process improvement. Engineers can measure how reliably balls are gathered and how long"
+        },
+        {
+          "id": "ise_metrics",
+          "textSha256": "63fdf496509bfd42a43c5daa262c4874aedd63e294da67bd3a0b5a19413310c4",
+          "opening": "Possible measures include collection time, balls retrieved, missed pickups, and interruptions. These are useful ways to evaluate performance, not"
+        },
+        {
+          "id": "closing",
+          "textSha256": "a2bbb7b6f6bce1cc380b19436d009be1625efb5a0b496c82bf55aa6cb97f164f",
+          "opening": "Those are two different ways students have approached the same collection problem. You can keep exploring Room 116—Dr. Elsayed's Continuous Foldi"
+        },
+        {
+          "id": "end",
+          "textSha256": "ec207c8e18395f7245bd90ca48d69496d6262dcb4cda9694130a4a3b532ed294",
+          "opening": "Enjoy the rest of your tour! Feel free to explore the other projects in Room 116."
+        },
+        {
+          "id": "bye",
+          "textSha256": "5f8a24ee257086e08739cb08907cb1dfe48abb327c3193e78e8f233e535e498a",
+          "opening": "No problem! Enjoy exploring Room 116, and come back if you'd like to know more."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-3.json",
+      "npcId": "room116-project-3",
+      "name": "Dr. Elsayed",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "baab11177ad245d6ff09025b3cf2cb7499a1374c42d8771cf7d407b91606ead6",
+          "opening": "Hello! I'm Dr. Elsayed, a Distinguished Professor of Industrial and Systems Engineering here at Rutgers University."
+        },
+        {
+          "id": "background",
+          "textSha256": "7ea00cc6509424bc3e867feea82144829d5021a781da28a627163613c0e9cd6c",
+          "opening": "My work includes reliability, quality, manufacturing systems, and developing engineering technologies. One area I've worked on is continuous shee"
+        },
+        {
+          "id": "research",
+          "textSha256": "2ba9f1b01d59e45df9510a3eec5a4eb4b7f303362d0022e2980baa3dade87689",
+          "opening": "I study how engineering systems perform, how to make them more reliable, and how manufacturing processes can be improved."
+        },
+        {
+          "id": "award",
+          "textSha256": "45512e6c99ddef7ae1b319c523a0f1e752e31ea73e8a6a97c4134dde5e049ed1",
+          "opening": "My work in continuous sheet folding was recognized with a Thomas Alva Edison Award in 2011. It is one example of research contributing to manufac"
+        },
+        {
+          "id": "advising",
+          "textSha256": "5c47575ea28e82483eadc8cee68c78cf2b6eec9f4fcf66f6f21988412e0c69a3",
+          "opening": "I've advised student projects that use this folding machine. It gives students an opportunity to apply engineering concepts to real equipment."
+        },
+        {
+          "id": "connection",
+          "textSha256": "6563d8cb9c33461b2f38deb839e0dc402aefb8d7291632d6012c489a7f0c9b58",
+          "opening": "The equipment here gives students a way to explore continuous folding in practice. I've advised projects using it, though I'm not claiming to hav"
+        },
+        {
+          "id": "concept",
+          "textSha256": "3fa06ea6bb31e69379c4253d72e09d716f8a73dd4b70d96868baa452da1b1ab7",
+          "opening": "The idea is to take a flat sheet and form it into a repeating folded pattern. Instead of making every fold by hand, the process can be automated."
+        },
+        {
+          "id": "process",
+          "textSha256": "193ebf6c66af23c30f35e5ba6b317c44cec319b0eaa5f95966aac59892b91216",
+          "opening": "First, the sheet is fed into the system. Rollers guide its movement while forming components shape it into a repeated pattern."
+        },
+        {
+          "id": "rollers",
+          "textSha256": "d9fe85f5addf5ef8688a601d5a205071390f160d72fcb4ae62a76dd014e3792f",
+          "opening": "The rollers help keep the sheet moving at a controlled rate. A consistent feed matters because small changes in movement can affect fold spacing."
+        },
+        {
+          "id": "heating",
+          "textSha256": "ccdf3efa1adfd5a478a5f541fb0e2237363358d0f74ed256dc1499f0eb8755ca",
+          "opening": "Some materials can be softened with heat before they're formed. The right approach depends on the sheet material, so heating is not necessary for"
+        },
+        {
+          "id": "materials",
+          "textSha256": "fb02629d1a0a61d3a7fda5e667779dd3fdb6bc07ae61f36b06fcad35e5541733",
+          "opening": "Thickness, flexibility, and how a sheet responds to bending all affect the result. Engineers have to match the forming conditions to the material"
+        },
+        {
+          "id": "forming",
+          "textSha256": "57d6aaad17c6f0fe5a44a5e0956e94432ee84a2837443873f73ca13cc5c7d696",
+          "opening": "As the sheet advances, mechanical forming elements create a repeating structure. The goal is to keep the shape and spacing consistent through the"
+        },
+        {
+          "id": "continuous",
+          "textSha256": "9c4179c16783b177f81ff234243f88d22978b77dd6c95ae01548b75e96f7e159",
+          "opening": "A continuous process can produce repeated folds without manually resetting the sheet after each one. That can reduce handling and improve repeata"
+        },
+        {
+          "id": "alignment",
+          "textSha256": "6d7bc2817a8b02467de814735a0dcc87ab647640fc0206b35dd286b5410b0e6a",
+          "opening": "If the sheet shifts or feeds unevenly, the finished pattern may change. That's why guidance, alignment, and consistent movement are important."
+        },
+        {
+          "id": "challenges",
+          "textSha256": "7ec99681272a698d05be350e2dd316590ce50f4c02d42859e981874baafe61dc",
+          "opening": "One challenge is keeping the sheet aligned as it travels through the machine. Material properties and forming conditions can also affect fold qua"
+        },
+        {
+          "id": "improve",
+          "textSha256": "f5b19b8a76d77ed82ffae0229b3b16f91e92fd6e62541a9669354b5308d7ca12",
+          "opening": "Engineers could test different feed rates, guide settings, and forming conditions. They would compare results before deciding which adjustments a"
+        },
+        {
+          "id": "measure",
+          "textSha256": "e840149773353ddb342a6037ebefd75f7e883750d4b16f818244673a106072a9",
+          "opening": "Useful measures could include fold accuracy, production rate, material waste, and the share of finished pieces meeting requirements."
+        },
+        {
+          "id": "quality",
+          "textSha256": "9ff951b424f8dd7d4655b573a729be921a1c7a1fcf4a81b2a7e034dd556715dd",
+          "opening": "Those measures can show where the process varies or produces defects. Engineers can then make a change, run another test, and see whether quality"
+        },
+        {
+          "id": "ise",
+          "textSha256": "f9a8cdbf80cb97e9381b5562e58119436914754f5d84b4d542137ba4fd906aa4",
+          "opening": "Industrial and Systems Engineering looks at how to make processes efficient, reliable, and repeatable. This machine brings together automation, m"
+        },
+        {
+          "id": "applications",
+          "textSha256": "576b322d99c09089658c4bb8f33a006d7159f1366cfc3b93f72d1c1db893605f",
+          "opening": "Folded structures can make a flat sheet take on new shapes and properties. The useful design depends on the material, fold pattern, and intended "
+        },
+        {
+          "id": "student_learning",
+          "textSha256": "7b116a5ad1fdfb429375fa5cf5f071683909276fafaba4cfbc72fd47a92770c8",
+          "opening": "Students can observe how a design behaves on real equipment, identify challenges, and test improvements. That hands-on process is an important pa"
+        },
+        {
+          "id": "significance",
+          "textSha256": "d1c4d9fb8877289175109bb206f6d4ad0e7c46bed6ddf317d5c4f45b316fd1f7",
+          "opening": "This project shows how a simple sheet can become a more complex structure through a controlled manufacturing process. It's a good example of rese"
+        },
+        {
+          "id": "closing",
+          "textSha256": "0eb9a59a1815068fb8fa7697ecdfd1b96559941c358b95cc5a8dbaa4453264e4",
+          "opening": "I hope this gave you a better understanding of continuous folding. I encourage you to explore the other senior design projects in Room 116, too."
+        },
+        {
+          "id": "recommend",
+          "textSha256": "b56c18255a6a9e834eee82573afcbc29b78401fd1c67cc4bb3abd01727405202",
+          "opening": "For a different kind of automation, look for the Tennis Ball Collector in Room 116. It tackles a very different problem using an engineered mecha"
+        },
+        {
+          "id": "end",
+          "textSha256": "d3ce75d2981a214a4fe9d6c519da72976d688fa7d5ed4c40167a592b279b5138",
+          "opening": "You're very welcome. Enjoy the rest of your tour!"
+        },
+        {
+          "id": "bye",
+          "textSha256": "5c30b83090c4abcc38cb0bfaa2fe225d0e88f3fb0dde76d4455809e29f8dfbd1",
+          "opening": "Of course! Enjoy exploring Room 116, and feel free to come back if you'd like to learn more."
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-4.json",
+      "npcId": "room116-project-4",
+      "name": "Room 116 Project 4",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "07224aa099fff587e9e4d98798338754095478dd878f9671af4c49a680342e35",
+          "opening": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!"
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-5.json",
+      "npcId": "room116-project-5",
+      "name": "Room 116 Project 5",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "07224aa099fff587e9e4d98798338754095478dd878f9671af4c49a680342e35",
+          "opening": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!"
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/room116-project-6.json",
+      "npcId": "room116-project-6",
+      "name": "Room 116 Project 6",
+      "differsFromWorktree": false,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "07224aa099fff587e9e4d98798338754095478dd878f9671af4c49a680342e35",
+          "opening": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!"
+        }
+      ]
+    },
+    {
+      "path": "public/dialogue/vishan-ergonomics.json",
+      "npcId": "vishan_ergonomics",
+      "name": "Vishan Budhan",
+      "differsFromWorktree": true,
+      "approvedFactIds": [],
+      "nodes": [
+        {
+          "id": "start",
+          "textSha256": "ad629288049232a7dd9927dec05f4ade7e7bbf17ec0c57f966d235f9c08a0a1d",
+          "opening": "Hi! I'm Vishan Budhan, an Industrial and Systems Engineering student at Rutgers. I love meeting people and helping them find their place in engin"
+        },
+        {
+          "id": "intro_sme",
+          "textSha256": "aaee1ac5153f9d0569c609b395d5edb1a1e3727297a3c4183ef7bb0f50258c5d",
+          "opening": "I'm also the Internal Vice President of the Society of Manufacturing Engineers, or SME. We help students connect, learn, and get involved beyond "
+        },
+        {
+          "id": "hook",
+          "textSha256": "f170e114a6a54464fa908573f7c09e31b212766e5ab7c4d19b7b668573a0352c",
+          "opening": "Now, quick question: ever finished a long study session and realized your shoulders were basically touching your ears? Yeah, your desk might owe "
+        },
+        {
+          "id": "setup",
+          "textSha256": "f5aeb0f1d4b0f0ad9ee69358f7747cba8d6e557f094e5f530a1fb0b960faf884",
+          "opening": "This is our ergonomics and human-factors setup. We use equipment like this to study where people look and how they move while doing tasks."
+        },
+        {
+          "id": "eye_main",
+          "textSha256": "85f3f450559a4d5f2bfba930d95627acfd64255dae6702aa019ec444b04934bd",
+          "opening": "Eye tracking helps us study visual attention—where someone looks during a task. If an important control is hard to find, that can be a design pro"
+        },
+        {
+          "id": "body_main",
+          "textSha256": "f51a908cbbfce85715f020b4654e8f717351d6753e2c6c14b20a4b1cc0236ebe",
+          "opening": "We can also study posture and body movement. Lots of awkward reaching or twisting may be a sign that a workstation could be designed better."
+        },
+        {
+          "id": "ise_main",
+          "textSha256": "29b689a02d1690a48f8557274daf9d1dc466cd81c0ede09c00930cc9ddd6936c",
+          "opening": "That's where ISE comes in! We look at how people, equipment, and workflows interact—and try to make the whole system safer, easier, and more effe"
+        },
+        {
+          "id": "closing_setup",
+          "textSha256": "186dbd26835140255da4a5bc8bcca6cc78de6bfbfc445222759dde0ef8c697bb",
+          "opening": "My favorite part is that the best solution isn't always a fancier machine. Sometimes it's moving a tool closer, making a display clearer, or simp"
+        },
+        {
+          "id": "sme",
+          "textSha256": "45e16332ac762e2cb98fde6ccc10d3c4e06413262676bb1baab73ed3884feab5",
+          "opening": "SME is a student community around manufacturing and engineering. For me, it's about helping students meet each other, share ideas, and find oppor"
+        },
+        {
+          "id": "sme_join",
+          "textSha256": "16bd15f69b58561cfff3bfb65bd5c322d7d82cb8816b406573a29c331ad52b24",
+          "opening": "Reaching out to an officer or coming to a student event is a good place to start. You don't need to know everything about manufacturing to be cur"
+        },
+        {
+          "id": "sme_role",
+          "textSha256": "ab31653ec2100382bd374d3d971721b37dfb02d0dab1baf24582f4aa0190320c",
+          "opening": "As Internal Vice President, I help support the student organization's internal work and connections. I especially enjoy being someone people can "
+        },
+        {
+          "id": "sme_connection",
+          "textSha256": "7c2332b3156435761800c567c4ba8c71975a51870a94512979c8063ae5b72284",
+          "opening": "Manufacturing involves people as much as machines. SME gives students a way to learn from each other, and ergonomics reminds us to design work fo"
+        },
+        {
+          "id": "ergonomics",
+          "textSha256": "97737f8037bd341eff1cd27de9782a03415992f19c602959451e8cdf1f8649b9",
+          "opening": "Ergonomics means fitting the task to the person—not asking the person to keep adapting to a badly designed task. Less awkward reaching is a prett"
+        },
+        {
+          "id": "human_factors",
+          "textSha256": "6a332b3dd199b98fb405c5548cfb970ef692658be89588f6bc8170a6c4b668c2",
+          "opening": "Human factors looks at how people interact with tools, information, and environments. A system can work technically and still be confusing or unc"
+        },
+        {
+          "id": "display_example",
+          "textSha256": "555c1029747f032faa0f829ffdb09c36bd7bf22618d2817d7a25ade3e690c52a",
+          "opening": "Imagine a crowded control screen. If the important warning is hard to notice, eye-tracking results might help engineers rethink where information"
+        },
+        {
+          "id": "eye_limits",
+          "textSha256": "2f0cd0640a0c2bc93a4a03983cea85f456cf9244c867d9f2471b27bb19663886",
+          "opening": "Not exactly! It can show patterns of looking, but it doesn't directly tell us what someone's thinking. We'd combine it with observations and feed"
+        },
+        {
+          "id": "feedback",
+          "textSha256": "c0d56b7ab889648975f23437c0dc00dabab063dada25d87b796f3f937f3be680",
+          "opening": "We could ask someone what felt confusing or tiring, then compare that with what we observed. Data helps, but talking to the person matters too."
+        },
+        {
+          "id": "movement_data",
+          "textSha256": "ce7bb15439822b8e7809c269c26a1b383a0eec350cac03576fc087b6e4151bb5",
+          "opening": "An engineer might observe reach distance, repeated motions, or time spent in uncomfortable positions. You'd interpret that alongside the actual t"
+        },
+        {
+          "id": "workstation_example",
+          "textSha256": "1803c75b31894df151035bcebc19648e03889f236438f09e5f93257ddc93d861",
+          "opening": "Think about picking up a tool over and over. Moving it closer or adjusting work height could reduce reaching without changing the entire process."
+        },
+        {
+          "id": "test_improvement",
+          "textSha256": "6329cca85adac4abe33fd9267155f6c9f0514aff24effce331d0a0b903269c24",
+          "opening": "Absolutely. We'd compare the task before and after a change—maybe looking at reach, task time, comfort, or errors—then see whether it actually he"
+        },
+        {
+          "id": "iteration",
+          "textSha256": "17972b3f3755d989156feb47de3ec7aefa46fd9a730ac67f036d46ed5688a705",
+          "opening": "Then we'd try again! Engineering doesn't have to be a one-and-done thing. You listen, adjust, and test until the solution works for the people in"
+        },
+        {
+          "id": "finish",
+          "textSha256": "5dc236a67b79a4fd179765668fb6c921dc7a8d16e7c0cff1ccdc75489d9bc132",
+          "opening": "Thanks for hanging out! Remember, great engineering isn't just about what a system can do—it's about how well it works for people. Enjoy explorin"
+        },
+        {
+          "id": "bye",
+          "textSha256": "d9b37be6c5edaf92cbaf626308f4c3a132d64dc6ca3181d7be99a35294089cd4",
+          "opening": "No worries! Enjoy exploring the room, and feel free to come back if you have questions. I promise the ergonomics jokes don't get much worse."
+        }
+      ]
+    }
+  ]
+}

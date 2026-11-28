@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "review-only-1",
+  "preparedAt": "2026-11-24",
+  "publicationStatus": "draft",
+  "approval": null,
+  "mainInspected": "d08a50296de3e3b177b55ebfb09b0b9f7793f037",
+  "professorArchive": {
+    "path": "knowledge/professor-projects.draft.v1.json",
+    "originalFile": "professor_knowledge.draft.v1.json",
+    "sha256": "adc8899d94c34d3b282281abe9ce634f8c287c760a6b9629d6d3a5bc389b9849",
+    "factCount": 41,
+    "originalDocumentsAvailableHere": false,
+    "review": "Preserved intake extraction, not independently re-read original documents. No exhibit mapping or permission inferred."
+  },
+  "sources": [
+    {
+      "sourceId": "source-rutgers-ise-admissions",
+      "exactUrl": "https://ise.rutgers.edu/admissions-undergraduate",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "What is Industrial and Systems Engineering; Program Overview; Coursework",
+      "factIds": [
+        "fact-ise-definition",
+        "fact-ise-applications",
+        "fact-ise-team-learning",
+        "fact-ise-coursework"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-ise-about",
+      "exactUrl": "https://ise.rutgers.edu/about-department-industrial-and-systems-engineering",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Connected Community",
+      "factIds": [
+        "fact-ise-senior-design"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-ise-research",
+      "exactUrl": "https://ise.rutgers.edu/research-areas",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Research Areas of Focus; Automation and AI",
+      "factIds": [
+        "fact-ise-research-areas",
+        "fact-ise-ai-research"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-ise-contact",
+      "exactUrl": "https://ise.rutgers.edu/contact",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Main Office / Mailing Address",
+      "factIds": [
+        "fact-ise-office-address"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-university-about",
+      "exactUrl": "https://www.rutgers.edu/about-rutgers",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Yesterday and Today; A Public Powerhouse",
+      "factIds": [
+        "fact-rutgers-founded",
+        "fact-rutgers-locations"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-nb-about",
+      "exactUrl": "https://newbrunswick.rutgers.edu/about",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "New Jersey's Flagship University; Explore Our Campuses",
+      "factIds": [
+        "fact-nb-flagship",
+        "fact-nb-campuses"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-soe-about",
+      "exactUrl": "https://soe.rutgers.edu/about",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Our History; Departments navigation",
+      "factIds": [
+        "fact-soe-history",
+        "fact-soe-ise-department"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-rutgers-core-classroom",
+      "exactUrl": "https://webapps.rutgers.edu/dcs/classrooms/computing-research-education-building-core-room-101",
+      "retrievedAt": "2026-11-24",
+      "method": "official page inspected using browser research",
+      "sections": "Building Name; Campus; address",
+      "factIds": [
+        "fact-core-name-campus",
+        "fact-core-address"
+      ],
+      "approval": null,
+      "limitations": "Source verification is not publication approval; recheck changeable details at release."
+    },
+    {
+      "sourceId": "source-tour-repository",
+      "exactUrl": "https://github.com/JL42R/rutgers-tour/tree/a245926",
+      "retrievedAt": "2026-11-24",
+      "method": "local repository inspection",
+      "sections": "public/zones.json; public/dialogue/hallway-guide.json",
+      "factIds": [
+        "fact-tour-environments",
+        "fact-tour-controls"
+      ],
+      "approval": null,
+      "limitations": "Repository behavior, not faculty content approval."
+    }
+  ],
+  "sections": [
+    {
+      "label": "Rutgers University and New Brunswick",
+      "topicIds": [
+        "rutgers-university",
+        "rutgers-new-brunswick"
+      ]
+    },
+    {
+      "label": "Rutgers School of Engineering",
+      "topicIds": [
+        "rutgers-school-engineering"
+      ]
+    },
+    {
+      "label": "Rutgers ISE department",
+      "topicIds": [
+        "rutgers-ise-overview",
+        "rutgers-ise-learning",
+        "rutgers-ise-senior-design",
+        "rutgers-ise-research",
+        "rutgers-ise-location"
+      ]
+    },
+    {
+      "label": "CORE building and tour environments",
+      "topicIds": [
+        "rutgers-core-building",
+        "core-tour-environments"
+      ]
+    },
+    {
+      "label": "Historical ISE senior design projects",
+      "topicIds": [
+        "paint-crawler-2008",
+        "water-hazard-golf-ball-collector-2010",
+        "revenue-maximization-cutting-2011",
+        "elbow-simulator-2012",
+        "mobile-beverage-serving-unit-2015",
+        "scaffold-writer-2015"
+      ]
+    }
+  ],
+  "videoCatalog": {
+    "observations": 17,
+    "status": "review_required",
+    "importedAsKnowledge": false,
+    "note": "Sampled frames are not transcripts, validation or confirmed Room 116 mappings."
+  }
+}

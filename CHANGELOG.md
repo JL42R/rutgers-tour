@@ -2,6 +2,194 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-11-28
+
+### Isolated latest-main website integration prepared
+- Created our own `codex/ai-guide-launch-integration` worktree from main `4b9ffab0`,
+  preserving the original AI branch and every teammate worktree. Reconciled the
+  two overlapping UI/test files manually; no merge of main into the AI branch.
+- Added the minimal hosted hallway registration, per-question opt-in search and
+  safe citation/direction rendering. Preserved current scripts, mobile controls,
+  all three environments and progress/completion behavior. Hosted activation is off.
+- Integration validation: 951/951 tests, both 52-case real-release and 64-case draft
+  evaluations, build and disabled Worker dry-runs. Real-release workerd SQLite
+  restart-persistence and cap checks pass with fake HTTP. No paid request/deployment.
+  Browser automation could not initialize; actual visual/NVDA acceptance remains.
+  Review `docs/GUIDE_FINAL_INTEGRATION.md` for exact diff commands and remaining gates.
+
+### Authorized real knowledge release, including the Room 116 folding machine
+- Recorded the user's confirmation of existing faculty/department/team approval;
+  audited all 112 original candidates without modifying their draft provenance.
+  Released 109 originals plus seven verified additions; consolidated two duplicates
+  and withheld one unresolved underwater sensor claim. No invented signatures.
+- Included real P3 purpose, mechanism, location, Elsayed advising, applications and
+  qualified patent/award history. Kept synthetic folding fixtures out of production.
+- Bound the generated 116-fact release, browser catalog and reviewed retrieval
+  profile with hashes. Preserved strict core retrieval/ambiguity thresholds and
+  synthetic follow-up contracts; checked real context, source links and opt-in search.
+- Validation: 924/924 full tests, 52/52 real-release offline evaluation cases,
+  64/64 draft-publication gates, production build, both disabled Worker dry-runs
+  and actual local workerd SQLite restart persistence. No paid HTTP or deployment.
+  See `docs/GUIDE_PRODUCTION_RELEASE.md` for current status and external gates.
+
+### First-release approval packet and remaining launch handoffs
+- Selected 20 verified public/tour/NPC-corroborated facts from the existing 112
+  proposals, with a human-readable evidence/eligibility/decision packet and a
+  schema-valid draft-only subset. All 112 unique facts remain draft; production
+  release stays empty. Documented actual human review, metadata/version changes,
+  partial approval and the existing paired release packager; no approvals invented.
+- Set the existing one-call smoke command to the requested Spring 2027 question
+  and record that exact question in its safe artifact. Added fake-transport checks
+  for the selected model, Rutgers domains, citation trace/DOM links, monetary
+  reservations, deadlines, safe failures and one-attempt enforcement.
+- Added exact masked-key commands for a later authorized paid test and an account
+  setup handoff for existing Cloudflare tooling, SQLite Durable Objects, secrets,
+  CORS, edge controls, limits, activation and rollback. No account login or deployment.
+- Re-fetched main `4b9ffab0` read-only and prepared a method-specific proposal for
+  the minimum main/dialogue registration, consent and safe citation changes.
+  No shared tour file, script, asset, geometry, navigation or collision was edited.
+- Validation: 909/909 tests, 64/64 publication/routing checks with zero provider
+  calls, production build, both disabled Worker dry-runs and actual local workerd
+  persistence checks pass. The unapproved 20-fact candidate is correctly rejected
+  by the release packager without creating output. Frontend JS remains byte-identical
+  (`33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189`).
+  Human approval, real search acceptance, account/staging and shared UI/NVDA review
+  remain launch gates. No push, merge, paid request or public activation.
+
+### Independent Guide assistant, reviewed-release tooling and local Worker validation
+- Fetched/inspected main `4b9ffab0` without merging. Preserved every teammate
+  environment, asset, NPC/script, navigation and collision file. Added an exact
+  15-script inventory and integration/dependency report; shared main/dialogue
+  hookup is deferred under the user's explicit protection rules.
+- Added one local-first `/guide-assist` path with per-question web consent,
+  freshness routing, official-source search, safe clickable citations and bounded
+  local/public follow-up context. Grounded wording is the prepared local/staging
+  default; evidence-check failure retains canonical answers. Production activation
+  stays off. The independent browser client/page is not installed in the shared tour.
+- Preserved the original 59 draft facts; prepared 41 exact script candidates and
+  12 independently sourced public candidates: 112 drafts, zero approved real facts.
+  Added paired backend/browser release tooling that validates actual approvals
+  and cannot promote drafts. External intake originals remain untouched/off-repo.
+- Added conservative durable search reservations including two full model-context
+  passes and the tool fee, with explicit standard-tier provider requests. Search
+  requires the exact reviewed model/pricing;
+  disabled staging proposes $1 daily/$2 lifetime reservations. No spend approved.
+- Pinned Wrangler 4.169.0 in the separate Worker package. Default/staging dry-runs
+  and actual local workerd/SQLite checks pass, including fake cited search, budget
+  exhaustion and persistence after runtime restart. Prepared a guarded one-request
+  real-search smoke command; only its offline mode was executed.
+- Validation: 897/897 automated tests pass, with zero failures/skips/cancellations;
+  expanded 64/64 publication/routing checks use zero provider calls. Production
+  build passes with the existing bundle warning and identical frontend JS SHA-256
+  `33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189`.
+  Independent preview HTML/JS serves and compiles; browser automation could not
+  start even after reset. Visual/NVDA acceptance and real model/search accuracy
+  remain unverified. No credentials accessed, paid requests, push, PR or deployment.
+
+## 2026-11-25
+
+### Safe local OpenAI failure diagnostics and timeout classification
+- Added opt-in `GUIDE_DIAGNOSTICS=1` server logging of fixed failure categories,
+  operation and numeric upstream status only. Provider bodies, exception contents,
+  credentials, headers, questions and correlation IDs are excluded. Public errors
+  remain generic; diagnostic callback failure cannot affect visitor behavior.
+- Preserve runtime operating-limit/invalid-transport distinctions. Correct a
+  confirmed handler bug that reported an adapter timeout as provider_unavailable
+  when it fired before the outer deadline; it now uses existing provider_timeout.
+- Reviewed the exact selected GPT-5.4 mini snapshot, Responses schema/parser and
+  bounded settings against official docs. Original upstream cause is not established
+  by the reported generic 503. No actual key access or paid API request, model
+  switch, relaxed validation, automatic retries, push or deployment.
+- Added fake-provider HTTP 400/401/403/404/429/500, network, malformed output,
+  credential/limit, timeout, logger-failure/redaction and loopback regressions;
+  documented exact safe retry steps. Tour and knowledge remain unchanged.
+- Validation: focused provider/handler/bridge group 180/180; full suite 864/864,
+  zero failures/skips/cancellations. Production build and whitespace checks pass;
+  existing bundle-size warning remains. Production JS is byte-identical to the
+  previous build (SHA-256 33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189).
+
+## 2026-11-24
+
+### Separate opt-in Rutgers web search and disabled hosting preparation
+- Added a local-only search endpoint and standalone development preview with
+  explicit consent, fresh/missing-information policy, one Responses search call,
+  official-domain filtering, trace-bound clickable citations and safe failures.
+  Web information is labeled separately and cannot write/approve local knowledge.
+- Prepared a disabled Cloudflare Worker entry point and empty release manifest,
+  exact Pages origin/CORS, backend-only secrets, HMAC client identifiers, bounded
+  transport and a transactional shared Durable Object. Durable ingress/provider,
+  concurrency, daily and lifetime monetary reservations survive isolate resets.
+- Production search and the hosted browser connector remain unactivated. No
+  Wrangler installation/runtime acceptance, credential, paid request, push, merge
+  or deployment. Added source anchors for the 16 university-backed draft facts;
+  professor originals still require independent content/permission review.
+- Final validation: 841/841 tests pass with zero failures, skips or cancellations;
+  Vite production build and esbuild Worker bundle pass. Frontend JavaScript stays
+  byte-identical to 77dfe02 (SHA-256 33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189).
+  Protected geometry, navigation, scripts and assets are unchanged. The existing
+  frontend bundle-size warning remains; Wrangler/Cloudflare staging is pending.
+- Packaging follow-up includes the standalone consent preview. A temporary Vite
+  server serves/compiles it without provider calls; rendered-browser QA is pending.
+
+### Opt-in grounded conversational mode with canonical fallback
+- Added a server-only grounded answer mode using a separate Responses evidence
+  check. Both calls share existing finite quotas; citations and routing remain
+  authoritative. Generation/verifier failure retains canonical approved text.
+- Added explicit explanation follow-ups and presentation-filler normalization,
+  plus streaming body limits for inbound requests and provider response JSON.
+  Default canonical behavior and production frontend remain unchanged. Semantic
+  verification still needs human/live-model review; no paid requests were made.
+
+### Real-source Guide review corpus and publication-gate evaluations
+- Preserved all 41 original professor draft facts and six document references
+  byte-for-byte. Prepared 18 public/tour facts, retaining the earlier eight ISE
+  proposals and recording exact official URLs, inspected sections and retrieval
+  dates. All 59 remain draft/unloaded; no approval or Room 116 mapping is inferred.
+- Inventoried 15 dialogue files at fetched main d08a502 without merging or changing
+  scripted NPCs or geometry. Added 52 real-source evaluation targets with explicit
+  pending human semantic review, factual limitations and publication-gate checks.
+- Recorded the user's December 2 deadline in PLAN.md. No push, merge, deployment,
+  credentials or paid requests. Knowledge checks 57/57 and production build pass;
+  existing bundle-size warning remains.
+
+## 2026-11-17
+
+### Development-only hallway Guide connection to the local OpenAI runtime
+- Added explicit `guideLive=1&guideBackend=local` browser opt-in for port 4189;
+  mock mode remains the default on 4188. Require a loopback development page and
+  reject conflicting/duplicate mode flags and arbitrary endpoints. Production
+  still removes the connector and catalogs through the existing compile-time guard.
+- Reuse Dialogue, bounded ID-only context, citations, canonical fictional routes,
+  cancellation, stale suppression and safe errors. Disclosures distinguish simulated
+  provider from real OpenAI API; neither claims approved Rutgers knowledge.
+- Add fake-provider loopback and real-Dialogue harness coverage. Document masked
+  PowerShell credential setup and the exact live preview URL. No key or paid call.
+- Recheck four official Rutgers pages and prepare eight concise public facts in a
+  schema-valid draft-only shortlist. No approval, runtime import, new destination,
+  private source document, original media, credential or publication is introduced.
+- Validation: targeted connector/Dialogue/runtime group 59/59; complete tracked
+  suite 731/731 with zero failures, skips or cancellations; production build and
+  whitespace checks pass. Production JS remains byte-identical to d954507 and
+  a245926 (`33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189`).
+
+### Isolated OpenAI runtime and explicit local server opt-in
+- Added a server-only runtime factory composing the approved knowledge loader,
+  retrieval, unchanged Worker handler and Responses adapter. Configuration injects
+  credentials, model, transport, deadline, token bounds and finite provider limits.
+- Reserve lifetime, rolling-minute and concurrent provider attempts before HTTP;
+  preserve cancellation through credential lookup, fetch and body reading. Return
+  fixed failures without credentials, provider bodies, exception causes or logs.
+- Keep mock localhost behavior on 4188. An explicit CLI flag plus server enable
+  environment variable selects OpenAI on separate loopback port 4189. No mock
+  browser URL switches providers. Live mode disables knowledge test controls.
+- Add runtime/configuration/loopback regressions with fake provider HTTP only,
+  secret-file ignore patterns and runtime documentation. No new dependencies,
+  approved knowledge, frontend changes, credential, paid request or deployment.
+- Validation: runtime 18/18; complete tracked suite 719/719, zero failures,
+  skips or cancellations; production build and whitespace checks pass. Production
+  JavaScript remains byte-identical to the a245926 baseline (SHA-256
+  `33c534d0a10bf3a795737204af28304a5de6a9d315bb0b1e45ff801d0b23e189`).
+
 ## 2026-11-09
 
 ### Room-side stop for disallowed D3 exits (local review)

@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.0",
+  "knowledgeVersion": "rutgers-supplement-2026-11-28-draft1",
+  "contentClassification": "production",
+  "sources": [
+    {
+      "id": "source-public-ise-laboratories",
+      "title": "Rutgers ISE laboratories",
+      "reference": "https://ise.rutgers.edu/research-laboratories-and-facilities",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "source-public-max-powers",
+      "title": "Max Powers staff directory",
+      "reference": "https://soe.rutgers.edu/staff-directory/max-powers",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "source-public-elsayed-expertise",
+      "title": "Elsayed A. Elsayed faculty directory",
+      "reference": "https://ise.rutgers.edu/elsayed-elsayed",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "source-public-ezzat-expertise",
+      "title": "Ahmed Aziz Ezzat faculty directory",
+      "reference": "https://ise.rutgers.edu/ahmed-aziz-ezzat",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "source-public-engineering-introduction",
+      "title": "Rutgers Engineering undergraduate academics",
+      "reference": "https://soe.rutgers.edu/academics/undergraduate-engineering-program",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    }
+  ],
+  "topics": [
+    {
+      "id": "public-ise-laboratories",
+      "label": "Rutgers ISE laboratories",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-automation-equipment",
+        "fact-public-automation-capstones",
+        "fact-public-energy-equipment",
+        "fact-public-human-machine-equipment",
+        "fact-public-manufacturing-processing",
+        "fact-public-manufacturing-research",
+        "fact-public-quality-reliability"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "public-max-powers",
+      "label": "Max Powers staff directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-max-powers-role"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "public-elsayed-expertise",
+      "label": "Elsayed A. Elsayed faculty directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-elsayed-fields"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "public-ezzat-expertise",
+      "label": "Ahmed Aziz Ezzat faculty directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-ezzat-fields"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "public-engineering-introduction",
+      "label": "Rutgers Engineering undergraduate academics",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-engineering-ten-majors",
+        "fact-public-engineering-introduction"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-public-automation-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory",
+      "content": "Rutgers lists mobile robots, a robotic assembly cell, CNC tools and a sheet-folding machine in its Automation Laboratory.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-automation-capstones",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory",
+      "content": "The Automation Laboratory page mentions student capstone machines, including tennis-ball collectors. This does not establish a Room 116 exhibit identity.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-energy-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Energy Laboratory",
+      "content": "The Energy Laboratory supports battery testing, solar and weather measurements, energy storage and energy-system modeling.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-human-machine-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Human-Machine Laboratory",
+      "content": "The Human-Machine Laboratory includes eye-tracking, ergonomics and EEG equipment, simulation tools and a driving simulator.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-manufacturing-processing",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Processing Laboratory",
+      "content": "The Manufacturing Processing Laboratory provides metalworking and measurement equipment, CNC teaching tools and student-project 3D printers.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-manufacturing-research",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Research Laboratory",
+      "content": "The Manufacturing Research Laboratory includes 3D printing, process sensors and laser-based material-processing equipment.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-quality-reliability",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Quality and Reliability Engineering Laboratory",
+      "content": "The Quality and Reliability Engineering Laboratory supports metrology, quality-control practice, accelerated life testing and failure analysis.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-max-powers-role",
+      "topicId": "public-max-powers",
+      "sourceId": "source-public-max-powers",
+      "sourceLocation": "Name; job title; Operational Unit",
+      "content": "Rutgers School of Engineering lists Max Powers as a Lab Facilities Specialist in Industrial and Systems Engineering.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-elsayed-fields",
+      "topicId": "public-elsayed-expertise",
+      "sourceId": "source-public-elsayed-expertise",
+      "sourceLocation": "Area Of Expertise",
+      "content": "Rutgers lists Elsayed A. Elsayed expertise in system reliability, accelerated life testing, quality engineering and sheet-folding theory and technology.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-ezzat-fields",
+      "topicId": "public-ezzat-expertise",
+      "sourceId": "source-public-ezzat-expertise",
+      "sourceLocation": "Area Of Expertise",
+      "content": "Rutgers lists Ahmed Aziz Ezzat expertise in data science, energy and environmental AI, industrial AI, quality and reliability.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-engineering-ten-majors",
+      "topicId": "public-engineering-introduction",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10",
+      "content": "The Rutgers Engineering undergraduate page describes ten engineering majors. The count should be checked again for a dated public release.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    },
+    {
+      "id": "fact-public-engineering-introduction",
+      "topicId": "public-engineering-introduction",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10",
+      "content": "Rutgers Engineering introductory coursework helps first-year students explore engineering majors through design, analysis and application.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": null
+    }
+  ],
+  "specialists": [],
+  "zones": []
+}

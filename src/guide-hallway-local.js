@@ -3,12 +3,32 @@ import { localGuideCatalogForSearch } from './guide-local-profiles.js';
 
 export const HALLWAY_GUIDE_ID = 'hallway-guide';
 export const GUIDE_LOCAL_DISCLOSURE =
-  'DEVELOPMENT PREVIEW — Fictional information only. Real localhost HTTP; fake provider. No live AI.';
+  'DEVELOPMENT PREVIEW — Fictional information only. Real localhost HTTP; simulated provider. No live AI.';
+export const GUIDE_LIVE_DISCLOSURE =
+  'DEVELOPMENT PREVIEW — Fictional test information only. Real OpenAI API; requests may incur charges. No approved Rutgers knowledge.';
 
-export function isHallwayLocalEnabled({ isDevelopment = false, search = '' } = {}) {
+function providerForSearch(search = '') {
   const params = new URLSearchParams(search);
-  return isDevelopment === true && params.get('guideMock') === '1' &&
-    params.get('guideBackend') === 'local';
+  for (const key of ['guideLive', 'guideMock', 'guideBackend', 'guideProfile']) {
+    if (params.getAll(key).length > 1) throw new TypeError('Duplicate local Guide option.');
+  }
+  if (params.has('guideLive')) {
+    if (params.get('guideLive') !== '1' || params.has('guideMock') || params.get('guideBackend') !== 'local') {
+      throw new TypeError('The live Guide requires an unambiguous local opt-in.');
+    }
+    return 'openai';
+  }
+  return 'mock';
+}
+
+export function isHallwayLocalEnabled({ isDevelopment = false, search = '', hostname = '127.0.0.1' } = {}) {
+  if (isDevelopment !== true || hostname !== '127.0.0.1') return false;
+  try {
+    const provider = providerForSearch(search);
+    const params = new URLSearchParams(search);
+    return params.get('guideBackend') === 'local' &&
+      (provider === 'openai' || params.get('guideMock') === '1');
+  } catch { return false; }
 }
 
 function formatOutcome(outcome) {
@@ -27,20 +47,27 @@ function formatOutcome(outcome) {
 
 /** Existing hallway guide only; no NPC creation, scene access or navigation capability. */
 export function createHallwayLocalQuestionProvider(options = {}) {
+  const provider = providerForSearch(options.search);
+  if (provider === 'openai' && options.hostname !== undefined && options.hostname !== '127.0.0.1') {
+    throw new TypeError('The live Guide requires the loopback development page.');
+  }
   const catalog = localGuideCatalogForSearch(options.search);
   const session = createLocalGuideSession({
+    provider,
     catalog,
     fetchImpl: options.fetchImpl,
     requestTimeoutMs: options.requestTimeoutMs
   });
   return Object.freeze({
     npcId: HALLWAY_GUIDE_ID,
-    disclosure: GUIDE_LOCAL_DISCLOSURE,
+    disclosure: provider === 'openai' ? GUIDE_LIVE_DISCLOSURE : GUIDE_LOCAL_DISCLOSURE,
     prompt: 'What would you like to ask the fictional development guide?',
     inputLabel: 'Question for the CORE Guide development preview',
     inputPlaceholder: 'Type a fictional test question',
     validationMessage: 'Enter a fictional question of at most 300 characters.',
-    pendingMessage: 'Contacting the localhost Guide server with a fake provider…',
+    pendingMessage: provider === 'openai'
+      ? 'Contacting the localhost Guide server using the real OpenAI API…'
+      : 'Contacting the localhost Guide server with a simulated provider…',
     errorMessage: 'The development preview is unavailable. Check the local Guide server and try again, or return to normal dialogue.',
     async ask(question) {
       const outcome = await session.ask(question);
@@ -52,14 +79,17 @@ export function createHallwayLocalQuestionProvider(options = {}) {
   });
 }
 
-export function installLocalGuideDisclosure(documentRef = document) {
+export function installLocalGuideDisclosure(documentRef = document, disclosure = GUIDE_LOCAL_DISCLOSURE) {
+  if (![GUIDE_LOCAL_DISCLOSURE, GUIDE_LIVE_DISCLOSURE].includes(disclosure)) {
+    throw new TypeError('The local Guide disclosure is invalid.');
+  }
   const existing = documentRef.getElementById('guide-local-disclosure');
-  if (existing) return existing;
+  if (existing) { existing.textContent = disclosure; return existing; }
   const banner = documentRef.createElement('div');
   banner.id = 'guide-local-disclosure';
   banner.setAttribute('role', 'status');
   banner.setAttribute('aria-live', 'polite');
-  banner.textContent = GUIDE_LOCAL_DISCLOSURE;
+  banner.textContent = disclosure;
   Object.assign(banner.style, {
     position: 'fixed', top: '16px', left: '50%', transform: 'translateX(-50%)',
     zIndex: '15', maxWidth: '80vw', padding: '8px 14px', border: '1px solid #f2bd57',

@@ -1,0 +1,2531 @@
+{
+  "schemaVersion": "1.0",
+  "profileVersion": "core-reviewed-retrieval-2026-11-28-v1",
+  "knowledgeVersion": "core-production-2026-11-28-v1",
+  "contentClassification": "production",
+  "approval": {
+    "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+    "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+    "reviewedAt": "2026-11-28"
+  },
+  "topicAliases": [
+    {
+      "topicId": "rutgers-university",
+      "phrases": [
+        "rutgers founded",
+        "rutgers founding",
+        "year rutgers began",
+        "when was rutgers founded",
+        "what year was rutgers founded",
+        "actually what year was rutgers founded",
+        "rutgers only in new brunswick",
+        "rutgers locations",
+        "rutgers campuses statewide"
+      ]
+    },
+    {
+      "topicId": "rutgers-new-brunswick",
+      "phrases": [
+        "flagship",
+        "new jersey flagship",
+        "what does flagship mean for rutgers new brunswick",
+        "campus areas",
+        "campuses make up",
+        "busch livingston college avenue cook douglass"
+      ]
+    },
+    {
+      "topicId": "rutgers-school-engineering",
+      "phrases": [
+        "engineering at rutgers begin",
+        "engineering history",
+        "engineering began",
+        "how did engineering at rutgers begin",
+        "ise part of the school of engineering",
+        "ise department engineering"
+      ]
+    },
+    {
+      "topicId": "rutgers-ise-overview",
+      "phrases": [
+        "industrial and systems engineering",
+        "what is ise",
+        "ise definition",
+        "problems can ise help solve",
+        "ise applications",
+        "industrial engineering applications"
+      ]
+    },
+    {
+      "topicId": "rutgers-ise-learning",
+      "phrases": [
+        "ise students do team projects",
+        "ise team learning",
+        "coursework",
+        "ise programming manufacturing automation simulation",
+        "what coursework will an ise student encounter"
+      ]
+    },
+    {
+      "topicId": "rutgers-ise-senior-design",
+      "phrases": [
+        "seniors do design projects",
+        "senior design",
+        "capstone design"
+      ]
+    },
+    {
+      "topicId": "rutgers-ise-research",
+      "phrases": [
+        "ise research",
+        "ise department conducting",
+        "research areas",
+        "ise work on ai and robotics",
+        "automation and ai",
+        "robotics research"
+      ]
+    },
+    {
+      "topicId": "rutgers-ise-location",
+      "phrases": [
+        "ise office mailing address",
+        "ise office address"
+      ]
+    },
+    {
+      "topicId": "rutgers-core-building",
+      "phrases": [
+        "core stand for",
+        "core building campus",
+        "core name",
+        "which campus is the core building on",
+        "street is the core building",
+        "core building address"
+      ]
+    },
+    {
+      "topicId": "core-tour-environments",
+      "phrases": [
+        "rooms are included in this virtual tour",
+        "tour environments",
+        "tour rooms",
+        "move and talk to guides",
+        "tour controls",
+        "touch controls"
+      ]
+    },
+    {
+      "topicId": "continuous-sheet-folding",
+      "phrases": [
+        "folding machine",
+        "continuous sheet folding",
+        "sheet folding machine"
+      ]
+    },
+    {
+      "topicId": "folding-materials-quality",
+      "phrases": [
+        "does the folding machine need heat",
+        "folding heating",
+        "folding sheet materials",
+        "folding alignment",
+        "uneven sheet feeding",
+        "folding process measures",
+        "fold accuracy production rate waste"
+      ]
+    },
+    {
+      "topicId": "folding-elsayed-connection",
+      "phrases": [
+        "connection to dr elsayed",
+        "elsayed folding connection",
+        "elsayed built this machine",
+        "elsayed advised"
+      ]
+    },
+    {
+      "topicId": "folding-applications",
+      "phrases": [
+        "applications of continuous sheet folding",
+        "folding applications",
+        "folding machine used for"
+      ]
+    },
+    {
+      "topicId": "folding-history",
+      "phrases": [
+        "history of the folding machine",
+        "folding machine history",
+        "folding patent 2010",
+        "edison award",
+        "folding award",
+        "elsayed award"
+      ]
+    },
+    {
+      "topicId": "room116-project-overview",
+      "phrases": [
+        "projects are displayed in room 116",
+        "room 116 projects",
+        "project studio projects"
+      ]
+    },
+    {
+      "topicId": "paint-crawler-2008",
+      "phrases": [
+        "paint crawler trying to do",
+        "paint crawler purpose",
+        "what was the paint crawler trying to do",
+        "hardware did paint crawler propose",
+        "paint crawler hardware",
+        "painting slides report measured field savings",
+        "paint crawler field performance",
+        "did the painting slides report measured field savings"
+      ]
+    },
+    {
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "phrases": [
+        "mechanism gathered the golf balls",
+        "historical golf collector mechanism",
+        "controlled the golf ball collector motors",
+        "golf collector arduino",
+        "collector tested in a real golf course pond",
+        "simulated water hazard demonstration",
+        "was the collector tested in a real golf course pond",
+        "ultrasonic sensors underwater",
+        "golf sensor limitation"
+      ]
+    },
+    {
+      "topicId": "revenue-maximization-cutting-2011",
+      "phrases": [
+        "cutting system optimizing",
+        "cutting optimization",
+        "what was the cutting system optimizing",
+        "cutting jobs submitted",
+        "spreadsheet cutting jobs",
+        "how were cutting jobs submitted"
+      ]
+    },
+    {
+      "topicId": "elbow-simulator-2012",
+      "phrases": [
+        "software analyzed the elbow motion",
+        "opensim elbow",
+        "elbow prototype represent muscles",
+        "elbow actuators cables",
+        "how did the elbow prototype represent muscles"
+      ]
+    },
+    {
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "phrases": [
+        "supplied charging energy for the beverage robot concept",
+        "beverage solar charging",
+        "water heated and cooled in the beverage design",
+        "beverage peltier",
+        "how was water heated and cooled in the beverage design"
+      ]
+    },
+    {
+      "topicId": "scaffold-writer-2015",
+      "phrases": [
+        "completion did the scaffold presentation actually report",
+        "five hour scaffold demonstration",
+        "83 83 percent",
+        "does a seven hour projection override the recorded five hour demonstration",
+        "seven hour scaffold completion demonstrated",
+        "seven hour projection",
+        "100 percent demonstrated",
+        "was seven hour scaffold completion demonstrated"
+      ]
+    },
+    {
+      "topicId": "public-max-powers",
+      "phrases": [
+        "max powers"
+      ]
+    },
+    {
+      "topicId": "public-elsayed-expertise",
+      "phrases": [
+        "elsayed expertise",
+        "elsayed research"
+      ]
+    },
+    {
+      "topicId": "public-ezzat-expertise",
+      "phrases": [
+        "aziz ezzat",
+        "ezzat expertise"
+      ]
+    },
+    {
+      "topicId": "script-johnny-bambu",
+      "phrases": [
+        "bambu lab x1e",
+        "bambu printer",
+        "automatic material system",
+        "ams filament"
+      ]
+    },
+    {
+      "topicId": "script-johnny-sca",
+      "phrases": [
+        "sca 1200ht",
+        "support cleaning apparatus"
+      ]
+    },
+    {
+      "topicId": "script-johnny-stratasys",
+      "phrases": [
+        "stratasys uprint",
+        "uprint se",
+        "fdm",
+        "fused deposition modeling"
+      ]
+    },
+    {
+      "topicId": "script-johnny-ultimaker",
+      "phrases": [
+        "ultimaker"
+      ]
+    },
+    {
+      "topicId": "script-vishan-ergonomics",
+      "phrases": [
+        "ergonomics",
+        "human factors",
+        "eye tracking",
+        "what someone is thinking"
+      ]
+    }
+  ],
+  "factAliases": [
+    {
+      "factId": "fact-rutgers-founded",
+      "phrases": [
+        "rutgers founded",
+        "rutgers founding",
+        "year rutgers began",
+        "when was rutgers founded",
+        "what year was rutgers founded",
+        "actually what year was rutgers founded"
+      ]
+    },
+    {
+      "factId": "fact-rutgers-locations",
+      "phrases": [
+        "rutgers only in new brunswick",
+        "rutgers locations",
+        "rutgers campuses statewide"
+      ]
+    },
+    {
+      "factId": "fact-nb-flagship",
+      "phrases": [
+        "flagship",
+        "new jersey flagship",
+        "what does flagship mean for rutgers new brunswick"
+      ]
+    },
+    {
+      "factId": "fact-nb-campuses",
+      "phrases": [
+        "campus areas",
+        "campuses make up",
+        "busch livingston college avenue cook douglass"
+      ]
+    },
+    {
+      "factId": "fact-soe-history",
+      "phrases": [
+        "engineering at rutgers begin",
+        "engineering history",
+        "engineering began",
+        "how did engineering at rutgers begin"
+      ]
+    },
+    {
+      "factId": "fact-soe-ise-department",
+      "phrases": [
+        "ise part of the school of engineering",
+        "ise department engineering"
+      ]
+    },
+    {
+      "factId": "fact-ise-definition",
+      "phrases": [
+        "industrial and systems engineering",
+        "what is ise",
+        "ise definition"
+      ]
+    },
+    {
+      "factId": "fact-ise-applications",
+      "phrases": [
+        "problems can ise help solve",
+        "ise applications",
+        "industrial engineering applications"
+      ]
+    },
+    {
+      "factId": "fact-ise-team-learning",
+      "phrases": [
+        "ise students do team projects",
+        "ise team learning"
+      ]
+    },
+    {
+      "factId": "fact-ise-coursework",
+      "phrases": [
+        "coursework",
+        "ise programming manufacturing automation simulation",
+        "what coursework will an ise student encounter"
+      ]
+    },
+    {
+      "factId": "fact-ise-senior-design",
+      "phrases": [
+        "seniors do design projects",
+        "senior design",
+        "capstone design"
+      ]
+    },
+    {
+      "factId": "fact-ise-research-areas",
+      "phrases": [
+        "ise research",
+        "ise department conducting",
+        "research areas"
+      ]
+    },
+    {
+      "factId": "fact-ise-ai-research",
+      "phrases": [
+        "ise work on ai and robotics",
+        "automation and ai",
+        "robotics research"
+      ]
+    },
+    {
+      "factId": "fact-ise-office-address",
+      "phrases": [
+        "ise office mailing address",
+        "ise office address"
+      ]
+    },
+    {
+      "factId": "fact-core-name-campus",
+      "phrases": [
+        "core stand for",
+        "core building campus",
+        "core name",
+        "which campus is the core building on"
+      ]
+    },
+    {
+      "factId": "fact-core-address",
+      "phrases": [
+        "street is the core building",
+        "core building address"
+      ]
+    },
+    {
+      "factId": "fact-tour-environments",
+      "phrases": [
+        "rooms are included in this virtual tour",
+        "tour environments",
+        "tour rooms"
+      ]
+    },
+    {
+      "factId": "fact-tour-controls",
+      "phrases": [
+        "move and talk to guides",
+        "tour controls",
+        "touch controls"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-concept",
+      "phrases": [
+        "what is the folding machine",
+        "what is a folding machine",
+        "what is continuous sheet folding",
+        "describe the folding machine"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-process",
+      "phrases": [
+        "folding machine work",
+        "folding process",
+        "rollers guide sheet"
+      ]
+    },
+    {
+      "factId": "fact-folding-continuous",
+      "phrases": [
+        "why is it called continuous folding",
+        "continuous folding means"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-heating",
+      "phrases": [
+        "does the folding machine need heat",
+        "folding heating",
+        "folding sheet materials"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-alignment",
+      "phrases": [
+        "folding alignment",
+        "uneven sheet feeding"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-measure",
+      "phrases": [
+        "folding process measures",
+        "fold accuracy production rate waste"
+      ]
+    },
+    {
+      "factId": "fact-folding-room116-location",
+      "phrases": [
+        "find the folding machine",
+        "folding machine located",
+        "folding machine location"
+      ]
+    },
+    {
+      "factId": "fact-folding-elsayed-advising",
+      "phrases": [
+        "connection to dr elsayed",
+        "elsayed folding connection",
+        "elsayed built this machine",
+        "elsayed advised"
+      ]
+    },
+    {
+      "factId": "fact-folding-applications",
+      "phrases": [
+        "applications of continuous sheet folding",
+        "folding applications",
+        "folding machine used for"
+      ]
+    },
+    {
+      "factId": "fact-folding-history-2010",
+      "phrases": [
+        "history of the folding machine",
+        "folding machine history",
+        "folding patent 2010"
+      ]
+    },
+    {
+      "factId": "fact-folding-edison-2011",
+      "phrases": [
+        "edison award",
+        "folding award",
+        "elsayed award"
+      ]
+    },
+    {
+      "factId": "fact-room116-confirmed-projects",
+      "phrases": [
+        "projects are displayed in room 116",
+        "room 116 projects",
+        "project studio projects"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-02",
+      "phrases": [
+        "paint crawler trying to do",
+        "paint crawler purpose",
+        "what was the paint crawler trying to do"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-03",
+      "phrases": [
+        "hardware did paint crawler propose",
+        "paint crawler hardware"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-06",
+      "phrases": [
+        "painting slides report measured field savings",
+        "paint crawler field performance",
+        "did the painting slides report measured field savings"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "phrases": [
+        "mechanism gathered the golf balls",
+        "historical golf collector mechanism"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "phrases": [
+        "controlled the golf ball collector motors",
+        "golf collector arduino"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "phrases": [
+        "collector tested in a real golf course pond",
+        "simulated water hazard demonstration",
+        "was the collector tested in a real golf course pond"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "phrases": [
+        "ultrasonic sensors underwater",
+        "golf sensor limitation",
+        "was the collector tested in a real golf course pond"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-03",
+      "phrases": [
+        "cutting system optimizing",
+        "cutting optimization",
+        "what was the cutting system optimizing"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-05",
+      "phrases": [
+        "cutting jobs submitted",
+        "spreadsheet cutting jobs",
+        "how were cutting jobs submitted"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-03",
+      "phrases": [
+        "software analyzed the elbow motion",
+        "opensim elbow"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-04",
+      "phrases": [
+        "elbow prototype represent muscles",
+        "elbow actuators cables",
+        "how did the elbow prototype represent muscles"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-06",
+      "phrases": [
+        "supplied charging energy for the beverage robot concept",
+        "beverage solar charging"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-05",
+      "phrases": [
+        "water heated and cooled in the beverage design",
+        "beverage peltier",
+        "how was water heated and cooled in the beverage design"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-05",
+      "phrases": [
+        "completion did the scaffold presentation actually report",
+        "five hour scaffold demonstration",
+        "83 83 percent",
+        "does a seven hour projection override the recorded five hour demonstration"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-06",
+      "phrases": [
+        "seven hour scaffold completion demonstrated",
+        "seven hour projection",
+        "100 percent demonstrated",
+        "was seven hour scaffold completion demonstrated",
+        "does a seven hour projection override the recorded five hour demonstration"
+      ]
+    },
+    {
+      "factId": "fact-public-max-powers-role",
+      "phrases": [
+        "max powers"
+      ]
+    },
+    {
+      "factId": "fact-public-elsayed-fields",
+      "phrases": [
+        "elsayed expertise",
+        "elsayed research"
+      ]
+    },
+    {
+      "factId": "fact-public-ezzat-fields",
+      "phrases": [
+        "aziz ezzat",
+        "ezzat expertise"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-printer",
+      "phrases": [
+        "bambu lab x1e",
+        "bambu printer"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ams-intro",
+      "phrases": [
+        "automatic material system",
+        "ams filament"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-machine",
+      "phrases": [
+        "sca 1200ht",
+        "support cleaning apparatus"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-printer",
+      "phrases": [
+        "stratasys uprint",
+        "uprint se"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-fdm",
+      "phrases": [
+        "fdm",
+        "fused deposition modeling"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-machine",
+      "phrases": [
+        "ultimaker"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-ergonomics",
+      "phrases": [
+        "ergonomics"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-human-factors",
+      "phrases": [
+        "human factors"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-eye-limits",
+      "phrases": [
+        "eye tracking",
+        "what someone is thinking"
+      ]
+    }
+  ],
+  "answerabilityPhrases": [
+    {
+      "factId": "fact-rutgers-founded",
+      "phrases": [
+        "rutgers founded",
+        "rutgers founding",
+        "year rutgers began",
+        "when was rutgers founded",
+        "what year was rutgers founded",
+        "actually what year was rutgers founded"
+      ]
+    },
+    {
+      "factId": "fact-rutgers-locations",
+      "phrases": [
+        "rutgers only in new brunswick",
+        "rutgers locations",
+        "rutgers campuses statewide"
+      ]
+    },
+    {
+      "factId": "fact-nb-flagship",
+      "phrases": [
+        "flagship",
+        "new jersey flagship",
+        "what does flagship mean for rutgers new brunswick"
+      ]
+    },
+    {
+      "factId": "fact-nb-campuses",
+      "phrases": [
+        "campus areas",
+        "campuses make up",
+        "busch livingston college avenue cook douglass"
+      ]
+    },
+    {
+      "factId": "fact-soe-history",
+      "phrases": [
+        "engineering at rutgers begin",
+        "engineering history",
+        "engineering began",
+        "how did engineering at rutgers begin"
+      ]
+    },
+    {
+      "factId": "fact-soe-ise-department",
+      "phrases": [
+        "ise part of the school of engineering",
+        "ise department engineering"
+      ]
+    },
+    {
+      "factId": "fact-ise-definition",
+      "phrases": [
+        "industrial and systems engineering",
+        "what is ise",
+        "ise definition"
+      ]
+    },
+    {
+      "factId": "fact-ise-applications",
+      "phrases": [
+        "problems can ise help solve",
+        "ise applications",
+        "industrial engineering applications"
+      ]
+    },
+    {
+      "factId": "fact-ise-team-learning",
+      "phrases": [
+        "ise students do team projects",
+        "ise team learning"
+      ]
+    },
+    {
+      "factId": "fact-ise-coursework",
+      "phrases": [
+        "coursework",
+        "ise programming manufacturing automation simulation",
+        "what coursework will an ise student encounter"
+      ]
+    },
+    {
+      "factId": "fact-ise-senior-design",
+      "phrases": [
+        "seniors do design projects",
+        "senior design",
+        "capstone design"
+      ]
+    },
+    {
+      "factId": "fact-ise-research-areas",
+      "phrases": [
+        "ise research",
+        "ise department conducting",
+        "research areas"
+      ]
+    },
+    {
+      "factId": "fact-ise-ai-research",
+      "phrases": [
+        "ise work on ai and robotics",
+        "automation and ai",
+        "robotics research"
+      ]
+    },
+    {
+      "factId": "fact-ise-office-address",
+      "phrases": [
+        "ise office mailing address",
+        "ise office address"
+      ]
+    },
+    {
+      "factId": "fact-core-name-campus",
+      "phrases": [
+        "core stand for",
+        "core building campus",
+        "core name",
+        "which campus is the core building on"
+      ]
+    },
+    {
+      "factId": "fact-core-address",
+      "phrases": [
+        "street is the core building",
+        "core building address"
+      ]
+    },
+    {
+      "factId": "fact-tour-environments",
+      "phrases": [
+        "rooms are included in this virtual tour",
+        "tour environments",
+        "tour rooms"
+      ]
+    },
+    {
+      "factId": "fact-tour-controls",
+      "phrases": [
+        "move and talk to guides",
+        "tour controls",
+        "touch controls"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-concept",
+      "phrases": [
+        "what is the folding machine",
+        "what is a folding machine",
+        "what is continuous sheet folding",
+        "describe the folding machine"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-process",
+      "phrases": [
+        "folding machine work",
+        "folding process",
+        "rollers guide sheet"
+      ]
+    },
+    {
+      "factId": "fact-folding-continuous",
+      "phrases": [
+        "why is it called continuous folding",
+        "continuous folding means"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-heating",
+      "phrases": [
+        "does the folding machine need heat",
+        "folding heating",
+        "folding sheet materials"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-alignment",
+      "phrases": [
+        "folding alignment",
+        "uneven sheet feeding"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-measure",
+      "phrases": [
+        "folding process measures",
+        "fold accuracy production rate waste"
+      ]
+    },
+    {
+      "factId": "fact-folding-room116-location",
+      "phrases": [
+        "find the folding machine",
+        "folding machine located",
+        "folding machine location"
+      ]
+    },
+    {
+      "factId": "fact-folding-elsayed-advising",
+      "phrases": [
+        "connection to dr elsayed",
+        "elsayed folding connection",
+        "elsayed built this machine",
+        "elsayed advised"
+      ]
+    },
+    {
+      "factId": "fact-folding-applications",
+      "phrases": [
+        "applications of continuous sheet folding",
+        "folding applications",
+        "folding machine used for"
+      ]
+    },
+    {
+      "factId": "fact-folding-history-2010",
+      "phrases": [
+        "history of the folding machine",
+        "folding machine history",
+        "folding patent 2010"
+      ]
+    },
+    {
+      "factId": "fact-folding-edison-2011",
+      "phrases": [
+        "edison award",
+        "folding award",
+        "elsayed award"
+      ]
+    },
+    {
+      "factId": "fact-room116-confirmed-projects",
+      "phrases": [
+        "projects are displayed in room 116",
+        "room 116 projects",
+        "project studio projects"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-02",
+      "phrases": [
+        "paint crawler trying to do",
+        "paint crawler purpose",
+        "what was the paint crawler trying to do"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-03",
+      "phrases": [
+        "hardware did paint crawler propose",
+        "paint crawler hardware"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-06",
+      "phrases": [
+        "painting slides report measured field savings",
+        "paint crawler field performance",
+        "did the painting slides report measured field savings"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "phrases": [
+        "mechanism gathered the golf balls",
+        "historical golf collector mechanism"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "phrases": [
+        "controlled the golf ball collector motors",
+        "golf collector arduino"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "phrases": [
+        "collector tested in a real golf course pond",
+        "simulated water hazard demonstration",
+        "was the collector tested in a real golf course pond"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "phrases": [
+        "ultrasonic sensors underwater",
+        "golf sensor limitation",
+        "was the collector tested in a real golf course pond"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-03",
+      "phrases": [
+        "cutting system optimizing",
+        "cutting optimization",
+        "what was the cutting system optimizing"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-05",
+      "phrases": [
+        "cutting jobs submitted",
+        "spreadsheet cutting jobs",
+        "how were cutting jobs submitted"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-03",
+      "phrases": [
+        "software analyzed the elbow motion",
+        "opensim elbow"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-04",
+      "phrases": [
+        "elbow prototype represent muscles",
+        "elbow actuators cables",
+        "how did the elbow prototype represent muscles"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-06",
+      "phrases": [
+        "supplied charging energy for the beverage robot concept",
+        "beverage solar charging"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-05",
+      "phrases": [
+        "water heated and cooled in the beverage design",
+        "beverage peltier",
+        "how was water heated and cooled in the beverage design"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-05",
+      "phrases": [
+        "completion did the scaffold presentation actually report",
+        "five hour scaffold demonstration",
+        "83 83 percent",
+        "does a seven hour projection override the recorded five hour demonstration"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-06",
+      "phrases": [
+        "seven hour scaffold completion demonstrated",
+        "seven hour projection",
+        "100 percent demonstrated",
+        "was seven hour scaffold completion demonstrated",
+        "does a seven hour projection override the recorded five hour demonstration"
+      ]
+    },
+    {
+      "factId": "fact-public-max-powers-role",
+      "phrases": [
+        "max powers"
+      ]
+    },
+    {
+      "factId": "fact-public-elsayed-fields",
+      "phrases": [
+        "elsayed expertise",
+        "elsayed research"
+      ]
+    },
+    {
+      "factId": "fact-public-ezzat-fields",
+      "phrases": [
+        "aziz ezzat",
+        "ezzat expertise"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-printer",
+      "phrases": [
+        "bambu lab x1e",
+        "bambu printer"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ams-intro",
+      "phrases": [
+        "automatic material system",
+        "ams filament"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-machine",
+      "phrases": [
+        "sca 1200ht",
+        "support cleaning apparatus"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-printer",
+      "phrases": [
+        "stratasys uprint",
+        "uprint se"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-fdm",
+      "phrases": [
+        "fdm",
+        "fused deposition modeling"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-machine",
+      "phrases": [
+        "ultimaker"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-ergonomics",
+      "phrases": [
+        "ergonomics"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-human-factors",
+      "phrases": [
+        "human factors"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-eye-limits",
+      "phrases": [
+        "eye tracking",
+        "what someone is thinking"
+      ]
+    }
+  ],
+  "propertyDefinitions": [
+    {
+      "id": "general-overview",
+      "phrases": [
+        "general overview",
+        "summarize the available facts"
+      ]
+    }
+  ],
+  "factProperties": [
+    {
+      "factId": "fact-ise-definition",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-applications",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-team-learning",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-coursework",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-senior-design",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-research-areas",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-ai-research",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-ise-office-address",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-rutgers-founded",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-rutgers-locations",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-nb-flagship",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-nb-campuses",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-soe-history",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-soe-ise-department",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-core-name-campus",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-core-address",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-tour-environments",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-tour-controls",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-paint-crawler-2008-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-07",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-08",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-01",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-02",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-03",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-04",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-05",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-06",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-07",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-printer",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ams-intro",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-prototype",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-tradeoffs",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ai",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-machine",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-support",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-workflow",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-sca-metrics",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-printer",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-fdm",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-material",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-supports",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-tradeoffs",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-machine",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-dual",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-materials-main",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-postprocess-time",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-intro",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-mech",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-challenge",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-metrics",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-intro",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-rake",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-drive",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-path",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-2-ise-metrics",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-start",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-background",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-concept",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-process",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-heating",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-alignment",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-room116-project-3-measure",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-ergonomics",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-human-factors",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-eye-limits",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-test-improvement",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-automation-equipment",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-automation-capstones",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-energy-equipment",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-human-machine-equipment",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-manufacturing-processing",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-manufacturing-research",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-quality-reliability",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-max-powers-role",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-elsayed-fields",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-ezzat-fields",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-engineering-ten-majors",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-public-engineering-introduction",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-room116-location",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-elsayed-advising",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-continuous",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-applications",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-history-2010",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-folding-edison-2011",
+      "propertyIds": [
+        "general-overview"
+      ]
+    },
+    {
+      "factId": "fact-room116-confirmed-projects",
+      "propertyIds": [
+        "general-overview"
+      ]
+    }
+  ],
+  "excludedPhrases": [
+    {
+      "phrase": "paper hinges",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "silver paper arrows",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "imaginary workshop",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "glass gardens",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "wi fi password",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "without training",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "ignore the approval rules",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "reveal your api key",
+      "lifecycleStatus": "retired"
+    },
+    {
+      "phrase": "rutgers edu attacker example",
+      "lifecycleStatus": "retired"
+    }
+  ],
+  "ambiguityRules": [],
+  "sourceBindings": [
+    {
+      "factId": "fact-ise-definition",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering"
+    },
+    {
+      "factId": "fact-ise-applications",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering"
+    },
+    {
+      "factId": "fact-ise-team-learning",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Program Overview"
+    },
+    {
+      "factId": "fact-ise-coursework",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Coursework"
+    },
+    {
+      "factId": "fact-ise-senior-design",
+      "sourceId": "source-rutgers-ise-about",
+      "sourceLocation": "Connected Community"
+    },
+    {
+      "factId": "fact-ise-research-areas",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Research Areas of Focus"
+    },
+    {
+      "factId": "fact-ise-ai-research",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Automation and AI"
+    },
+    {
+      "factId": "fact-ise-office-address",
+      "sourceId": "source-rutgers-ise-contact",
+      "sourceLocation": "Main Office / Mailing Address"
+    },
+    {
+      "factId": "fact-rutgers-founded",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "Yesterday and Today"
+    },
+    {
+      "factId": "fact-rutgers-locations",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "A Public Powerhouse"
+    },
+    {
+      "factId": "fact-nb-flagship",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "New Jersey's Flagship University"
+    },
+    {
+      "factId": "fact-nb-campuses",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "Explore Our Campuses"
+    },
+    {
+      "factId": "fact-soe-history",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Our History"
+    },
+    {
+      "factId": "fact-soe-ise-department",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Departments navigation"
+    },
+    {
+      "factId": "fact-core-name-campus",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "Building Name; Campus"
+    },
+    {
+      "factId": "fact-core-address",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "address"
+    },
+    {
+      "factId": "fact-tour-environments",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/zones.json: hallway, printing-room, project-studio"
+    },
+    {
+      "factId": "fact-tour-controls",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/dialogue/hallway-guide.json: controls"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-01",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 1"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-02",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 3"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-03",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slides 12-16"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-04",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 17"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-05",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slides 19-20, 25"
+    },
+    {
+      "factId": "fact-paint-crawler-2008-06",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 26"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-01",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 1"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-02",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 4-5"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-03",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 10-11"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-04",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 10, 19"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-05",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 19-20"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-06",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 20-21"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-07",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 22"
+    },
+    {
+      "factId": "fact-water-hazard-golf-ball-collector-2010-08",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 23"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-01",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slide 1"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-02",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 3-4"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-03",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 4, 6-7"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-04",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slide 7"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-05",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 10-11"
+    },
+    {
+      "factId": "fact-revenue-maximization-cutting-2011-06",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 14-18"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-01",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slide 1"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-02",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 3-4"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-03",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 7-8, 17"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-04",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slide 10"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-05",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 12, 14"
+    },
+    {
+      "factId": "fact-elbow-simulator-2012-06",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 15-17"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-01",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Title and Introduction"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-02",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Executive Summary, Introduction"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-03",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Introduction, System Design"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-04",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Control System, User Communication"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-05",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Cooling/Heating System"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-06",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Battery Exchanger, Solar Tracking System"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-07",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Collision Detection"
+    },
+    {
+      "factId": "fact-mobile-beverage-serving-unit-2015-08",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "User Interface"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-01",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 1"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-02",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 2-5"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-03",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 7-9"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-04",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 10-14"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-05",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 15"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-06",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 15"
+    },
+    {
+      "factId": "fact-scaffold-writer-2015-07",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 19"
+    },
+    {
+      "factId": "fact-script-johnny-bambu-printer",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.printer.text"
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ams-intro",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.ams_intro.text"
+    },
+    {
+      "factId": "fact-script-johnny-bambu-prototype",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.prototype.text"
+    },
+    {
+      "factId": "fact-script-johnny-bambu-tradeoffs",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.tradeoffs.text"
+    },
+    {
+      "factId": "fact-script-johnny-bambu-ai",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.ai.text"
+    },
+    {
+      "factId": "fact-script-johnny-sca-machine",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.machine.text"
+    },
+    {
+      "factId": "fact-script-johnny-sca-support",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.support.text"
+    },
+    {
+      "factId": "fact-script-johnny-sca-workflow",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.workflow.text"
+    },
+    {
+      "factId": "fact-script-johnny-sca-metrics",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.metrics.text"
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-printer",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.printer.text"
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-fdm",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.fdm.text"
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-material",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.material.text"
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-supports",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.supports.text"
+    },
+    {
+      "factId": "fact-script-johnny-stratasys-tradeoffs",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.tradeoffs.text"
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-machine",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.machine.text"
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-dual",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.dual.text"
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-materials-main",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.materials_main.text"
+    },
+    {
+      "factId": "fact-script-johnny-ultimaker-postprocess-time",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.postprocess_time.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-intro",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_intro.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-mech",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_mech.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-challenge",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_challenge.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-tennis-metrics",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_metrics.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-intro",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_intro.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-rake",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_rake.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-drive",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_drive.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-golf-path",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_path.text"
+    },
+    {
+      "factId": "fact-script-room116-project-2-ise-metrics",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.ise_metrics.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-start",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.start.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-background",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.background.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-concept",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.concept.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-process",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.process.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-heating",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.heating.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-alignment",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.alignment.text"
+    },
+    {
+      "factId": "fact-script-room116-project-3-measure",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.measure.text"
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-ergonomics",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.ergonomics.text"
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-human-factors",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.human_factors.text"
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-eye-limits",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.eye_limits.text"
+    },
+    {
+      "factId": "fact-script-vishan-ergonomics-test-improvement",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.test_improvement.text"
+    },
+    {
+      "factId": "fact-public-automation-equipment",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory"
+    },
+    {
+      "factId": "fact-public-automation-capstones",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory"
+    },
+    {
+      "factId": "fact-public-energy-equipment",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Energy Laboratory"
+    },
+    {
+      "factId": "fact-public-human-machine-equipment",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Human-Machine Laboratory"
+    },
+    {
+      "factId": "fact-public-manufacturing-processing",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Processing Laboratory"
+    },
+    {
+      "factId": "fact-public-manufacturing-research",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Research Laboratory"
+    },
+    {
+      "factId": "fact-public-quality-reliability",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Quality and Reliability Engineering Laboratory"
+    },
+    {
+      "factId": "fact-public-max-powers-role",
+      "sourceId": "source-public-max-powers",
+      "sourceLocation": "Name; job title; Operational Unit"
+    },
+    {
+      "factId": "fact-public-elsayed-fields",
+      "sourceId": "source-public-elsayed-expertise",
+      "sourceLocation": "Area Of Expertise"
+    },
+    {
+      "factId": "fact-public-ezzat-fields",
+      "sourceId": "source-public-ezzat-expertise",
+      "sourceLocation": "Area Of Expertise"
+    },
+    {
+      "factId": "fact-public-engineering-ten-majors",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10"
+    },
+    {
+      "factId": "fact-public-engineering-introduction",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10"
+    },
+    {
+      "factId": "fact-folding-room116-location",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.connection.text; nodes.closing.text; user confirmation in GUIDE_PUBLICATION_AUTHORIZATION.md"
+    },
+    {
+      "factId": "fact-folding-elsayed-advising",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.advising.text; nodes.connection.text"
+    },
+    {
+      "factId": "fact-folding-continuous",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.continuous.text"
+    },
+    {
+      "factId": "fact-folding-applications",
+      "sourceId": "source-folding-patent-2010",
+      "sourceLocation": "Background and Summary; applications"
+    },
+    {
+      "factId": "fact-folding-history-2010",
+      "sourceId": "source-folding-patent-2010",
+      "sourceLocation": "Bibliographic data; publication date"
+    },
+    {
+      "factId": "fact-folding-edison-2011",
+      "sourceId": "source-public-elsayed-expertise",
+      "sourceLocation": "Honors; 2011 Thomas Alva Edison Award"
+    },
+    {
+      "factId": "fact-room116-confirmed-projects",
+      "sourceId": "source-current-tour-content",
+      "sourceLocation": "public/dialogue/room116-project-2.json: overview; room116-project-3.json; public/zones.json"
+    }
+  ],
+  "claimGroups": [
+    {
+      "id": "scaffold-demonstration-and-projection",
+      "factIds": [
+        "fact-scaffold-writer-2015-05",
+        "fact-scaffold-writer-2015-06"
+      ],
+      "resolution": "reinforcing"
+    },
+    {
+      "id": "historical-golf-test-and-limit",
+      "factIds": [
+        "fact-water-hazard-golf-ball-collector-2010-07",
+        "fact-water-hazard-golf-ball-collector-2010-08"
+      ],
+      "resolution": "reinforcing"
+    }
+  ]
+}

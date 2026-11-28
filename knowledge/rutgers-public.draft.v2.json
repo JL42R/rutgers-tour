@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0",
+  "knowledgeVersion": "rutgers-public-2026-11-24-draft2",
+  "contentClassification": "production",
+  "sources": [
+    {
+      "id": "source-rutgers-ise-admissions",
+      "title": "Rutgers ISE Undergraduate Admissions",
+      "reference": "https://ise.rutgers.edu/admissions-undergraduate",
+      "location": "What is Industrial and Systems Engineering; Program Overview; Coursework",
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-ise-about",
+      "title": "Rutgers ISE About the Department",
+      "reference": "https://ise.rutgers.edu/about-department-industrial-and-systems-engineering",
+      "location": "Connected Community",
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-ise-research",
+      "title": "Rutgers ISE Research Areas",
+      "reference": "https://ise.rutgers.edu/research-areas",
+      "location": "Research Areas of Focus; Automation and AI",
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-ise-contact",
+      "title": "Rutgers ISE Contact Us",
+      "reference": "https://ise.rutgers.edu/contact",
+      "location": "Main Office / Mailing Address",
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-university-about",
+      "title": "About Rutgers University",
+      "reference": "https://www.rutgers.edu/about-rutgers",
+      "location": "Yesterday and Today; A Public Powerhouse",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-nb-about",
+      "title": "About Rutgers-New Brunswick",
+      "reference": "https://newbrunswick.rutgers.edu/about",
+      "location": "New Jersey's Flagship University; Explore Our Campuses",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-soe-about",
+      "title": "About Rutgers School of Engineering",
+      "reference": "https://soe.rutgers.edu/about",
+      "location": "Our History; Departments navigation",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-rutgers-core-classroom",
+      "title": "Rutgers Digital Classroom Services: CoRE",
+      "reference": "https://webapps.rutgers.edu/dcs/classrooms/computing-research-education-building-core-room-101",
+      "location": "Building Name; Campus; address",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "source-tour-repository",
+      "title": "Rutgers CORE tour repository configuration",
+      "reference": "https://github.com/JL42R/rutgers-tour/tree/a245926",
+      "location": "public/zones.json; public/dialogue/hallway-guide.json",
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    }
+  ],
+  "topics": [
+    {
+      "id": "rutgers-ise-overview",
+      "label": "What industrial and systems engineering studies",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-definition",
+        "fact-ise-applications"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-ise-learning",
+      "label": "Rutgers ISE undergraduate learning",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-team-learning",
+        "fact-ise-coursework"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-ise-senior-design",
+      "label": "Rutgers ISE senior design",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-senior-design"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-ise-research",
+      "label": "Rutgers ISE research areas",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-research-areas",
+        "fact-ise-ai-research"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-ise-location",
+      "label": "Rutgers ISE main office address",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-office-address"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-university",
+      "label": "Rutgers University history and locations",
+      "category": "rutgers-university",
+      "factIds": [
+        "fact-rutgers-founded",
+        "fact-rutgers-locations"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-new-brunswick",
+      "label": "Rutgers New Brunswick campuses",
+      "category": "rutgers-university",
+      "factIds": [
+        "fact-nb-flagship",
+        "fact-nb-campuses"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-school-engineering",
+      "label": "Rutgers School of Engineering",
+      "category": "school-of-engineering",
+      "factIds": [
+        "fact-soe-history",
+        "fact-soe-ise-department"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "rutgers-core-building",
+      "label": "Computing Research and Education building CoRE",
+      "category": "core-building",
+      "factIds": [
+        "fact-core-name-campus",
+        "fact-core-address"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "core-tour-environments",
+      "label": "CORE virtual tour environments and controls",
+      "category": "tour-environments",
+      "factIds": [
+        "fact-tour-environments",
+        "fact-tour-controls"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-ise-definition",
+      "topicId": "rutgers-ise-overview",
+      "content": "Industrial and systems engineering combines technical methods, data analysis and economic reasoning to improve systems involving people, information and technology.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-applications",
+      "topicId": "rutgers-ise-overview",
+      "content": "Rutgers lists healthcare, logistics, transport, energy, manufacturing and finance among the areas where ISE methods can be applied.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-team-learning",
+      "topicId": "rutgers-ise-learning",
+      "content": "The Rutgers ISE undergraduate program combines classroom learning with multidisciplinary team projects and laboratory experiences.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Program Overview",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-coursework",
+      "topicId": "rutgers-ise-learning",
+      "content": "Rutgers describes undergraduate ISE coursework in coding, production, automation and simulation, alongside the Design I and Design II sequence.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Coursework",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-senior-design",
+      "topicId": "rutgers-ise-senior-design",
+      "content": "In Rutgers ISE senior design, student teams address real-world problems while considering practical production constraints, ethical responsibilities and customer requirements.",
+      "sourceId": "source-rutgers-ise-about",
+      "sourceLocation": "Connected Community",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-research-areas",
+      "topicId": "rutgers-ise-research",
+      "content": "Rutgers ISE identifies manufacturing, data science, energy, optimization, AI and robotics as important research areas.",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Research Areas of Focus",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-ai-research",
+      "topicId": "rutgers-ise-research",
+      "content": "The department describes automation and AI research involving autonomous systems, robotics, digital twins, simulation and control.",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Automation and AI",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-ise-office-address",
+      "topicId": "rutgers-ise-location",
+      "content": "Rutgers lists the ISE main office in the Computing Research and Education Building (CoRE), Room 201, at 96 Frelinghuysen Road in Piscataway, New Jersey.",
+      "sourceId": "source-rutgers-ise-contact",
+      "sourceLocation": "Main Office / Mailing Address",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 2,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-rutgers-founded",
+      "topicId": "rutgers-university",
+      "content": "Rutgers traces its founding to 1766.",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "Yesterday and Today",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-rutgers-locations",
+      "topicId": "rutgers-university",
+      "content": "Rutgers has locations in New Brunswick, Newark and Camden, as well as a statewide academic and clinical health sciences presence.",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "A Public Powerhouse",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-nb-flagship",
+      "topicId": "rutgers-new-brunswick",
+      "content": "Rutgers-New Brunswick is New Jersey's flagship public university and a member of the Association of American Universities.",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "New Jersey's Flagship University",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-nb-campuses",
+      "topicId": "rutgers-new-brunswick",
+      "content": "Rutgers-New Brunswick presents its campus areas as Busch, Livingston, College Avenue and Cook/Douglass.",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "Explore Our Campuses",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-soe-history",
+      "topicId": "rutgers-school-engineering",
+      "content": "Engineering education at Rutgers began with a class of seven students in 1864, as part of Rutgers Scientific School.",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Our History",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-soe-ise-department",
+      "topicId": "rutgers-school-engineering",
+      "content": "Industrial and Systems Engineering is one of the departments listed by Rutgers School of Engineering.",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Departments navigation",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-core-name-campus",
+      "topicId": "rutgers-core-building",
+      "content": "Rutgers identifies CoRE as the Computing Research and Education Building on Busch Campus.",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "Building Name; Campus",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-core-address",
+      "topicId": "rutgers-core-building",
+      "content": "The CoRE building address is 96 Frelinghuysen Road, Piscataway, New Jersey.",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "address",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-tour-environments",
+      "topicId": "core-tour-environments",
+      "content": "This virtual tour includes the hallway, the 3D Printing Room and the Project Studio, Room 116.",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/zones.json: hallway, printing-room, project-studio",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    },
+    {
+      "id": "fact-tour-controls",
+      "topicId": "core-tour-environments",
+      "content": "In this tour, use WASD or the arrow keys to move, the mouse to look around and E to talk to guides. Tour Progress tracks the scripted conversations.",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/dialogue/hallway-guide.json: controls",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "draft",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-24",
+      "approval": null
+    }
+  ],
+  "specialists": [],
+  "zones": []
+}

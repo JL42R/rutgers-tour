@@ -1,0 +1,73 @@
+import { searchReservationCost } from './guide-search-profile.js';
+
+const DAY = 86400000;
+const MINUTE = 60000;
+
+function positive(value, fallback, maximum) {
+  const n = value === undefined ? fallback : Number(value);
+  if (!Number.isSafeInteger(n) || n < 1 || n > maximum) throw new TypeError('Invalid Guide budget configuration.');
+  return n;
+}
+
+/** One durable object name for the whole deployment; never one per visitor. */
+export class GuideBudget {
+  constructor(ctx, env) { this.storage = ctx.storage; this.env = env; }
+
+  async fetch(request) {
+    const reply = (value, status = 200) => new Response(JSON.stringify(value), {
+      status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+    });
+    try {
+      const path = new URL(request.url).pathname;
+      if (request.method !== 'POST' || !['/admit', '/reserve', '/release'].includes(path)) return reply({ allowed: false }, 405);
+      const data = await request.json();
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return reply({ allowed: false }, 400);
+      // Release-reviewed undiscounted prices, in micro-USD per million tokens.
+      // Input byte bound + 2048 protocol/token overhead; output includes reasoning.
+      const inputRate = positive(this.env.GUIDE_INPUT_RATE_MICRO_USD_PER_MILLION, undefined, 1000000000);
+      const outputRate = positive(this.env.GUIDE_OUTPUT_RATE_MICRO_USD_PER_MILLION, undefined, 1000000000);
+      if (data.operation !== undefined && !['answer', 'web_search'].includes(data.operation)) return reply({ allowed: false }, 400);
+      const cost = data.operation === 'web_search'
+        ? searchReservationCost(this.env, inputRate, outputRate)
+        : Math.ceil((34816 * inputRate + 600 * outputRate) / 1000000);
+      const dailyBudget = positive(this.env.GUIDE_DAILY_BUDGET_MICRO_USD, 500000, 5000000);
+      const lifetimeBudget = positive(this.env.GUIDE_LIFETIME_BUDGET_MICRO_USD, 1000000, 10000000);
+      const now = Date.now();
+      const day = Math.floor(now / DAY); const minute = Math.floor(now / MINUTE);
+      return await this.storage.transaction(async txn => {
+        const stored = await txn.get('ledger');
+        const ledger = stored ?? { day, minute, lifetimeSpent: 0, lifetimeAttempts: 0,
+          dailySpent: 0, dailyCalls: 0, dailyAdmissions: 0, clients: {}, leases: [] };
+        if (ledger.day !== day) Object.assign(ledger, { day, dailySpent: 0, dailyCalls: 0, dailyAdmissions: 0 });
+        if (ledger.minute !== minute) Object.assign(ledger, { minute, clients: {} });
+        ledger.leases = ledger.leases.filter(lease => lease.expiresAt > now);
+        if (path === '/release') {
+          if (typeof data.leaseId !== 'string') return reply({ allowed: false }, 400);
+          ledger.leases = ledger.leases.filter(lease => lease.id !== data.leaseId);
+          await txn.put('ledger', ledger); return reply({ allowed: true });
+        }
+        if (typeof data.client !== 'string' || !/^[a-f0-9]{64}$/.test(data.client)) return reply({ allowed: false }, 400);
+        const client = ledger.clients[data.client] ?? { admissions: 0, calls: 0 };
+        // Bound retained clients and ingress even if an attacker rotates IPs.
+        if (!ledger.clients[data.client] && Object.keys(ledger.clients).length >= 128) return reply({ allowed: false }, 429);
+        if (path === '/admit') {
+          if (client.admissions >= 8 || ledger.dailyAdmissions >= 500) return reply({ allowed: false }, 429);
+          client.admissions += 1; ledger.dailyAdmissions += 1;
+        } else {
+          if (client.calls >= 4 || ledger.dailyCalls >= 100 || ledger.leases.length >= 2 ||
+              ledger.dailySpent + cost > dailyBudget || ledger.lifetimeSpent + cost > lifetimeBudget ||
+              ledger.lifetimeAttempts >= 1000) return reply({ allowed: false }, 429);
+          client.calls += 1; ledger.dailyCalls += 1; ledger.dailySpent += cost;
+          ledger.lifetimeSpent += cost; ledger.lifetimeAttempts += 1;
+          const leaseId = crypto.randomUUID();
+          ledger.leases.push({ id: leaseId, expiresAt: now + 35000 });
+          ledger.clients[data.client] = client;
+          await txn.put('ledger', ledger);
+          return reply({ allowed: true, leaseId });
+        }
+        ledger.clients[data.client] = client;
+        await txn.put('ledger', ledger); return reply({ allowed: true });
+      });
+    } catch { return reply({ allowed: false }, 503); }
+  }
+}

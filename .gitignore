@@ -2,6 +2,12 @@ node_modules/
 dist/
 .DS_Store
 .claude/settings.local.json
+# Local Cloudflare state/cache must not enter source control.
+.wrangler/
+# Server credentials must never enter source control.
+.env
+.env.*
+.dev.vars*
 # Large raw data stays out of git — only finished splats in public/splats go in
 captures/
 data/

@@ -206,7 +206,7 @@ export class Dialogue {
     } else {
       this.completionEligible = node.completion !== false;
       if (this.activeQuestionProvider) {
-        addButton('1. Ask a development question', () => this.showAIQuestionForm());
+        addButton(`1. ${this.activeQuestionProvider.questionButtonLabel ?? 'Ask a development question'}`, () => this.showAIQuestionForm());
         addButton('2. Close', () => this.close());
       } else {
         addButton('Close', () => this.close());
@@ -268,16 +268,29 @@ export class Dialogue {
 
     actions.append(askButton, cancelButton);
     form.append(input, actions);
+    let searchConsent;
+    if (provider?.supportsWebSearch === true) {
+      const label = document.createElement('label');
+      searchConsent = document.createElement('input');
+      searchConsent.type = 'checkbox';
+      searchConsent.checked = false;
+      const wording = 'Allow live Rutgers web search for this question. Your question will be sent to the AI provider.';
+      searchConsent.setAttribute('aria-label', wording);
+      const consentText = document.createElement('span');
+      consentText.textContent = wording;
+      label.append(searchConsent, consentText);
+      form.appendChild(label);
+    }
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      void this.submitAIQuestion(input, askButton, cancelButton);
+      void this.submitAIQuestion(input, askButton, cancelButton, searchConsent);
     });
     this.choicesEl.appendChild(form);
     input.focus();
     this.speakCurrentText();
   }
 
-  async submitAIQuestion(input, askButton, cancelButton) {
+  async submitAIQuestion(input, askButton, cancelButton, searchConsent) {
     if (this.aiSubmitting || !this.aiMode) return;
     const provider = this.activeQuestionProvider;
     const question = input.value.trim();
@@ -304,11 +317,13 @@ export class Dialogue {
       this.activeQuestionProvider === provider && this.aiRequestVersion === requestVersion;
     this.showQuestionProviderResponse(provider.pendingMessage, true);
     try {
-      const outcome = await provider.ask(question);
+      const webConsent = searchConsent?.checked === true;
+      if (searchConsent) searchConsent.checked = false;
+      const outcome = await provider.ask(question, { webConsent });
       if (!acceptsResult() || outcome?.stale) return;
       const response = typeof outcome?.response === 'string' && outcome.response.trim()
         ? outcome.response.trim() : provider.errorMessage;
-      this.showQuestionProviderResponse(response);
+      this.showQuestionProviderResponse(response, false, outcome);
     } catch {
       if (acceptsResult()) this.showQuestionProviderResponse(provider.errorMessage);
     }
@@ -337,11 +352,15 @@ export class Dialogue {
     this.speakCurrentText();
   }
 
-  showQuestionProviderResponse(response, pending = false) {
+  showQuestionProviderResponse(response, pending = false, outcome = null) {
     this.aiSubmitting = pending;
     this.choiceShortcutsEnabled = true;
     this.textEl.textContent = response;
     this.currentText = this.textEl.textContent;
+    if (!pending && outcome && this.activeQuestionProvider?.renderResponse) {
+      try { this.activeQuestionProvider.renderResponse(this.textEl, outcome); }
+      catch { this.textEl.textContent = this.activeQuestionProvider.errorMessage; this.currentText = this.textEl.textContent; }
+    }
     this.choicesEl.innerHTML = '';
     const addButton = (label, action) => {
       const button = document.createElement('button');

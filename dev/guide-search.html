@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORE Guide search development preview</title>
+<style>body{font:1rem/1.6 system-ui;max-width:48rem;margin:2rem auto;padding:1rem;background:#fafafa;color:#222}label{display:block;margin:1rem 0}input[type=text]{width:95%;padding:.7rem}button{padding:.7rem 1rem}a{color:#a00}#result{margin-top:2rem}</style>
+<h1>Rutgers public search — development preview</h1>
+<p>Live information is separate from locally approved tour facts. Sending a search can incur API charges. This page is excluded from the production build.</p>
+<form id="search">
+  <label for="question">Public Rutgers question</label><input id="question" type="text" maxlength="300" required>
+  <label><input id="consent" type="checkbox" required> Use live Rutgers web search for this question</label>
+  <button>Search official Rutgers sources</button>
+</form>
+<section id="result" aria-live="polite"></section>
+<script type="module">
+import { renderGuideWebResult } from '/src/guide-web-result.js';
+const form = document.getElementById('search');
+const container = document.getElementById('result');
+let active;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!import.meta.env.DEV || location.origin !== 'http://127.0.0.1:4179') return;
+  active?.abort(); const controller = new AbortController(); active = controller;
+  const timer = setTimeout(() => controller.abort(), 15000);
+  const question = document.getElementById('question').value;
+  const consent = document.getElementById('consent').checked;
+  document.getElementById('consent').checked = false;
+  container.textContent = 'Searching official Rutgers sources…';
+  try {
+    const response = await fetch('http://127.0.0.1:4189/guide-search', {
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',
+      body:JSON.stringify({question,consent}),
+      signal:controller.signal
+    });
+    const value = await response.json();
+    if (active !== controller) return;
+    if (!response.ok || value.kind !== 'live_web') throw new Error();
+    if (value.status === 'answered') renderGuideWebResult(container,value);
+    else container.textContent = value.answerText;
+  } catch { if (active === controller) container.textContent = 'The optional search preview is unavailable. Check the local server configuration.'; }
+  finally {clearTimeout(timer);}
+});
+</script>
+</html>

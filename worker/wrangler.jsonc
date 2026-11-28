@@ -1,0 +1,17 @@
+{
+  "name": "rutgers-core-guide",
+  "main": "src/production-guide.js",
+  "compatibility_date": "2026-11-24",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "GUIDE_ENABLED": "0",
+    "GUIDE_ANSWER_MODE": "grounded",
+    "GUIDE_RELEASE_KNOWLEDGE_VERSION": "core-production-2026-11-28-v1"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "GUIDE_BUDGET", "class_name": "GuideBudget" }]
+  },
+  "migrations": [{ "tag": "guide-budget-v1", "new_sqlite_classes": ["GuideBudget"] }],
+  "observability": { "enabled": false }
+}

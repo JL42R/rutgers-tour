@@ -1,5 +1,53 @@
 # Development-only localhost CORE Guide browser preview
 
+The explicit server-side OpenAI opt-in is documented in [GUIDE_RUNTIME.md](GUIDE_RUNTIME.md).
+It uses separate port 4189. This page's mock browser URL remains pinned to the fake
+provider on port 4188 and never activates paid requests.
+
+## Live OpenAI browser opt-in — 2026-11-17
+
+The same hallway Guide can now use the explicit development-only URL:
+
+```text
+http://127.0.0.1:4179/?guideLive=1&guideBackend=local&guideProfile=retrieval-quality
+```
+
+Use `guideLive=1` instead of `guideMock=1`; never combine them. Duplicate mode,
+backend or profile flags fail closed. The page must be served from `127.0.0.1` under
+Vite development mode. Production builds remove both connectors regardless of flags.
+
+After a separately authorized real test, configure the backend in its own PowerShell
+window using the masked-input procedure in [GUIDE_RUNTIME.md](GUIDE_RUNTIME.md), then
+run `node dev/guide-local-server.js --provider openai --profile retrieval-quality`.
+Keep or start the Vite server on `127.0.0.1:4179` in a separate, credential-free shell.
+The live URL talks only to `http://127.0.0.1:4189/guide`; the mock URL talks only to
+4188. A missing live backend produces an error and never falls back to mock.
+
+The banner and question form distinguish **fictional information / simulated
+provider** from **fictional test information / real OpenAI API**. Neither mode claims
+approved Rutgers knowledge. Questions, follow-ups, source IDs, cancellation and
+focus behavior reuse the existing Dialogue. No NPC, placement or route changes.
+The automatic welcome stays scripted and excludes the question provider.
+
+The live client deadline is 15 seconds, with a maximum configurable session deadline
+of 30 seconds; the mock default remains four seconds. The server's model deadline,
+token and provider-attempt limits remain authoritative. The default model deadline
+is three seconds; for an authorized first test, the documented ten-second setting
+leaves time for the server to fail safely before the live browser deadline.
+
+No API key or model setting belongs in this URL. Both endpoints reject arbitrary
+hosts, ports, userinfo, redirects and credential-bearing endpoint selectors. The
+browser sends only the existing question/request-ID/bounded-context envelope, with
+credentials omitted, no-store caching and no referrer. Only the Node process reads
+credentials. No transcript or key storage is introduced.
+
+The new automated tests exercise the live connector through real loopback HTTP and
+the real runtime with a fake provider transport, plus the actual Dialogue under its
+DOM test harness. They do not make paid requests or claim a new Chrome/NVDA live
+walkthrough. The user separately confirmed the existing mock in the actual 3D tour.
+
+The sections below preserve the original mock preview instructions and evidence.
+
 > **Status (2026-11-02).** Every #47 stage is merged into main: contracts/schema (#70), ingestion (#71), retrieval (#72), Worker handler (#73/#74), evaluations (#75), OpenAI adapter (#78), localhost bridge (#79) and development browser preview (#80). Wording below such as "this stage", "not integrated" or "remains in the handoff" describes this document's original checkpoint. Still true: all knowledge is synthetic, the provider is fake, nothing is deployed, and the production build excludes the preview. The AI guide is now a required single NPC that supplements the scripted guides; see `docs/PLAN.md` (2026-11-02 addendum).
 
 Stage 69E.2 connects the existing hallway CORE Guide Dialogue to the localhost Worker bridge and

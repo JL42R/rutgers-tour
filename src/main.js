@@ -15,6 +15,8 @@ import { room116ArrivalPosition } from './room116-arrival.js';
 import { allowsDoorTransition } from './door-transition-policy.js';
 import { room116ExitStop } from './room116-door-stop.js';
 import { debugEquipment, equipmentPlaceholder, installEquipmentDebug } from './equipment-debug.js';
+import { HOSTED_GUIDE_CONFIG } from './guide-hosted-config.js';
+import { createHostedHallwayQuestionProvider } from './guide-hallway-hosted.js';
 
 const app = document.getElementById('app');
 
@@ -80,6 +82,11 @@ dialogue.onComplete = (npcId) => {
 };
 tracker.onReset = () => dialogue.completedNpcIds.clear();
 
+// Register only the hallway Guide; the automatic welcome stays scripted.
+if (HOSTED_GUIDE_CONFIG.enabled === true) {
+  dialogue.registerQuestionProvider('hallway-guide', createHostedHallwayQuestionProvider(HOSTED_GUIDE_CONFIG));
+}
+
 // The localhost provider and fictional catalogs are never imported by a production build.
 let room116Editor = null;
 if (import.meta.env.DEV) {
@@ -89,11 +96,18 @@ if (import.meta.env.DEV) {
     });
   }
   const guideParams = new URLSearchParams(window.location.search);
-  if (guideParams.get('guideMock') === '1' && guideParams.get('guideBackend') === 'local') {
+  const guideFlags = ['guideMock', 'guideLive'].filter(key => guideParams.has(key));
+  if (HOSTED_GUIDE_CONFIG.enabled !== true && window.location.hostname === '127.0.0.1' && guideParams.get('guideBackend') === 'local' &&
+      guideParams.getAll('guideBackend').length === 1 && guideParams.getAll('guideProfile').length <= 1 &&
+      guideFlags.length === 1 && guideParams.getAll(guideFlags[0]).length === 1 &&
+      guideParams.get(guideFlags[0]) === '1') {
     void import('./guide-hallway-local.js').then((local) => {
-      const provider = local.createHallwayLocalQuestionProvider({ search: window.location.search });
+      if (!local.isHallwayLocalEnabled({ isDevelopment: true, search: window.location.search,
+        hostname: window.location.hostname })) return;
+      const provider = local.createHallwayLocalQuestionProvider({ search: window.location.search,
+        hostname: window.location.hostname });
       dialogue.registerQuestionProvider(local.HALLWAY_GUIDE_ID, provider);
-      local.installLocalGuideDisclosure();
+      local.installLocalGuideDisclosure(document, provider.disclosure);
     }).catch(() => {
       console.warn('The local Guide development preview could not be enabled.');
     });

@@ -1,0 +1,11 @@
+{
+  "knowledgeVersion": "core-production-2026-11-28-v1",
+  "authorization": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+  "approvedFacts": 116,
+  "sha256": {
+    "worker/knowledge/approved.v1.json": "828a1240cafc66a45290f75336e79d3ae954eb5f9719b84ec4ed7fbbad358800",
+    "src/guide-browser-release.json": "e49b0e4d94d5b078b00fc1788ec83cc9631c39ed3417b6603768afad0e687c77",
+    "worker/knowledge/approved.profile.v1.json": "2947039398d0a107b6d926798ae69957dd8072386cf20b6dac5f3bccb2556385",
+    "knowledge/guide-publication-audit.v1.json": "aa904ea261ccf994ce09c3a47ae908384f5c12a9f0d73f3c5ddb41e14a74e702"
+  }
+}

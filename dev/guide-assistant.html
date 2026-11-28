@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORE AI Guide — independent preview</title>
+<style>
+:root{font:1rem/1.65 system-ui;color:#20242a;background:#f4f3ef}body{max-width:48rem;margin:2rem auto;padding:1rem}header{border-top:6px solid #c41230}h1{font-size:2rem;margin:.8rem 0}main{background:white;padding:1.5rem;border:1px solid #dadada;border-radius:.7rem}label{display:block;margin:1rem 0 .4rem}textarea{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;min-height:6rem}button{font:inherit;padding:.55rem .9rem;border:1px solid #777;border-radius:.3rem;cursor:pointer}button[type=submit]{background:#a20d27;color:white;border-color:#a20d27}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #005eaa;outline-offset:3px}.notice{background:#fff2cc;padding:.8rem}a{color:#a20d27}#result{margin-top:1.5rem;overflow-wrap:anywhere}.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+</style>
+<header><p>RUTGERS CORE / AI DEVELOPMENT</p><h1>Ask the Guide</h1></header>
+<p class="notice">Offline simulation only. Answers and search results are fictional test responses. No Rutgers knowledge approval, live search, or paid request is implied. This independent page does not change the 3D tour.</p>
+<main>
+<p>Try “How do folded machines move?”, then “Can you explain that more simply?”. To test the search flow, ask “What is the Rutgers academic calendar for 2027?” and select search consent.</p>
+<form id="guide-form">
+  <label for="question">Your question</label><textarea id="question" maxlength="300" required></textarea>
+  <label><input id="consent" type="checkbox"> Allow official-source web search for this question (simulated in this preview)</label>
+  <div class="actions"><button type="submit">Ask the Guide</button><button id="cancel" type="button">Cancel</button><button id="reset" type="button">New conversation</button></div>
+</form>
+<section id="result" role="status" aria-live="polite" aria-atomic="true">Start the offline backend, then ask a question.</section>
+</main>
+<script type="module">
+import fixture from '../knowledge/core-guide.fixture.v1.json';
+import { createKnowledgeCatalog } from '../src/guide-knowledge-schema.js';
+import { createHostedGuideClient, renderApprovedGuideResult } from '../src/guide-hosted-client.js';
+import { renderGuideWebResult } from '../src/guide-web-result.js';
+const container = document.getElementById('result');
+const release = { knowledgeVersion:fixture.knowledgeVersion, catalog:createKnowledgeCatalog(fixture).catalog,
+  sources:Object.fromEntries(fixture.sources.map(s=>[s.id,{title:s.title,reference:s.reference,location:s.location}])) };
+// The offline server removes fictional routes. Match its IDs/catalog exactly.
+release.catalog = {...release.catalog,specialistNpcIds:[],zoneIds:[],specialistRoutes:{},specialistNames:{},zoneNames:{},zoneDirections:{}};
+const client = createHostedGuideClient({enabled:import.meta.env.DEV,development:true,endpoint:'http://127.0.0.1:4189/guide-assist',release});
+let turn = 0;
+document.getElementById('guide-form').addEventListener('submit', async event => {
+  event.preventDefault(); const current = ++turn;
+  const consent = document.getElementById('consent'); const webConsent = consent.checked; consent.checked = false;
+  container.textContent = 'Thinking…';
+  const value = await client.ask(document.getElementById('question').value,{webConsent});
+  if(current !== turn || value.kind === 'cancelled') return;
+  if(value.kind === 'approved_local') {
+    renderApprovedGuideResult(container,value.response,release);
+    if(value.webSearchAvailable) {const hint=document.createElement('p');hint.textContent='Select search consent and ask again to look for missing public information.';container.appendChild(hint);}
+  } else if(value.kind === 'live_web' && value.status === 'answered') renderGuideWebResult(container,value);
+  else container.textContent=value.answerText;
+});
+document.getElementById('cancel').addEventListener('click',()=>{turn++;client.cancel();container.textContent='Question cancelled.';});
+document.getElementById('reset').addEventListener('click',()=>{turn++;client.reset();container.textContent='New conversation started.';document.getElementById('question').focus();});
+</script>
+</html>

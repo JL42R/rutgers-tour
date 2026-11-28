@@ -1,0 +1,121 @@
+{
+  "status": "draft",
+  "approval": null,
+  "retrievedAt": "2026-11-24",
+  "method": "Official source text inspected during development; brief source anchors support human rechecking. Not an automated live-model accuracy score or faculty review.",
+  "evidence": [
+    {
+      "sourceId": "source-rutgers-university-about",
+      "exactUrl": "https://www.rutgers.edu/about-rutgers",
+      "sections": "Yesterday and Today; A Public Powerhouse",
+      "sourceAnchors": [
+        "Our story begins in 1766",
+        "New Brunswick, Newark, and Camden"
+      ],
+      "factIds": [
+        "fact-rutgers-founded",
+        "fact-rutgers-locations"
+      ],
+      "qualification": "Omit ranking claims and current leadership."
+    },
+    {
+      "sourceId": "source-rutgers-nb-about",
+      "exactUrl": "https://newbrunswick.rutgers.edu/about",
+      "sections": "New Jersey's Flagship University; Explore Our Campuses",
+      "sourceAnchors": [
+        "New Jersey's Flagship University",
+        "Cook/Douglass"
+      ],
+      "factIds": [
+        "fact-nb-flagship",
+        "fact-nb-campuses"
+      ],
+      "qualification": "Campus areas are named as the page groups them; do not infer physical access."
+    },
+    {
+      "sourceId": "source-rutgers-soe-about",
+      "exactUrl": "https://soe.rutgers.edu/about",
+      "sections": "Our History; Departments navigation",
+      "sourceAnchors": [
+        "7 students in 1864",
+        "Industrial and Systems Engineering"
+      ],
+      "factIds": [
+        "fact-soe-history",
+        "fact-soe-ise-department"
+      ],
+      "qualification": "No current enrollment or dean claim."
+    },
+    {
+      "sourceId": "source-rutgers-ise-admissions",
+      "exactUrl": "https://ise.rutgers.edu/admissions-undergraduate",
+      "sections": "What is Industrial and Systems Engineering; Program Overview; Coursework",
+      "sourceAnchors": [
+        "engineering and data sciences",
+        "multi-disciplinary project-teams",
+        "programming, manufacturing, automation, simulation"
+      ],
+      "factIds": [
+        "fact-ise-definition",
+        "fact-ise-applications",
+        "fact-ise-team-learning",
+        "fact-ise-coursework"
+      ],
+      "qualification": "Program statements do not establish equipment locations, machine access or exact current project exhibits."
+    },
+    {
+      "sourceId": "source-rutgers-ise-about",
+      "exactUrl": "https://ise.rutgers.edu/about-department-industrial-and-systems-engineering",
+      "sections": "Connected Community",
+      "sourceAnchors": [
+        "Senior design projects",
+        "manufacturing constraints, ethics, and customer needs"
+      ],
+      "factIds": [
+        "fact-ise-senior-design"
+      ],
+      "qualification": "Senior design purpose is separate from approval of a particular project."
+    },
+    {
+      "sourceId": "source-rutgers-ise-research",
+      "exactUrl": "https://ise.rutgers.edu/research-areas",
+      "sections": "Research Areas of Focus; Automation and AI",
+      "sourceAnchors": [
+        "optimization and AI and robotics",
+        "digital twins and simulation"
+      ],
+      "factIds": [
+        "fact-ise-research-areas",
+        "fact-ise-ai-research"
+      ],
+      "qualification": "Department-wide research capabilities are not Room 116 exhibit or lab mappings."
+    },
+    {
+      "sourceId": "source-rutgers-ise-contact",
+      "exactUrl": "https://ise.rutgers.edu/contact",
+      "sections": "Main Office / Mailing Address",
+      "sourceAnchors": [
+        "96 Frelinghuysen Road, Room 201"
+      ],
+      "factIds": [
+        "fact-ise-office-address"
+      ],
+      "qualification": "Mailing address is informational, not a new destination or internal route."
+    },
+    {
+      "sourceId": "source-rutgers-core-classroom",
+      "exactUrl": "https://webapps.rutgers.edu/dcs/classrooms/computing-research-education-building-core-room-101",
+      "sections": "Building Name; Campus; address",
+      "sourceAnchors": [
+        "Computing Research & Education Building",
+        "Busch",
+        "96 Frelinghuysen Road"
+      ],
+      "factIds": [
+        "fact-core-name-campus",
+        "fact-core-address"
+      ],
+      "qualification": "The page is about Room 101; only building name/campus/address are used, never claims about Room 116."
+    }
+  ]
+}

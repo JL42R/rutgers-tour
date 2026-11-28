@@ -1,0 +1,12 @@
+# Preserve the received normalized intake exactly, including its original CRLFs.
+knowledge/professor-projects.draft.v1.json -text
+# Release hashes bind these exact generated UTF-8 bytes on every platform.
+worker/knowledge/approved.v1.json -text
+worker/knowledge/approved.profile.v1.json -text
+src/guide-browser-release.json -text
+knowledge/guide-publication-audit.v1.json -text
+knowledge/guide-production-release.manifest.v1.json -text
+# Frozen test evidence already uses LF in Git; prevent Windows hash drift.
+knowledge/guide-answerability-holdout.fixture.v1.json text eol=lf
+knowledge/guide-generalization-challenge.fixture.v1.json text eol=lf
+knowledge/guide-retrieval-quality-holdout.fixture.v1.json text eol=lf

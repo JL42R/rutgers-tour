@@ -1,0 +1,3175 @@
+{
+  "schemaVersion": "1.0",
+  "knowledgeVersion": "core-production-2026-11-28-v1",
+  "contentClassification": "production",
+  "sources": [
+    {
+      "id": "source-rutgers-ise-admissions",
+      "title": "Rutgers ISE Undergraduate Admissions",
+      "reference": "https://ise.rutgers.edu/admissions-undergraduate",
+      "location": "What is Industrial and Systems Engineering; Program Overview; Coursework",
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-ise-about",
+      "title": "Rutgers ISE About the Department",
+      "reference": "https://ise.rutgers.edu/about-department-industrial-and-systems-engineering",
+      "location": "Connected Community",
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-ise-research",
+      "title": "Rutgers ISE Research Areas",
+      "reference": "https://ise.rutgers.edu/research-areas",
+      "location": "Research Areas of Focus; Automation and AI",
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-ise-contact",
+      "title": "Rutgers ISE Contact Us",
+      "reference": "https://ise.rutgers.edu/contact",
+      "location": "Main Office / Mailing Address",
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-university-about",
+      "title": "About Rutgers University",
+      "reference": "https://www.rutgers.edu/about-rutgers",
+      "location": "Yesterday and Today; A Public Powerhouse",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-nb-about",
+      "title": "About Rutgers-New Brunswick",
+      "reference": "https://newbrunswick.rutgers.edu/about",
+      "location": "New Jersey's Flagship University; Explore Our Campuses",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-soe-about",
+      "title": "About Rutgers School of Engineering",
+      "reference": "https://soe.rutgers.edu/about",
+      "location": "Our History; Departments navigation",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-rutgers-core-classroom",
+      "title": "Rutgers Digital Classroom Services: CoRE",
+      "reference": "https://webapps.rutgers.edu/dcs/classrooms/computing-research-education-building-core-room-101",
+      "location": "Building Name; Campus; address",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-tour-repository",
+      "title": "Rutgers CORE tour repository configuration",
+      "reference": "https://github.com/JL42R/rutgers-tour/tree/4b9ffab0c10e64b024be8e491f98ecc541e9126b",
+      "location": "public/zones.json; public/dialogue/hallway-guide.json",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-paint-crawler-2008",
+      "title": "Paint Crawler — Group2-12-05-2008.ppt",
+      "reference": "faculty-archive://sha256/2c3538995aca55dc301fe6a3893c5bc129367684a46c2bfe7287d7cd807fbaf1",
+      "location": "Uploaded professor material, Group2-12-05-2008.ppt",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-water-hazard-golf-ball-collector-2010",
+      "title": "Water Hazard Golf Ball Collector — Group 3 Final Report.pdf",
+      "reference": "faculty-archive://sha256/761e1db77535e770db19512022773f0c517d4d00b56589a8deec9cf0ee2d8130",
+      "location": "Uploaded professor material, Group 3 Final Report.pdf",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-revenue-maximization-cutting-2011",
+      "title": "Revenue Maximization Cutting System — Group-04-12-02-2011.pptx",
+      "reference": "faculty-archive://sha256/0114ec53fdd79f67b465e305aa4c92ffcdda43641740bf5ff1943e3b91beaf0f",
+      "location": "Uploaded professor material, Group-04-12-02-2011.pptx",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-elbow-simulator-2012",
+      "title": "Elbow Simulator — group02-12-07-2012.pptx",
+      "reference": "faculty-archive://sha256/06e1252ba99818c2691ebe1f4f94babae5758d05be69cb5c2cce84f8b48b4b06",
+      "location": "Uploaded professor material, group02-12-07-2012.pptx",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-mobile-beverage-serving-unit-2015",
+      "title": "Mobile Beverage Serving Unit — group01.12-11-2015.docx",
+      "reference": "faculty-archive://sha256/62031c07a80383546679fbdafb6ea9b49d538b7d6a572621925e42b30d4dbb78",
+      "location": "Uploaded professor material, group01.12-11-2015.docx",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-project-scaffold-writer-2015",
+      "title": "Three-Dimensional Scaffold Writer — Three-Dimensional Scaffold Writer_Nashville4.pptx",
+      "reference": "faculty-archive://sha256/6ac3a7157524cc4fdd3e4fccd6f590d5092eb35787fdc4aaacd3778e0e1dc411",
+      "location": "Uploaded professor material, Three-Dimensional Scaffold Writer_Nashville4.pptx",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-johnny-bambu",
+      "title": "Dr. Ahmed Aziz Ezzat tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/johnny-bambu.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-johnny-sca",
+      "title": "Rhea Sridhar tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/johnny-sca.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-johnny-stratasys",
+      "title": "Johnny Lago tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/johnny-stratasys.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-johnny-ultimaker",
+      "title": "Hamza Eskombaji tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/johnny-ultimaker.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-room116-project-2",
+      "title": "Max Powers tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/room116-project-2.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-room116-project-3",
+      "title": "Dr. Elsayed tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/room116-project-3.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-script-vishan-ergonomics",
+      "title": "Vishan Budhan tour script",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/4b9ffab0c10e64b024be8e491f98ecc541e9126b/public/dialogue/vishan-ergonomics.json",
+      "location": "nodes; exact node locations recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-public-ise-laboratories",
+      "title": "Rutgers ISE laboratories",
+      "reference": "https://ise.rutgers.edu/research-laboratories-and-facilities",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-public-max-powers",
+      "title": "Max Powers staff directory",
+      "reference": "https://soe.rutgers.edu/staff-directory/max-powers",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-public-elsayed-expertise",
+      "title": "Elsayed A. Elsayed faculty directory",
+      "reference": "https://ise.rutgers.edu/elsayed-elsayed",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-public-ezzat-expertise",
+      "title": "Ahmed Aziz Ezzat faculty directory",
+      "reference": "https://ise.rutgers.edu/ahmed-aziz-ezzat",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-public-engineering-introduction",
+      "title": "Rutgers Engineering undergraduate academics",
+      "reference": "https://soe.rutgers.edu/academics/undergraduate-engineering-program",
+      "location": "Named page sections; exact section recorded on each fact",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-folding-patent-2010",
+      "title": "US7758487B2: Technology for continuous folding of sheet materials into a honeycomb-like configuration",
+      "reference": "https://patents.google.com/patent/US7758487B2/en",
+      "location": "Patent publication data; Background and Summary",
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "source-current-tour-content",
+      "title": "Current Rutgers CORE tour and confirmed Room 116 guides",
+      "reference": "https://github.com/JL42R/rutgers-tour/tree/4b9ffab0c10e64b024be8e491f98ecc541e9126b",
+      "location": "public/zones.json; P2/P3 dialogues",
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "rutgers-ise-overview",
+      "label": "What industrial and systems engineering studies",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-definition",
+        "fact-ise-applications"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-ise-learning",
+      "label": "Rutgers ISE undergraduate learning",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-team-learning",
+        "fact-ise-coursework"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-ise-senior-design",
+      "label": "Rutgers ISE senior design",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-senior-design"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-ise-research",
+      "label": "Rutgers ISE research areas",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-research-areas",
+        "fact-ise-ai-research"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-ise-location",
+      "label": "Rutgers ISE main office address",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-ise-office-address"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-university",
+      "label": "Rutgers University history and locations",
+      "category": "rutgers-university",
+      "factIds": [
+        "fact-rutgers-founded",
+        "fact-rutgers-locations"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-new-brunswick",
+      "label": "Rutgers New Brunswick campuses",
+      "category": "rutgers-university",
+      "factIds": [
+        "fact-nb-flagship",
+        "fact-nb-campuses"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-school-engineering",
+      "label": "Rutgers School of Engineering",
+      "category": "school-of-engineering",
+      "factIds": [
+        "fact-soe-history",
+        "fact-soe-ise-department"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "rutgers-core-building",
+      "label": "Computing Research and Education building CoRE",
+      "category": "core-building",
+      "factIds": [
+        "fact-core-name-campus",
+        "fact-core-address"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "core-tour-environments",
+      "label": "CORE virtual tour environments and controls",
+      "category": "tour-environments",
+      "factIds": [
+        "fact-tour-environments",
+        "fact-tour-controls"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "paint-crawler-2008",
+      "category": "historical-senior-design",
+      "label": "Paint Crawler (2008)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-paint-crawler-2008-01",
+        "fact-paint-crawler-2008-02",
+        "fact-paint-crawler-2008-03",
+        "fact-paint-crawler-2008-04",
+        "fact-paint-crawler-2008-05",
+        "fact-paint-crawler-2008-06"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "water-hazard-golf-ball-collector-2010",
+      "category": "historical-senior-design",
+      "label": "Water Hazard Golf Ball Collector (2010)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-water-hazard-golf-ball-collector-2010-01",
+        "fact-water-hazard-golf-ball-collector-2010-02",
+        "fact-water-hazard-golf-ball-collector-2010-03",
+        "fact-water-hazard-golf-ball-collector-2010-04",
+        "fact-water-hazard-golf-ball-collector-2010-05",
+        "fact-water-hazard-golf-ball-collector-2010-06",
+        "fact-water-hazard-golf-ball-collector-2010-07",
+        "fact-water-hazard-golf-ball-collector-2010-08"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "revenue-maximization-cutting-2011",
+      "category": "historical-senior-design",
+      "label": "Revenue Maximization Cutting System (2011)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-revenue-maximization-cutting-2011-01",
+        "fact-revenue-maximization-cutting-2011-02",
+        "fact-revenue-maximization-cutting-2011-03",
+        "fact-revenue-maximization-cutting-2011-04",
+        "fact-revenue-maximization-cutting-2011-05",
+        "fact-revenue-maximization-cutting-2011-06"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "elbow-simulator-2012",
+      "category": "historical-senior-design",
+      "label": "Elbow Simulator (2012)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-elbow-simulator-2012-01",
+        "fact-elbow-simulator-2012-02",
+        "fact-elbow-simulator-2012-03",
+        "fact-elbow-simulator-2012-04",
+        "fact-elbow-simulator-2012-05",
+        "fact-elbow-simulator-2012-06"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "mobile-beverage-serving-unit-2015",
+      "category": "historical-senior-design",
+      "label": "Mobile Beverage Serving Unit (2015)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-mobile-beverage-serving-unit-2015-01",
+        "fact-mobile-beverage-serving-unit-2015-02",
+        "fact-mobile-beverage-serving-unit-2015-03",
+        "fact-mobile-beverage-serving-unit-2015-04",
+        "fact-mobile-beverage-serving-unit-2015-05",
+        "fact-mobile-beverage-serving-unit-2015-06",
+        "fact-mobile-beverage-serving-unit-2015-07",
+        "fact-mobile-beverage-serving-unit-2015-08"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "scaffold-writer-2015",
+      "category": "historical-senior-design",
+      "label": "Three-Dimensional Scaffold Writer (2015)",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "factIds": [
+        "fact-scaffold-writer-2015-01",
+        "fact-scaffold-writer-2015-02",
+        "fact-scaffold-writer-2015-03",
+        "fact-scaffold-writer-2015-04",
+        "fact-scaffold-writer-2015-05",
+        "fact-scaffold-writer-2015-06",
+        "fact-scaffold-writer-2015-07"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": []
+    },
+    {
+      "id": "script-johnny-bambu",
+      "label": "Dr. Ahmed Aziz Ezzat johnny bambu script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-johnny-bambu-printer",
+        "fact-script-johnny-bambu-ams-intro",
+        "fact-script-johnny-bambu-prototype",
+        "fact-script-johnny-bambu-tradeoffs",
+        "fact-script-johnny-bambu-ai"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "script-johnny-sca",
+      "label": "Rhea Sridhar johnny sca script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-johnny-sca-machine",
+        "fact-script-johnny-sca-support",
+        "fact-script-johnny-sca-workflow",
+        "fact-script-johnny-sca-metrics"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "script-johnny-stratasys",
+      "label": "Johnny Lago johnny stratasys script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-johnny-stratasys-printer",
+        "fact-script-johnny-stratasys-fdm",
+        "fact-script-johnny-stratasys-material",
+        "fact-script-johnny-stratasys-supports",
+        "fact-script-johnny-stratasys-tradeoffs"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "script-johnny-ultimaker",
+      "label": "Hamza Eskombaji johnny ultimaker script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-johnny-ultimaker-machine",
+        "fact-script-johnny-ultimaker-dual",
+        "fact-script-johnny-ultimaker-materials-main",
+        "fact-script-johnny-ultimaker-postprocess-time"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "script-room116-project-2",
+      "label": "Max Powers room116 project 2 script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-room116-project-2-tennis-intro",
+        "fact-script-room116-project-2-tennis-mech",
+        "fact-script-room116-project-2-tennis-challenge",
+        "fact-script-room116-project-2-tennis-metrics",
+        "fact-script-room116-project-2-golf-intro",
+        "fact-script-room116-project-2-golf-rake",
+        "fact-script-room116-project-2-golf-drive",
+        "fact-script-room116-project-2-golf-path",
+        "fact-script-room116-project-2-ise-metrics"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "script-vishan-ergonomics",
+      "label": "Vishan Budhan vishan ergonomics script",
+      "category": "tour-script-review",
+      "factIds": [
+        "fact-script-vishan-ergonomics-ergonomics",
+        "fact-script-vishan-ergonomics-human-factors",
+        "fact-script-vishan-ergonomics-eye-limits",
+        "fact-script-vishan-ergonomics-test-improvement"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "public-ise-laboratories",
+      "label": "Rutgers ISE laboratories",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-automation-equipment",
+        "fact-public-automation-capstones",
+        "fact-public-energy-equipment",
+        "fact-public-human-machine-equipment",
+        "fact-public-manufacturing-processing",
+        "fact-public-manufacturing-research",
+        "fact-public-quality-reliability"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "public-max-powers",
+      "label": "Max Powers staff directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-max-powers-role"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "public-elsayed-expertise",
+      "label": "Elsayed A. Elsayed faculty directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-elsayed-fields"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "public-ezzat-expertise",
+      "label": "Ahmed Aziz Ezzat faculty directory",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-ezzat-fields"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "public-engineering-introduction",
+      "label": "Rutgers Engineering undergraduate academics",
+      "category": "rutgers-public-information",
+      "factIds": [
+        "fact-public-engineering-ten-majors",
+        "fact-public-engineering-introduction"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "continuous-sheet-folding",
+      "label": "Continuous sheet folding machine in Room 116",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-script-room116-project-3-concept",
+        "fact-script-room116-project-3-process",
+        "fact-folding-room116-location",
+        "fact-folding-continuous"
+      ],
+      "specialistIds": [
+        "room116-project-3"
+      ],
+      "destinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "folding-elsayed-connection",
+      "label": "Dr Elsayed connection to the continuous sheet folding machine",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-script-room116-project-3-start",
+        "fact-script-room116-project-3-background",
+        "fact-folding-elsayed-advising"
+      ],
+      "specialistIds": [
+        "room116-project-3"
+      ],
+      "destinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "folding-materials-quality",
+      "label": "Folding sheet material alignment heating and quality",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-script-room116-project-3-heating",
+        "fact-script-room116-project-3-alignment",
+        "fact-script-room116-project-3-measure"
+      ],
+      "specialistIds": [
+        "room116-project-3"
+      ],
+      "destinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "folding-applications",
+      "label": "Continuous sheet folding applications and uses",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-folding-applications"
+      ],
+      "specialistIds": [
+        "room116-project-3"
+      ],
+      "destinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "folding-history",
+      "label": "Continuous sheet folding history and Edison award",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-folding-history-2010",
+        "fact-folding-edison-2011"
+      ],
+      "specialistIds": [
+        "room116-project-3"
+      ],
+      "destinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "room116-project-overview",
+      "label": "Projects displayed in Room 116 Project Studio",
+      "category": "room116-real-project",
+      "factIds": [
+        "fact-room116-confirmed-projects"
+      ],
+      "specialistIds": [],
+      "destinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-ise-definition",
+      "topicId": "rutgers-ise-overview",
+      "content": "Industrial and systems engineering combines technical methods, data analysis and economic reasoning to improve systems involving people, information and technology.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-applications",
+      "topicId": "rutgers-ise-overview",
+      "content": "Rutgers lists healthcare, logistics, transport, energy, manufacturing and finance among the areas where ISE methods can be applied.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "What is Industrial and Systems Engineering",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-team-learning",
+      "topicId": "rutgers-ise-learning",
+      "content": "The Rutgers ISE undergraduate program combines classroom learning with multidisciplinary team projects and laboratory experiences.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Program Overview",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-coursework",
+      "topicId": "rutgers-ise-learning",
+      "content": "Rutgers describes undergraduate ISE coursework in coding, production, automation and simulation, alongside the Design I and Design II sequence.",
+      "sourceId": "source-rutgers-ise-admissions",
+      "sourceLocation": "Coursework",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-senior-design",
+      "topicId": "rutgers-ise-senior-design",
+      "content": "In Rutgers ISE senior design, student teams address real-world problems while considering practical production constraints, ethical responsibilities and customer requirements.",
+      "sourceId": "source-rutgers-ise-about",
+      "sourceLocation": "Connected Community",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-research-areas",
+      "topicId": "rutgers-ise-research",
+      "content": "Rutgers ISE identifies manufacturing, data science, energy, optimization, AI and robotics as important research areas.",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Research Areas of Focus",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-ai-research",
+      "topicId": "rutgers-ise-research",
+      "content": "The department describes automation and AI research involving autonomous systems, robotics, digital twins, simulation and control.",
+      "sourceId": "source-rutgers-ise-research",
+      "sourceLocation": "Automation and AI",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-ise-office-address",
+      "topicId": "rutgers-ise-location",
+      "content": "Rutgers lists the ISE main office in the Computing Research and Education Building (CoRE), Room 201, at 96 Frelinghuysen Road in Piscataway, New Jersey.",
+      "sourceId": "source-rutgers-ise-contact",
+      "sourceLocation": "Main Office / Mailing Address",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 4,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-rutgers-founded",
+      "topicId": "rutgers-university",
+      "content": "Rutgers traces its founding to 1766.",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "Yesterday and Today",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-rutgers-locations",
+      "topicId": "rutgers-university",
+      "content": "Rutgers has locations in New Brunswick, Newark and Camden, as well as a statewide academic and clinical health sciences presence.",
+      "sourceId": "source-rutgers-university-about",
+      "sourceLocation": "A Public Powerhouse",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-nb-flagship",
+      "topicId": "rutgers-new-brunswick",
+      "content": "Rutgers-New Brunswick is New Jersey's flagship public university and a member of the Association of American Universities.",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "New Jersey's Flagship University",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-nb-campuses",
+      "topicId": "rutgers-new-brunswick",
+      "content": "Rutgers-New Brunswick presents its campus areas as Busch, Livingston, College Avenue and Cook/Douglass.",
+      "sourceId": "source-rutgers-nb-about",
+      "sourceLocation": "Explore Our Campuses",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-soe-history",
+      "topicId": "rutgers-school-engineering",
+      "content": "Engineering education at Rutgers began with a class of seven students in 1864, as part of Rutgers Scientific School.",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Our History",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-soe-ise-department",
+      "topicId": "rutgers-school-engineering",
+      "content": "Industrial and Systems Engineering is one of the departments listed by Rutgers School of Engineering.",
+      "sourceId": "source-rutgers-soe-about",
+      "sourceLocation": "Departments navigation",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-core-name-campus",
+      "topicId": "rutgers-core-building",
+      "content": "Rutgers identifies CoRE as the Computing Research and Education Building on Busch Campus.",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "Building Name; Campus",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-core-address",
+      "topicId": "rutgers-core-building",
+      "content": "The CoRE building address is 96 Frelinghuysen Road, Piscataway, New Jersey.",
+      "sourceId": "source-rutgers-core-classroom",
+      "sourceLocation": "address",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-tour-environments",
+      "topicId": "core-tour-environments",
+      "content": "This virtual tour includes the hallway, the 3D Printing Room and the Project Studio, Room 116.",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/zones.json: hallway, printing-room, project-studio",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-tour-controls",
+      "topicId": "core-tour-environments",
+      "content": "On desktop, use WASD or arrow keys, mouse-look and E to talk. On touch devices, use the joystick, drag to look, face a guide and tap Talk. Tour Progress tracks scripted conversations.",
+      "sourceId": "source-tour-repository",
+      "sourceLocation": "public/dialogue/hallway-guide.json: controls",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-paint-crawler-2008-01",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 Paint Crawler was presented as an Industrial and Systems Engineering senior design project.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 1",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-paint-crawler-2008-02",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 historical source reports: The Paint Crawler project aimed to create an automated wall-painting system that followed user specifications.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 3",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-paint-crawler-2008-03",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 historical source reports: Its proposed hardware included telescopic tracks, a spray gun with paint and compressed-air connections, a pulley system, and a movable base.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slides 12-16",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-paint-crawler-2008-04",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 historical source reports: The engineering analysis considered machine weight, motor torque, travel distance and speed, paint flow rate, and spray width.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 17",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-paint-crawler-2008-05",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 historical source reports: The proposed system included a user interface and email or text notifications for paint replenishment and task completion.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slides 19-20, 25",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-paint-crawler-2008-06",
+      "topicId": "paint-crawler-2008",
+      "content": "The 2008 historical source reports: The project emphasized adapting to different ceiling heights and reducing manual painting effort; the slides do not report quantified field performance.",
+      "sourceId": "source-project-paint-crawler-2008",
+      "sourceLocation": "Slide 26",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-01",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 Water Hazard Golf Ball Collector was a Rutgers ISE Design of Engineering Systems II project.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 1",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-02",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The project sought to automate the retrieval of lost golf balls from water hazards.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 4-5",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-03",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The collector design used two independently driven treads, a flexible rotating rake, and an onboard bin to store collected balls.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 10-11",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-04",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: Its design called for ultrasonic sensors to detect obstacles and a lever switch to count collected balls.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 10, 19",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-05",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The project used an Arduino microcontroller to interpret sensor inputs and control the tread motors and rake motor.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 19-20",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-06",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The described navigation strategy followed the hazard edge and gradually spiraled inward while avoiding detected obstacles.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF pages 20-21",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-07",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The team reported successful collection demonstrations in a six-foot-by-six-foot simulated water hazard containing sand and water.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 22",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-water-hazard-golf-ball-collector-2010-08",
+      "topicId": "water-hazard-golf-ball-collector-2010",
+      "content": "The 2010 historical source reports: The authors cautioned that the less-expensive ultrasonic sensors chosen for prototype testing would not work well underwater and would need replacement with underwater-capable sensors.",
+      "sourceId": "source-project-water-hazard-golf-ball-collector-2010",
+      "sourceLocation": "PDF page 23",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-01",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The Revenue Maximization Cutting System was a 2011 ISE senior design project.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slide 1",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-02",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The 2011 historical source reports: The design addressed waste when cutting rectangular or irregular shapes from stock material such as textiles, leather, and sheet metal.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 3-4",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-03",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The 2011 historical source reports: The proposed optimization balanced job scheduling and revenue with material waste, earliness, and tardiness.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 4, 6-7",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-04",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The 2011 historical source reports: The project described a flexible cutting setup with an interchangeable cutting tool and adjustable table.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slide 7",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-05",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The 2011 historical source reports: Users could submit requested shapes as spreadsheet-based jobs using a shape index.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 10-11",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-revenue-maximization-cutting-2011-06",
+      "topicId": "revenue-maximization-cutting-2011",
+      "content": "The 2011 historical source reports: The proposed workflow photographed stock, placed irregular shapes, converted placements to coordinates and tool paths, and notified users after cutting.",
+      "sourceId": "source-project-revenue-maximization-cutting-2011",
+      "sourceLocation": "Slides 14-18",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-01",
+      "topicId": "elbow-simulator-2012",
+      "content": "The Elbow Simulator was a 2012 ISE senior design project.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slide 1",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-02",
+      "topicId": "elbow-simulator-2012",
+      "content": "The 2012 historical source reports: The project aimed to reproduce a subject’s elbow movement to support research into elbow mechanics and injury assessment.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 3-4",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-03",
+      "topicId": "elbow-simulator-2012",
+      "content": "The 2012 historical source reports: Its workflow collected motion data, analyzed elbow angles using OpenSim software, and calculated estimated muscle forces.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 7-8, 17",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-04",
+      "topicId": "elbow-simulator-2012",
+      "content": "The 2012 historical source reports: The simulator design used linear actuators and pulley-guided cables to represent major elbow-muscle movement.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slide 10",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-05",
+      "topicId": "elbow-simulator-2012",
+      "content": "The 2012 historical source reports: The design included a mechanical or cadaver-arm model with feedback sensors to compare measured and simulated motion or forces.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 12, 14",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-elbow-simulator-2012-06",
+      "topicId": "elbow-simulator-2012",
+      "content": "The 2012 historical source reports: The slide deck discusses biceps, triceps, brachialis, brachioradialis, and pronator roles in different elbow movements.",
+      "sourceId": "source-project-elbow-simulator-2012",
+      "sourceLocation": "Slides 15-17",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-01",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 Mobile Beverage Serving Unit was a Design of Engineering Systems II senior project.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Title and Introduction",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-02",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The project proposed a mobile robot serving hot and cold water to people in locations where conventional power may be unavailable.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Executive Summary, Introduction",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-03",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The planned system consisted of a mobile unit, a battery-exchange station, and a solar-tracking charging system.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Introduction, System Design",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-04",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The mobile unit used stepper motors, GPS navigation, an Arduino Mega, and Wi-Fi communication with a cellphone application.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Control System, User Communication",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-05",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: A Peltier thermoelectric module and pumps were used in the design to heat and cool water.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Cooling/Heating System",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-06",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The concept included battery swapping and a solar panel that tracks the sun to collect energy for charging.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Battery Exchanger, Solar Tracking System",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-07",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The design used three ultrasonic sensors for obstacle detection around the mobile unit.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "Collision Detection",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-mobile-beverage-serving-unit-2015-08",
+      "topicId": "mobile-beverage-serving-unit-2015",
+      "content": "The 2015 historical source reports: The report describes separate mobile interfaces for a patron to request service and an operator to monitor or control the unit.",
+      "sourceId": "source-project-mobile-beverage-serving-unit-2015",
+      "sourceLocation": "User Interface",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-01",
+      "topicId": "scaffold-writer-2015",
+      "content": "The Three-Dimensional Scaffold Writer presentation is a 2015 ISE project about fabricating fiber-reinforced materials.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 1",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-02",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The project aimed to automate a manual direct-writing technique for fiber-reinforced implant scaffolds, including meniscus-related tissue engineering.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 2-5",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-03",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The scaffold writer design combined a writing tool, a pin-based substrate, and an XY motion platform with Z-axis positioning.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 7-9",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-04",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The project modeled scaffold tool paths as pins, fiber trajectories, and stacked subgraphs or layers.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slides 10-14",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-05",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The presentation reports five hours of non-stop operation without collisions and 83.83 percent scaffold completion, with completion limited by fiber supply.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 15",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-06",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The presentation suggests that a seven-hour continuous operation could complete the scaffold, but identifies this as a projected capability rather than a demonstrated result.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 15",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-scaffold-writer-2015-07",
+      "topicId": "scaffold-writer-2015",
+      "content": "The 2015 historical source reports: The authors reported successfully replicating a manual fiber-writing technique with a controllable automated process.",
+      "sourceId": "source-project-scaffold-writer-2015",
+      "sourceLocation": "Slide 19",
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      },
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": []
+    },
+    {
+      "id": "fact-script-johnny-bambu-printer",
+      "topicId": "script-johnny-bambu",
+      "content": "The printing-room Bambu Lab X1E builds a physical object from a digital design, depositing filament layer by layer.",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.printer.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-bambu-ams-intro",
+      "topicId": "script-johnny-bambu",
+      "content": "The X1E can use an Automatic Material System (AMS) to manage loaded filament spools and switch between compatible filaments during a print.",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.ams_intro.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-bambu-prototype",
+      "topicId": "script-johnny-bambu",
+      "content": "A printed prototype lets students test a design before committing to a final version and discover changes that are needed.",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.prototype.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-bambu-tradeoffs",
+      "topicId": "script-johnny-bambu",
+      "content": "Printing tradeoffs include print time, material cost, quality and the likelihood of failure.",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.tradeoffs.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-bambu-ai",
+      "topicId": "script-johnny-bambu",
+      "content": "With useful measurements, AI and statistical models may identify printing patterns or flag possible failures; engineering judgment is still needed.",
+      "sourceId": "source-script-johnny-bambu",
+      "sourceLocation": "nodes.ai.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-sca-machine",
+      "topicId": "script-johnny-sca",
+      "content": "The printing room SCA-1200HT Support Cleaning Apparatus removes compatible soluble support material from certain 3D-printed parts.",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.machine.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-sca-support",
+      "topicId": "script-johnny-sca",
+      "content": "Temporary printing supports hold up parts of a shape during printing and are removed from the finished piece.",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.support.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-sca-workflow",
+      "topicId": "script-johnny-sca",
+      "content": "The printing workflow includes design, print, clean, inspect and use; each step affects total completion time.",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.workflow.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-sca-metrics",
+      "topicId": "script-johnny-sca",
+      "content": "Printing-workflow measures can include turnaround time, waiting, rework and the number of usable completed parts; these are evaluation ideas, not measured lab results.",
+      "sourceId": "source-script-johnny-sca",
+      "sourceLocation": "nodes.metrics.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-stratasys-printer",
+      "topicId": "script-johnny-stratasys",
+      "content": "The printing-room Stratasys uPrint SE / SE Plus is an FDM printer that builds physical parts layer by layer from heated plastic.",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.printer.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-stratasys-fdm",
+      "topicId": "script-johnny-stratasys",
+      "content": "FDM means Fused Deposition Modeling: thin paths of thermoplastic are deposited, with each layer built on the previous layer.",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.fdm.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-stratasys-material",
+      "topicId": "script-johnny-stratasys",
+      "content": "The uPrint system described in the approved tour uses ABSplus model material for prototypes.",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.material.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-stratasys-supports",
+      "topicId": "script-johnny-stratasys",
+      "content": "Temporary support material can hold overhangs and spaces in a printed design while the part is being made.",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.supports.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-stratasys-tradeoffs",
+      "topicId": "script-johnny-stratasys",
+      "content": "A complex printed shape can require more time, material and cleanup; engineers compare these tradeoffs.",
+      "sourceId": "source-script-johnny-stratasys",
+      "sourceLocation": "nodes.tradeoffs.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-ultimaker-machine",
+      "topicId": "script-johnny-ultimaker",
+      "content": "The printing-room Ultimaker builds parts layer by layer from a digital design, using dual extrusion for two compatible materials or material roles.",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.machine.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-ultimaker-dual",
+      "topicId": "script-johnny-ultimaker",
+      "content": "Dual extrusion uses two print cores; one can print the part while another prints compatible temporary support material.",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.dual.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-ultimaker-materials-main",
+      "topicId": "script-johnny-ultimaker",
+      "content": "Material selection considers strength, flexibility, print time and the shape of the part.",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.materials_main.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-johnny-ultimaker-postprocess-time",
+      "topicId": "script-johnny-ultimaker",
+      "content": "Printing turnaround includes post-processing and support removal, not just the time spent printing.",
+      "sourceId": "source-script-johnny-ultimaker",
+      "sourceLocation": "nodes.postprocess_time.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-tennis-intro",
+      "topicId": "script-room116-project-2",
+      "content": "The tennis-ball collector discussed by Max Powers in Room 116 is designed to gather scattered tennis balls without manual pickup.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_intro.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-tennis-mech",
+      "topicId": "script-room116-project-2",
+      "content": "The Room 116 tennis-ball collector prototype uses a wheeled platform and rotating pickup assembly to guide balls into a collection basket.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_mech.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-tennis-challenge",
+      "topicId": "script-room116-project-2",
+      "content": "Tennis-ball collection challenges include consistent pickup, maneuvering, capacity and reliability as ball positions change.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_challenge.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-tennis-metrics",
+      "topicId": "script-room116-project-2",
+      "content": "Suggested tennis-ball collector tests measure pickup rate, missed balls and the time to clear a test area; these are not reported prototype results.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.tennis_metrics.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-golf-intro",
+      "topicId": "script-room116-project-2",
+      "content": "The Room 116 P2 guide describes an underwater golf-ball collector designed to retrieve balls from the bottom of a water hazard with less manual labor.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_intro.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-golf-rake",
+      "topicId": "script-room116-project-2",
+      "content": "The P2 golf collector description uses a front rotating rake with flexible metal tines to lift balls toward an onboard bin.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_rake.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-golf-drive",
+      "topicId": "script-room116-project-2",
+      "content": "The P2 golf collector description uses two independently driven tracks for movement and turning on uneven ground.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_drive.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-golf-path",
+      "topicId": "script-room116-project-2",
+      "content": "The P2 golf collector routing plan follows the hazard boundary and shifts inward on repeated passes; this describes a plan, not verified pond performance.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.golf_path.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-2-ise-metrics",
+      "topicId": "script-room116-project-2",
+      "content": "Collection time, balls retrieved, missed pickups and interruptions are possible collector evaluation measures, not reported test results.",
+      "sourceId": "source-script-room116-project-2",
+      "sourceLocation": "nodes.ise_metrics.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-start",
+      "topicId": "folding-elsayed-connection",
+      "content": "Dr. Elsayed is a Distinguished Professor of Industrial and Systems Engineering at Rutgers and is represented by the P3 folding-machine guide.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.start.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-background",
+      "topicId": "folding-elsayed-connection",
+      "content": "Dr. Elsayed works on reliability, quality, manufacturing systems and continuous sheet folding.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.background.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-concept",
+      "topicId": "continuous-sheet-folding",
+      "content": "The continuous sheet-folding machine forms a flat sheet into a repeating folded pattern, demonstrating how forming can be automated.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.concept.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-process",
+      "topicId": "continuous-sheet-folding",
+      "content": "The folding process feeds a sheet through the system: rollers guide its movement while forming components shape a repeating pattern.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.process.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-heating",
+      "topicId": "folding-materials-quality",
+      "content": "Some sheet materials can be softened with heat before forming; the approach depends on the material and heating is not necessary in every case.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.heating.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-alignment",
+      "topicId": "folding-materials-quality",
+      "content": "Uneven sheet feeding or shifting can change the folding pattern, so alignment and consistent movement matter.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.alignment.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-room116-project-3-measure",
+      "topicId": "folding-materials-quality",
+      "content": "Possible folding-process measures include fold accuracy, production rate, material waste and the share of pieces meeting requirements; these are not measured results for the exhibit.",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.measure.text",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-vishan-ergonomics-ergonomics",
+      "topicId": "script-vishan-ergonomics",
+      "content": "Ergonomics fits a task to the person, including reducing awkward reaching rather than requiring people to adapt to a poorly designed task.",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.ergonomics.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-vishan-ergonomics-human-factors",
+      "topicId": "script-vishan-ergonomics",
+      "content": "Human factors studies how people interact with tools, information and environments; a technically working system may still be confusing or uncomfortable.",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.human_factors.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-vishan-ergonomics-eye-limits",
+      "topicId": "script-vishan-ergonomics",
+      "content": "Eye-tracking can show patterns of looking, not directly reveal thoughts; observations and feedback provide additional evidence.",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.eye_limits.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-script-vishan-ergonomics-test-improvement",
+      "topicId": "script-vishan-ergonomics",
+      "content": "An ergonomic change can be evaluated by comparing reach, task time, comfort or errors before and after the change.",
+      "sourceId": "source-script-vishan-ergonomics",
+      "sourceLocation": "nodes.test_improvement.text",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-automation-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory",
+      "content": "Rutgers lists mobile robots, a robotic assembly cell, CNC tools and a sheet-folding machine in its Automation Laboratory.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-automation-capstones",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Automation Laboratory",
+      "content": "The Automation Laboratory page mentions student capstone machines, including tennis-ball collectors. This does not establish a Room 116 exhibit identity.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-energy-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Energy Laboratory",
+      "content": "The Energy Laboratory supports battery testing, solar and weather measurements, energy storage and energy-system modeling.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-human-machine-equipment",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Human-Machine Laboratory",
+      "content": "The Human-Machine Laboratory includes eye-tracking, ergonomics and EEG equipment, simulation tools and a driving simulator.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-manufacturing-processing",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Processing Laboratory",
+      "content": "The Manufacturing Processing Laboratory provides metalworking and measurement equipment, CNC teaching tools and student-project 3D printers.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-manufacturing-research",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Manufacturing Research Laboratory",
+      "content": "The Manufacturing Research Laboratory includes 3D printing, process sensors and laser-based material-processing equipment.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-quality-reliability",
+      "topicId": "public-ise-laboratories",
+      "sourceId": "source-public-ise-laboratories",
+      "sourceLocation": "Quality and Reliability Engineering Laboratory",
+      "content": "The Quality and Reliability Engineering Laboratory supports metrology, quality-control practice, accelerated life testing and failure analysis.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-max-powers-role",
+      "topicId": "public-max-powers",
+      "sourceId": "source-public-max-powers",
+      "sourceLocation": "Name; job title; Operational Unit",
+      "content": "Rutgers School of Engineering lists Max Powers as a Lab Facilities Specialist in Industrial and Systems Engineering.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-elsayed-fields",
+      "topicId": "public-elsayed-expertise",
+      "sourceId": "source-public-elsayed-expertise",
+      "sourceLocation": "Area Of Expertise",
+      "content": "Rutgers lists Elsayed A. Elsayed expertise in system reliability, accelerated life testing, quality engineering and sheet-folding theory and technology.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-ezzat-fields",
+      "topicId": "public-ezzat-expertise",
+      "sourceId": "source-public-ezzat-expertise",
+      "sourceLocation": "Area Of Expertise",
+      "content": "Rutgers lists Ahmed Aziz Ezzat expertise in data science, energy and environmental AI, industrial AI, quality and reliability.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-engineering-ten-majors",
+      "topicId": "public-engineering-introduction",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10",
+      "content": "The Rutgers Engineering undergraduate page describes ten engineering majors. The count should be checked again for a dated public release.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-public-engineering-introduction",
+      "topicId": "public-engineering-introduction",
+      "sourceId": "source-public-engineering-introduction",
+      "sourceLocation": "Innovative Learning Environment; Explore 10",
+      "content": "Rutgers Engineering introductory coursework helps first-year students explore engineering majors through design, analysis and application.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 3,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-room116-location",
+      "topicId": "continuous-sheet-folding",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.connection.text; nodes.closing.text; user confirmation in GUIDE_PUBLICATION_AUTHORIZATION.md",
+      "content": "The real continuous sheet-folding machine is in Room 116, the Project Studio, at Dr. Elsayed’s existing P3 guide.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-elsayed-advising",
+      "topicId": "folding-elsayed-connection",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.advising.text; nodes.connection.text",
+      "content": "Dr. Elsayed has advised student projects using this folding machine. The approved dialogue does not claim that he built this particular machine.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-continuous",
+      "topicId": "continuous-sheet-folding",
+      "sourceId": "source-script-room116-project-3",
+      "sourceLocation": "nodes.continuous.text",
+      "content": "Continuous folding produces repeating folds as the sheet advances, without manually resetting it after every fold.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-applications",
+      "topicId": "folding-applications",
+      "sourceId": "source-folding-patent-2010",
+      "sourceLocation": "Background and Summary; applications",
+      "content": "Related continuous-folding technology describes uses in packaging and lightweight sandwich-structure cores; this is not a claim that every application has been demonstrated by the Room 116 machine.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-history-2010",
+      "topicId": "folding-history",
+      "sourceId": "source-folding-patent-2010",
+      "sourceLocation": "Bibliographic data; publication date",
+      "content": "Related Rutgers continuous-folding patent US 7,758,487 B2 was published on July 20, 2010. This does not establish the build date of the Room 116 machine.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-folding-edison-2011",
+      "topicId": "folding-history",
+      "sourceId": "source-public-elsayed-expertise",
+      "sourceLocation": "Honors; 2011 Thomas Alva Edison Award",
+      "content": "Rutgers lists Dr. Elsayed as a recipient of the 2011 Thomas Alva Edison Award for US patent 7,115,089 B2, Technology for Continuous Folding of Sheet Materials.",
+      "relatedSpecialistIds": [
+        "room116-project-3"
+      ],
+      "relatedDestinationZoneIds": [
+        "project-studio"
+      ],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "fact-room116-confirmed-projects",
+      "topicId": "room116-project-overview",
+      "sourceId": "source-current-tour-content",
+      "sourceLocation": "public/dialogue/room116-project-2.json: overview; room116-project-3.json; public/zones.json",
+      "content": "Confirmed Room 116 guide content covers the tennis-ball and golf-ball collectors at Max Powers’ P2 guide and continuous sheet folding at Dr. Elsayed’s P3 guide. The remaining P1/P4/P5/P6 placeholders do not identify additional projects.",
+      "relatedSpecialistIds": [],
+      "relatedDestinationZoneIds": [],
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    }
+  ],
+  "specialists": [
+    {
+      "id": "room116-project-3",
+      "name": "Dr. Elsayed — Continuous Folding Machine (P3)",
+      "topicIds": [
+        "continuous-sheet-folding",
+        "folding-elsayed-connection",
+        "folding-materials-quality",
+        "folding-applications",
+        "folding-history"
+      ],
+      "destinationZoneId": "project-studio",
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    }
+  ],
+  "zones": [
+    {
+      "id": "project-studio",
+      "name": "Room 116 — Project Studio",
+      "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and look for Dr. Elsayed’s P3 Continuous Folding Machine guide.",
+      "status": "approved",
+      "recordVersion": 1,
+      "updatedAt": "2026-11-28",
+      "approval": {
+        "reviewedBy": "User confirmation of prior faculty, department and project-team approvals",
+        "reference": "docs/GUIDE_PUBLICATION_AUTHORIZATION.md#user-confirmation",
+        "reviewedAt": "2026-11-28"
+      }
+    }
+  ]
+}

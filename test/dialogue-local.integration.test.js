@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { Dialogue } from '../src/dialogue.js';
+import { createHostedHallwayQuestionProvider } from '../src/guide-hallway-hosted.js';
+import { createHallwayLocalQuestionProvider, GUIDE_LIVE_DISCLOSURE } from '../src/guide-hallway-local.js';
+import { createGuideRuntime } from '../worker/src/guide-runtime.js';
+import { fakeReleasedGuideFetch } from '../test-support/guide-production-fixtures.js';
+import releasedKnowledge from '../worker/knowledge/approved.v1.json' with { type: 'json' };
+import retrievalProfile from '../worker/knowledge/approved.profile.v1.json' with { type: 'json' };
+import browserRelease from '../src/guide-browser-release.json' with { type: 'json' };
 import { NPCManager } from '../src/npc.js';
 import { InteractionTracker, TOUR_PROGRESS_STORAGE_KEY } from '../src/interaction-tracker.js';
 import { RoomNavigation } from '../src/room-navigation.js';
@@ -699,6 +706,92 @@ function beginQuestion(dialogue, question = 'A fictional question?') {
 }
 function finishScript(dialogue) { while (dialogue.data.nodes[dialogue.currentNodeId].next) dialogue.showNode(dialogue.data.nodes[dialogue.currentNodeId].next); }
 
+function hostedSetup(t, overrides = {}) {
+  const ui = setup(t); const calls = [];
+  const runtime = createGuideRuntime({ knowledge: releasedKnowledge, retrievalProfile, model: 'offline-test',
+    answerMode: 'grounded', enableWebSearch: true, allowedOrigins: ['https://jl42r.github.io'],
+    getApiKey: () => 'fake-only', fetchImpl: fakeReleasedGuideFetch(calls) });
+  const p = createHostedHallwayQuestionProvider({ enabled: true, endpoint: 'https://guide.example.test/guide-assist',
+    pageOrigin: 'https://jl42r.github.io', release: browserRelease,
+    fetchImpl: (url, init) => runtime.handleAssistantRequest(new Request(url, {
+      ...init, headers: { ...init.headers, Origin: 'https://jl42r.github.io' } })), ...overrides });
+  ui.dialogue.registerQuestionProvider(guide.id, p);
+  return { ...ui, calls, p };
+}
+function hostedQuestion(dialogue, question, consent = false) {
+  dialogue.showAIQuestionForm();
+  const form = dialogue.choicesEl.firstElementChild;
+  const input = form.children[0], [ask, cancel] = form.children[1].children;
+  const checkbox = form.children[2].firstElementChild;
+  assert.equal(checkbox.type, 'checkbox'); assert.equal(checkbox.checked, false);
+  checkbox.checked = consent; input.value = question;
+  return { checkbox, pending: dialogue.submitAIQuestion(input, ask, cancel, checkbox) };
+}
+
+test('Hosted hallway: automatic welcome stays scripted and later terminal offers CORE Guide', async t => {
+  const s = hostedSetup(t);
+  await s.dialogue.start(guide, { allowQuestionProvider: false, initialWelcome: true });
+  assert.equal(s.dialogue.activeQuestionProvider, null); finishScript(s.dialogue);
+  assert.doesNotMatch(s.dialogue.choicesEl.textContent, /Ask the CORE Guide/);
+  s.dialogue.close(); await s.dialogue.start(guide); finishScript(s.dialogue);
+  assert.match(s.dialogue.choicesEl.textContent, /Ask the CORE Guide/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('Hosted hallway: real folding answers, follow-ups, safe source links and narration use the existing UI', async t => {
+  const s = hostedSetup(t); const completions = []; s.dialogue.onComplete = id => completions.push(id);
+  await s.dialogue.start(guide);
+  await hostedQuestion(s.dialogue, 'What is the folding machine?').pending;
+  assert.match(s.dialogue.textEl.textContent, /Approved local tour knowledge.*flat sheet/);
+  assert.match(s.dialogue.currentText, /Sources:/);
+  let links = s.dialogue.textEl.querySelectorAll('a'); assert.ok(links.length);
+  assert.ok(links.every(link => link.rel === 'noopener noreferrer' && link.href.startsWith('https://github.com/')));
+  await hostedQuestion(s.dialogue, 'How does it work?').pending;
+  assert.match(s.dialogue.textEl.textContent, /rollers/);
+  await hostedQuestion(s.dialogue, 'Where can I find it?').pending;
+  assert.match(s.dialogue.textEl.textContent, /From the hallway.*Room 116.*P3/);
+  assert.match(s.dialogue.currentText, /Directions: From the hallway/);
+  s.dialogue.close(); assert.deepEqual(completions, []); assert.equal(s.doc.activeElement, s.app);
+  assert.ok(s.calls.every(c => c.tools.length === 0));
+});
+
+test('Hosted hallway: search requires fresh per-question consent and renders clickable official citations', async t => {
+  const s = hostedSetup(t); await s.dialogue.start(guide);
+  await hostedQuestion(s.dialogue, 'Where can I find the Rutgers Spring 2027 academic calendar?').pending;
+  assert.equal(s.calls.length, 0); assert.match(s.dialogue.textEl.textContent, /Select live web search/);
+  const submitted = hostedQuestion(s.dialogue, 'Where can I find the Rutgers Spring 2027 academic calendar?', true);
+  await submitted.pending; assert.equal(submitted.checkbox.checked, false); assert.equal(s.calls.length, 1);
+  assert.match(s.dialogue.textEl.textContent, /Live/);
+  const links = s.dialogue.textEl.querySelectorAll('a'); assert.equal(links.length, 1);
+  assert.match(links[0].href, /^https:\/\/scheduling\.rutgers\.edu\//);
+  assert.equal(links[0].target, '_blank'); assert.equal(links[0].rel, 'noopener noreferrer');
+  await hostedQuestion(s.dialogue, 'Tell me more', true).pending;
+  assert.equal(s.calls.length, 2); assert.match(s.calls[1].input[1].content[0].text, /Spring 2027/);
+  s.dialogue.showAIQuestionForm();
+  assert.equal(s.dialogue.choicesEl.firstElementChild.children[2].firstElementChild.checked, false);
+  assert.ok(s.dialogue.getFocusableControls().some(el => el.type === 'checkbox'));
+});
+
+test('Hosted hallway: closing cancels pending work and rejects late content without completing a script', async t => {
+  let resolve;
+  const s = hostedSetup(t, { fetchImpl: () => new Promise(r => { resolve = r; }) });
+  const completed = []; s.dialogue.onComplete = id => completed.push(id);
+  await s.dialogue.start(guide); const request = hostedQuestion(s.dialogue, 'What is the folding machine?');
+  s.doc.emitKey({ code: 'Escape', key: 'Escape' });
+  resolve(new Response(JSON.stringify({ answerText: 'late unsafe content' })));
+  await request.pending;
+  assert.equal(s.dialogue.isOpen, false); assert.equal(s.dialogue.textEl.textContent, '');
+  assert.deepEqual(completed, []); assert.equal(s.doc.activeElement, s.app);
+});
+
+test('Hosted hallway: untrusted HTML and foreign web citations fail safely in the actual dialogue', async t => {
+  const s = hostedSetup(t, { fetchImpl: async () => new Response(JSON.stringify({ kind: 'live_web', status: 'answered',
+    answerText: '<script>private-marker</script>', citations: [{ title: 'fake', url: 'https://rutgers.edu.attacker.example' }] })) });
+  await s.dialogue.start(guide); await hostedQuestion(s.dialogue, 'Rutgers calendar', true).pending;
+  assert.match(s.dialogue.textEl.textContent, /unavailable/);
+  assert.doesNotMatch(s.dialogue.textEl.textContent, /private-marker/); assert.equal(s.dialogue.textEl.querySelectorAll('a').length, 0);
+});
+
 test('touch welcome shows joystick instructions and Close dialogue uses normal early-exit rules', async t => {
   const { dialogue, doc } = setup(t);
   await dialogue.start(guide, { initialWelcome: true });
@@ -982,4 +1075,29 @@ test('Dialogue local: provider registration requires a matching trusted NPC inte
   const { dialogue } = setup(t);
   assert.throws(() => dialogue.registerQuestionProvider('', provider()), /matching NPC/);
   assert.throws(() => dialogue.registerQuestionProvider(ordinary.id, provider()), /matching NPC/);
+});
+
+test('Dialogue live: existing input and follow-up UI displays the actual live connector with canonical citations', async t => {
+  const { dialogue, doc, app } = setup(t); const requests = []; const completions = [];
+  const p = createHallwayLocalQuestionProvider({ search: '?guideLive=1&guideBackend=local',
+    fetchImpl: async (url, init) => {
+      assert.equal(url, 'http://127.0.0.1:4189/guide');
+      const request = JSON.parse(init.body); requests.push(request);
+      return new Response(JSON.stringify({ schemaVersion: '1.1', requestId: request.requestId,
+        outcome: 'answered', answerText: 'Canonical fictional rotation.', topicId: 'folded-machines',
+        factReferences: [{ factId: 'fact-folded-machines-motion', sourceId: 'source-folded-machines-handbook' }],
+        specialistNpcId: null, specialistName: null, destinationZoneId: null, destinationZoneName: null,
+        canonicalDirections: null, knowledgeVersion: 'fictional-2026-10-23.2', error: null }));
+    } });
+  dialogue.registerQuestionProvider(guide.id, p); dialogue.onComplete = id => completions.push(id);
+  await dialogue.start(guide); dialogue.showAIQuestionForm();
+  assert.equal(p.disclosure, GUIDE_LIVE_DISCLOSURE);
+  assert.match(dialogue.textEl.textContent, /Real OpenAI API/);
+  await beginQuestion(dialogue, 'How do folded machines move?').pending;
+  assert.match(dialogue.textEl.textContent, /Canonical fictional rotation/);
+  assert.match(dialogue.textEl.textContent, /Fictional sources: source-folded-machines-handbook/);
+  await beginQuestion(dialogue, 'How do they move?').pending;
+  assert.deepEqual(requests[1].temporaryContext.topicIds, ['folded-machines']);
+  dialogue.close(); assert.deepEqual(p.getState().topicIds, []);
+  assert.equal(doc.activeElement, app); assert.deepEqual(completions, []);
 });

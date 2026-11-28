@@ -8,6 +8,9 @@ import {
 } from '../worker/src/approved-knowledge.js';
 import { createGuideHandler } from '../worker/src/guide-handler.js';
 import { createOpenAIGuideModel } from '../worker/src/openai-guide-model.js';
+import { createGuideRuntime } from '../worker/src/guide-runtime.js';
+import { createGuideWebSearchHandler } from '../worker/src/guide-web-search.js';
+import { prepareGuideRelease } from '../worker/src/guide-release.js';
 import {
   retrievalQualityFixture,
   retrievalQualityRetiredCloudFixture
@@ -15,14 +18,17 @@ import {
 
 export const LOCAL_GUIDE_HOST = '127.0.0.1';
 export const LOCAL_GUIDE_PORT = 4188;
+export const LOCAL_GUIDE_LIVE_PORT = 4189;
 export const LOCAL_TOUR_ORIGIN = 'http://127.0.0.1:4179';
 export const LOCAL_GUIDE_DEFAULT_PROFILE = 'default';
 export const LOCAL_GUIDE_RETRIEVAL_PROFILE = 'retrieval-quality';
+export const LOCAL_GUIDE_RELEASED_PROFILE = 'released';
 export const LOCAL_GUIDE_ADVANCE_PATH = '/guide-test/advance-knowledge';
 
 const LOCAL_GUIDE_PROFILES = new Set([
   LOCAL_GUIDE_DEFAULT_PROFILE,
-  LOCAL_GUIDE_RETRIEVAL_PROFILE
+  LOCAL_GUIDE_RETRIEVAL_PROFILE,
+  LOCAL_GUIDE_RELEASED_PROFILE
 ]);
 
 const fixtureUrl = new URL('../knowledge/core-guide.fixture.v1.json', import.meta.url);
@@ -127,6 +133,7 @@ function retrievalQualityKnowledgeController() {
 
   return Object.freeze({
     loadKnowledge: async () => current,
+    retrievalProfile: initial.profile,
     advance() {
       if (advanced) return null;
       advanced = true;
@@ -142,6 +149,12 @@ async function knowledgeController(profile) {
   }
   if (profile === LOCAL_GUIDE_RETRIEVAL_PROFILE) {
     return retrievalQualityKnowledgeController();
+  }
+  if (profile === LOCAL_GUIDE_RELEASED_PROFILE) {
+    const raw = JSON.parse(await readFile(new URL('../worker/knowledge/approved.v1.json', import.meta.url), 'utf8'));
+    const release = prepareGuideRelease(raw);
+    const retrievalProfile = JSON.parse(await readFile(new URL('../worker/knowledge/approved.profile.v1.json', import.meta.url), 'utf8'));
+    return Object.freeze({ loadKnowledge: createStaticApprovedKnowledgeLoader(release.knowledge, { retrievalProfile }), retrievalProfile, advance: null });
   }
   return Object.freeze({
     loadKnowledge: await defaultKnowledgeLoader(),
@@ -184,6 +197,14 @@ function requestBody(nodeRequest, maximumBytes = 8192) {
 }
 
 export async function createLocalGuideServer(options = {}) {
+  const provider = options.provider ?? 'mock';
+  if (!['mock', 'openai'].includes(provider) ||
+      (provider === 'mock' && options.live !== undefined)) {
+    throw new TypeError('The local Guide provider configuration is invalid.');
+  }
+  if (provider === 'openai' && options.enableTestControls) {
+    throw new TypeError('Live provider mode does not allow knowledge test controls.');
+  }
   const profile = options.profile ?? LOCAL_GUIDE_DEFAULT_PROFILE;
   if (!LOCAL_GUIDE_PROFILES.has(profile)) {
     throw new TypeError('The local Guide profile is not allowlisted.');
@@ -195,30 +216,53 @@ export async function createLocalGuideServer(options = {}) {
     throw new TypeError('Knowledge test controls require the retrieval-quality profile.');
   }
   const loadKnowledge = controller.loadKnowledge;
-  const providerFetch = options.providerFetch ?? createFakeOpenAIFetch({
-    mode: options.providerMode,
-    delayMs: options.providerDelayMs,
-    onRequest: options.onProviderRequest,
-    answerText: options.providerAnswerText ?? (
-      profile === LOCAL_GUIDE_RETRIEVAL_PROFILE
-        ? 'Untrusted simulated provider prose that the Worker must discard.'
-        : undefined
-    )
-  });
-  const model = createOpenAIGuideModel({
-    fetchImpl: providerFetch,
-    getApiKey: async () => fakeProviderKey,
-    model: 'local-fixture-model',
-    requestTimeoutMs: options.providerTimeoutMs ?? 1000
-  });
-  const handler = createGuideHandler({
-    loadKnowledge,
-    model,
-    allowedOrigins: options.allowedOrigins ?? [LOCAL_TOUR_ORIGIN],
-    allowMissingOrigin: options.allowMissingOrigin ?? false,
-    modelTimeoutMs: options.modelTimeoutMs ?? 1500,
-    logger: options.logger
-  });
+  let handler;
+  let searchHandler;
+  let assistantHandler;
+  if (provider === 'openai') {
+    if (!options.live || typeof options.live !== 'object' || Array.isArray(options.live) ||
+        options.providerFetch !== undefined || options.allowMissingOrigin === true ||
+        options.allowedOrigins !== undefined) {
+      throw new TypeError('The live local Guide requires explicit server configuration.');
+    }
+    const prepared = await loadKnowledge();
+    const runtime = createGuideRuntime({
+      ...options.live,
+      knowledge: prepared.approved,
+      retrievalProfile: controller.retrievalProfile,
+      allowedOrigins: [LOCAL_TOUR_ORIGIN]
+    });
+    handler = runtime.handleRequest;
+    assistantHandler = runtime.handleAssistantRequest;
+    if (runtime.searchPublicInformation) searchHandler = createGuideWebSearchHandler({
+      searchPublicInformation: runtime.searchPublicInformation, allowedOrigin: LOCAL_TOUR_ORIGIN
+    });
+  } else {
+    const providerFetch = options.providerFetch ?? createFakeOpenAIFetch({
+      mode: options.providerMode,
+      delayMs: options.providerDelayMs,
+      onRequest: options.onProviderRequest,
+      answerText: options.providerAnswerText ?? (
+        profile === LOCAL_GUIDE_RETRIEVAL_PROFILE
+          ? 'Untrusted simulated provider prose that the Worker must discard.'
+          : undefined
+      )
+    });
+    const model = createOpenAIGuideModel({
+      fetchImpl: providerFetch,
+      getApiKey: async () => fakeProviderKey,
+      model: 'local-fixture-model',
+      requestTimeoutMs: options.providerTimeoutMs ?? 1000
+    });
+    handler = createGuideHandler({
+      loadKnowledge,
+      model,
+      allowedOrigins: options.allowedOrigins ?? [LOCAL_TOUR_ORIGIN],
+      allowMissingOrigin: options.allowMissingOrigin ?? false,
+      modelTimeoutMs: options.modelTimeoutMs ?? 1500,
+      logger: options.logger
+    });
+  }
 
   const server = createServer(async (request, response) => {
     try {
@@ -240,7 +284,8 @@ export async function createLocalGuideServer(options = {}) {
         });
         return;
       }
-      if (url.pathname !== '/guide' || url.search) {
+      if ((url.pathname !== '/guide' && !(url.pathname === '/guide-search' && searchHandler) &&
+          !(url.pathname === '/guide-assist' && assistantHandler)) || url.search) {
         response.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
         response.end(JSON.stringify({ error: 'not_found' }));
         return;
@@ -257,7 +302,8 @@ export async function createLocalGuideServer(options = {}) {
         body,
         signal: requestController.signal
       });
-      await writeNodeResponse(response, await handler(webRequest));
+      const routeHandler = url.pathname === '/guide-search' ? searchHandler : url.pathname === '/guide-assist' ? assistantHandler : handler;
+      await writeNodeResponse(response, await routeHandler(webRequest));
     } catch {
       if (!response.headersSent) {
         response.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -269,7 +315,8 @@ export async function createLocalGuideServer(options = {}) {
   return Object.freeze({
     server,
     profile,
-    start(port = LOCAL_GUIDE_PORT) {
+    provider,
+    start(port = provider === 'openai' ? LOCAL_GUIDE_LIVE_PORT : LOCAL_GUIDE_PORT) {
       return new Promise((resolve, reject) => {
         server.once('error', reject);
         server.listen(port, LOCAL_GUIDE_HOST, () => {
@@ -289,9 +336,15 @@ export async function createLocalGuideServer(options = {}) {
 
 function commandLineOptions(args) {
   let profile = LOCAL_GUIDE_DEFAULT_PROFILE;
+  let provider = 'mock';
   let enableTestControls = false;
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
+    if (argument === '--provider') {
+      provider = args[index + 1];
+      index += 1;
+      continue;
+    }
     if (argument === '--profile') {
       profile = args[index + 1];
       index += 1;
@@ -305,7 +358,13 @@ function commandLineOptions(args) {
       enableTestControls = true;
       continue;
     }
-    throw new TypeError(`Unknown local Guide option: ${argument}`);
+    throw new TypeError('Unknown local Guide option.');
+  }
+  if (!['mock', 'openai'].includes(provider)) {
+    throw new TypeError('The local Guide provider is not allowlisted.');
+  }
+  if (provider === 'openai' && enableTestControls) {
+    throw new TypeError('Live provider mode does not allow knowledge test controls.');
   }
   if (!LOCAL_GUIDE_PROFILES.has(profile)) {
     throw new TypeError('The local Guide profile is not allowlisted.');
@@ -313,17 +372,51 @@ function commandLineOptions(args) {
   if (enableTestControls && profile !== LOCAL_GUIDE_RETRIEVAL_PROFILE) {
     throw new TypeError('Knowledge test controls require the retrieval-quality profile.');
   }
-  return Object.freeze({ profile, enableTestControls });
+  return Object.freeze({ profile, provider, enableTestControls });
+}
+
+// Read only the dedicated Node process environment, never Vite env or a file.
+// The explicit CLI flag AND enable switch are required before reading credentials.
+export function localOpenAIConfiguration(env, fetchImpl, diagnosticLogger = record => {
+  console.warn('[guide-provider]', JSON.stringify(record));
+}) {
+  if (env.GUIDE_ENABLE_OPENAI !== '1' ||
+      typeof env.OPENAI_API_KEY !== 'string' || !/^[\x21-\x7e]{1,512}$/.test(env.OPENAI_API_KEY) ||
+      typeof env.GUIDE_OPENAI_MODEL !== 'string' || !env.GUIDE_OPENAI_MODEL.trim()) {
+    throw new TypeError('Live local Guide configuration is incomplete.');
+  }
+  const value = (name, fallback) => env[name] === undefined ? fallback : Number(env[name]);
+  return Object.freeze({
+    fetchImpl,
+    getApiKey: () => env.OPENAI_API_KEY,
+    model: env.GUIDE_OPENAI_MODEL,
+    answerMode: env.GUIDE_ANSWER_MODE ?? 'grounded',
+    enableWebSearch: env.GUIDE_ENABLE_WEB_SEARCH === '1',
+    ...(env.GUIDE_DIAGNOSTICS === '1' ? { onProviderDiagnostic: diagnosticLogger } : {}),
+    requestTimeoutMs: value('GUIDE_REQUEST_TIMEOUT_MS', 3000),
+    maxOutputTokens: value('GUIDE_MAX_OUTPUT_TOKENS', 300),
+    limits: {
+      maxProviderRequests: value('GUIDE_MAX_PROVIDER_REQUESTS', 20),
+      maxRequestsPerMinute: value('GUIDE_MAX_REQUESTS_PER_MINUTE', 6),
+      maxConcurrentRequests: value('GUIDE_MAX_CONCURRENT_REQUESTS', 1)
+    }
+  });
 }
 
 async function runFromCommandLine() {
   const settings = commandLineOptions(process.argv.slice(2));
   const app = await createLocalGuideServer({
     ...settings,
+    ...(settings.provider === 'openai' ? {
+      live: localOpenAIConfiguration(process.env, globalThis.fetch)
+    } : {}),
     providerDelayMs: 500
   });
-  await app.start();
-  console.log(`Local fictional guide listening at http://${LOCAL_GUIDE_HOST}:${LOCAL_GUIDE_PORT}/guide`);
+  const address = await app.start();
+  console.log(`Local fictional guide listening at http://${LOCAL_GUIDE_HOST}:${address.port}/guide`);
+  console.log(settings.provider === 'openai'
+    ? 'LIVE OPENAI MODE: requests can incur charges; knowledge is still a fictional fixture.'
+    : 'Simulated provider only; no live API requests.');
   console.log(`Allowed browser origin: ${LOCAL_TOUR_ORIGIN}`);
   console.log(`Knowledge profile: ${app.profile}`);
   if (settings.enableTestControls) {
@@ -338,5 +431,8 @@ async function runFromCommandLine() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await runFromCommandLine();
+  runFromCommandLine().catch(() => {
+    console.error('Local Guide could not start. Check its options, server configuration and port availability.');
+    process.exitCode = 1;
+  });
 }

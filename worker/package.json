@@ -1,0 +1,12 @@
+{
+  "name": "rutgers-core-guide-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "wrangler deploy --dry-run --outdir ../tmp/guide-worker-dry-run",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 4190"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}

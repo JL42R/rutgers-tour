@@ -8,6 +8,10 @@ import {
 } from '../../src/guide-api-contract.js';
 import { matchQuestion, normalizeQuestion } from '../../src/guide-qa.js';
 import { classifyFollowUp, handleGuideQuestion } from '../../src/guide-conversation.js';
+import { isExplanationFollowUp, conversationalRetrievalQuestion, isSafeParaphrase } from './grounded-guide-answer.js';
+import { readBoundedBytes } from './http-bounds.js';
+import { OpenAIGuideModelError } from './openai-guide-model.js';
+import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.js';
 import {
   createModelRequest,
   validateModelResponse
@@ -102,9 +106,11 @@ async function readJsonBody(request, maximumBytes) {
 
   let buffer;
   try {
-    buffer = await request.arrayBuffer();
-  } catch {
-    return { ok: false, code: 'invalid_body', status: 400 };
+    buffer = await readBoundedBytes(request, maximumBytes);
+  } catch (error) {
+    return error instanceof RangeError
+      ? { ok: false, code: 'body_too_large', status: 413 }
+      : { ok: false, code: 'invalid_body', status: 400 };
   }
   if (buffer.byteLength > maximumBytes) {
     return { ok: false, code: 'body_too_large', status: 413 };
@@ -160,13 +166,14 @@ function abortReasonCode(reason) {
   return reason === 'model_timeout' ? 'provider_timeout' : 'provider_unavailable';
 }
 
-async function invokeModel(model, modelRequest, upstreamSignal, timeoutMs) {
+async function invokeModel(model, modelRequest, upstreamSignal, timeoutMs, diagnose) {
   const controller = new AbortController();
   let timeoutId;
   let upstreamAbort;
 
   const abortPromise = new Promise((resolve, reject) => {
     controller.signal.addEventListener('abort', () => {
+      diagnose?.({ operation: 'invocation', category: controller.signal.reason === 'model_timeout' ? 'timeout' : 'cancelled' });
       reject(new ModelInvocationError(
         abortReasonCode(controller.signal.reason),
         'Model invocation was aborted.'
@@ -200,6 +207,9 @@ async function invokeModel(model, modelRequest, upstreamSignal, timeoutMs) {
         abortReasonCode(controller.signal.reason),
         'Model invocation was aborted.'
       );
+    }
+    if (error instanceof OpenAIGuideModelError && error.code === 'request_timeout') {
+      throw new ModelInvocationError('provider_timeout', 'Model invocation timed out.');
     }
     throw new ModelInvocationError('provider_unavailable', 'Model invocation failed.');
   } finally {
@@ -284,6 +294,10 @@ function matchedRetrievalResult(retrieval, knowledge) {
 // Only validated synthetic fixtures may use fictional catalog routes here.
 // Production resolution retains the browser's existing three-zone policy.
 function resolveWorkerQuestion(question, knowledge, context, matcher) {
+  if (knowledge.approved?.contentClassification === 'production' &&
+      ['where can i find it', 'where is it'].includes(normalizeQuestion(question))) {
+    question = 'where is that';
+  }
   let matched;
   const resolution = handleGuideQuestion(question, knowledge.legacy, context, {
     matchQuestion(...args) {
@@ -405,10 +419,18 @@ export function createGuideHandler(options = {}) {
   if (!isRecord(options.model) || typeof options.model.generateResponse !== 'function') {
     throw new TypeError('model.generateResponse must be an injected function.');
   }
+  const answerMode = options.answerMode ?? 'canonical';
+  if (!['canonical', 'grounded'].includes(answerMode) ||
+      (answerMode === 'grounded' && typeof options.answerVerifier?.verifyAnswer !== 'function')) {
+    throw new TypeError('Guide answer mode configuration is invalid.');
+  }
 
   const settings = Object.freeze({
     loadKnowledge: options.loadKnowledge,
     model: options.model,
+    answerMode,
+    answerVerifier: options.answerVerifier,
+    diagnose: createProviderDiagnosticReporter(options.onProviderDiagnostic),
     allowedOrigins: new Set(Array.isArray(options.allowedOrigins) ? options.allowedOrigins : []),
     allowMissingOrigin: options.allowMissingOrigin !== false,
     rateLimiter: options.rateLimiter ?? null,
@@ -532,8 +554,23 @@ export function createGuideHandler(options = {}) {
       }
       return matchQuestion(question, topics, matcherOptions);
     };
+    let retrievalQuestion = parsed.value.question;
+    if (settings.answerMode === 'grounded') {
+      if (!context.lastTopicId && /\bone approved record\b.*\banother\b/i.test(retrievalQuestion)) {
+        return validatedGuideResponse(baseEnvelope(requestId, knowledge.knowledgeVersion, {
+          outcome: 'clarify', answerText: 'Which project and source records should I compare?'
+        }, schemaVersion), 200, requestId, knowledge, origin.origin);
+      }
+      if (isExplanationFollowUp(normalizeQuestion(retrievalQuestion))) {
+        const previous = knowledge.getTopic(context.lastTopicId);
+        if (!previous) return validatedGuideResponse(baseEnvelope(requestId, knowledge.knowledgeVersion, {
+          outcome: 'clarify', answerText: 'Which topic would you like me to explain?'
+        }, schemaVersion), 200, requestId, knowledge, origin.origin);
+        retrievalQuestion = previous.label;
+      } else retrievalQuestion = conversationalRetrievalQuestion(retrievalQuestion);
+    }
     const resolution = resolveWorkerQuestion(
-      parsed.value.question,
+      retrievalQuestion,
       knowledge,
       context,
       approvedRetrievalMatcher
@@ -575,17 +612,19 @@ export function createGuideHandler(options = {}) {
     }
 
     let modelOutput;
+    let generated = true;
     try {
       modelOutput = await invokeModel(
         settings.model,
         modelRequest,
         request.signal,
-        settings.modelTimeoutMs
+        settings.modelTimeoutMs,
+        settings.diagnose
       );
     } catch (error) {
       const code = error instanceof ModelInvocationError ? error.code : 'provider_unavailable';
       safeLog(settings.logger, 'model_unavailable', { requestId, status: 503, code });
-      return unavailableResponse(
+      if (settings.answerMode !== 'grounded' || request.signal.aborted) return unavailableResponse(
         requestId,
         knowledge,
         code,
@@ -594,14 +633,24 @@ export function createGuideHandler(options = {}) {
         origin.origin,
         schemaVersion
       );
+      generated = false;
+      modelOutput = { answerText: topic.facts[0].text, supported: true,
+        topicId: topic.id, usedFactIds: [...modelRequest.allowedFactIds] };
     }
 
-    const modelValidation = validateModelResponse(
+    let modelValidation = validateModelResponse(
       modelOutput,
       deterministic.topicId,
       modelRequest.allowedFactIds,
       { maxAnswerLength: MAX_GUIDE_ANSWER_LENGTH }
     );
+    if (!modelValidation.valid) settings.diagnose({ operation: 'invocation', category: 'invalid_structured_output' });
+    if (!modelValidation.valid && settings.answerMode === 'grounded') {
+      modelValidation = validateModelResponse({ answerText: topic.facts[0].text, supported: true,
+        topicId: topic.id, usedFactIds: [...modelRequest.allowedFactIds] },
+      deterministic.topicId, modelRequest.allowedFactIds, { maxAnswerLength: MAX_GUIDE_ANSWER_LENGTH });
+      modelOutput = null;
+    }
     if (!modelValidation.valid) {
       safeLog(settings.logger, 'model_output_rejected', { requestId, status: 503 });
       return unavailableResponse(
@@ -631,9 +680,24 @@ export function createGuideHandler(options = {}) {
       );
     }
 
+    let answerText = evidenceBoundAnswer;
+    // Directions/specialist handoffs always retain canonical answer wording.
+    if (settings.answerMode === 'grounded' && generated && modelOutput && !route.canonicalDirections &&
+        isSafeParaphrase(modelValidation.value.answerText)) {
+      try {
+        const verified = await invokeModel({ generateResponse: (data, invocation) =>
+          settings.answerVerifier.verifyAnswer(data, invocation) }, {
+          question: parsed.value.question, answerText: modelValidation.value.answerText,
+          facts: modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }))
+        }, request.signal, settings.modelTimeoutMs, settings.diagnose);
+        if (verified === true) answerText = modelValidation.value.answerText;
+      } catch { /* Unavailable/rejected verification keeps the approved canonical fallback. */ }
+    }
+    if (request.signal.aborted) return unavailableResponse(requestId, knowledge, 'provider_unavailable',
+      'The guide request was cancelled.', 503, origin.origin, schemaVersion);
     const envelope = baseEnvelope(requestId, knowledge.knowledgeVersion, {
       outcome: 'answered',
-      answerText: evidenceBoundAnswer,
+      answerText,
       factReferences,
       topicId: deterministic.topicId,
       ...route

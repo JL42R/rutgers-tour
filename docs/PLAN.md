@@ -1,7 +1,11 @@
 # DECTA — Project Plan (September – November 2026)
 
-**Deadline:** Friday, November 20, 2026 — final build deployed, tested, and demo-ready.
-**Buffer:** Nov 23–30 is reserved for written deliverables and contingency only. No new features.
+**Current deadline (user direction, November 24): December 2, 2026.** The target is a
+fully deployed AI Guide in the public tour. This authorizes AI development and
+hosting preparation; pushing, merging, public deployment, paid tests and content
+approval still require the separate decisions recorded in the Guide documents.
+The November 20 deadline, Nov 23–30 buffer and older feature freezes below are
+historical commitments superseded for this AI development work.
 
 > This document is the *schedule*. `DESIGN.md` is the *technical spec*. `docs/ONBOARDING.md` is the
 > *setup guide*. If this file and `DESIGN.md` ever disagree, `DESIGN.md` wins on technical
