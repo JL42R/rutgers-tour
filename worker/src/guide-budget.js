@@ -1,4 +1,5 @@
 import { searchReservationCost } from './guide-search-profile.js';
+import { checkStagingSearchTest, STAGING_SECOND_SEARCH_TEST } from './guide-staging-test.js';
 
 const DAY = 86400000;
 const MINUTE = 60000;
@@ -19,7 +20,7 @@ export class GuideBudget {
     });
     try {
       const path = new URL(request.url).pathname;
-      if (request.method !== 'POST' || !['/admit', '/reserve', '/release'].includes(path)) return reply({ allowed: false }, 405);
+      if (request.method !== 'POST' || !['/admit', '/reserve', '/release', '/consume-proof'].includes(path)) return reply({ allowed: false }, 405);
       const data = await request.json();
       if (!data || typeof data !== 'object' || Array.isArray(data)) return reply({ allowed: false }, 400);
       // Release-reviewed undiscounted prices, in micro-USD per million tokens.
@@ -32,10 +33,21 @@ export class GuideBudget {
         : Math.ceil((34816 * inputRate + 600 * outputRate) / 1000000);
       const dailyBudget = positive(this.env.GUIDE_DAILY_BUDGET_MICRO_USD, 500000, 5000000);
       const lifetimeBudget = positive(this.env.GUIDE_LIFETIME_BUDGET_MICRO_USD, 1000000, 10000000);
+      const maximumLifetimeRequests = positive(this.env.GUIDE_MAX_PROVIDER_LIFETIME_REQUESTS, 1000, 1000);
+      if (path !== '/release') checkStagingSearchTest(this.env);
       const now = Date.now();
       const day = Math.floor(now / DAY); const minute = Math.floor(now / MINUTE);
       return await this.storage.transaction(async txn => {
         const stored = await txn.get('ledger');
+        // Second test grants exactly one additional reservation on the ORIGINAL ledger.
+        // Never seed missing history, refund the first attempt or interpret cap=2 as two new calls.
+        if (path !== '/release' && this.env.GUIDE_STAGING_TEST_MODE === STAGING_SECOND_SEARCH_TEST) {
+          const priorCost = searchReservationCost(this.env, inputRate, outputRate);
+          if ((path === '/reserve' && data.operation !== 'web_search') ||
+              stored?.lifetimeAttempts !== 1 || stored.lifetimeSpent !== priorCost) {
+            return reply({ allowed: false }, 429);
+          }
+        }
         const ledger = stored ?? { day, minute, lifetimeSpent: 0, lifetimeAttempts: 0,
           dailySpent: 0, dailyCalls: 0, dailyAdmissions: 0, clients: {}, leases: [] };
         if (ledger.day !== day) Object.assign(ledger, { day, dailySpent: 0, dailyCalls: 0, dailyAdmissions: 0 });
@@ -47,6 +59,13 @@ export class GuideBudget {
           await txn.put('ledger', ledger); return reply({ allowed: true });
         }
         if (typeof data.client !== 'string' || !/^[a-f0-9]{64}$/.test(data.client)) return reply({ allowed: false }, 400);
+        if (path === '/consume-proof') {
+          if (this.env.GUIDE_PUBLIC_MODE !== 'turnstile-v1' || !/^[a-f0-9]{64}$/.test(data.tokenHash ?? '')) return reply({ allowed: false }, 400);
+          const proofs = (ledger.proofs ?? []).filter(p => p.expiresAt > now);
+          if (proofs.length >= 512 || proofs.some(p => p.hash === data.tokenHash)) return reply({ allowed: false }, 429);
+          proofs.push({ hash: data.tokenHash, expiresAt: now + 360000 });
+          ledger.proofs = proofs; await txn.put('ledger', ledger); return reply({ allowed: true });
+        }
         const client = ledger.clients[data.client] ?? { admissions: 0, calls: 0 };
         // Bound retained clients and ingress even if an attacker rotates IPs.
         if (!ledger.clients[data.client] && Object.keys(ledger.clients).length >= 128) return reply({ allowed: false }, 429);
@@ -56,7 +75,7 @@ export class GuideBudget {
         } else {
           if (client.calls >= 4 || ledger.dailyCalls >= 100 || ledger.leases.length >= 2 ||
               ledger.dailySpent + cost > dailyBudget || ledger.lifetimeSpent + cost > lifetimeBudget ||
-              ledger.lifetimeAttempts >= 1000) return reply({ allowed: false }, 429);
+              ledger.lifetimeAttempts >= maximumLifetimeRequests) return reply({ allowed: false }, 429);
           client.calls += 1; ledger.dailyCalls += 1; ledger.dailySpent += cost;
           ledger.lifetimeSpent += cost; ledger.lifetimeAttempts += 1;
           const leaseId = crypto.randomUUID();

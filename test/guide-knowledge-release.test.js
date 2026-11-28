@@ -51,10 +51,12 @@ test('releasing reviewed records filters unrelated drafts and preserves their ap
   assert.deepEqual(release.browser.catalog.factIds, release.knowledge.facts.map(f => f.id));
   assert.equal(release.browser.knowledgeVersion, release.knowledge.knowledgeVersion);
 });
-test('frontend and staging switches remain disabled with no public route or credential', () => {
-  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false); assert.equal(HOSTED_GUIDE_CONFIG.endpoint, null);
+test('frontend and paid staging switches remain disabled while the reviewed staging route is enabled', () => {
+  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
+  assert.equal(HOSTED_GUIDE_CONFIG.endpoint, 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist');
+  assert.equal(HOSTED_GUIDE_CONFIG.publicAccess, true); assert.equal(HOSTED_GUIDE_CONFIG.turnstileSiteKey, null);
   const config = json('worker/wrangler.staging.jsonc');
   assert.equal(config.vars.GUIDE_ENABLED, '0'); assert.equal(config.vars.GUIDE_ENABLE_WEB_SEARCH, '0');
-  assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.routes, undefined);
+  assert.equal(config.workers_dev, true); assert.equal(config.preview_urls, false); assert.equal(config.routes, undefined);
   assert.equal(config.vars.OPENAI_API_KEY, undefined); assert.equal(config.vars.GUIDE_CLIENT_HASH_SECRET, undefined);
 });

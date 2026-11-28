@@ -143,7 +143,7 @@ test('diagnostic sink sanitizes fields and sink exceptions cannot change visitor
 
 test('exact selected snapshot and strict Responses format succeed unchanged with fake HTTP; success is silent', async () => {
   const s = setup(async (endpoint, init) => {
-    assert.equal(endpoint, 'https://api.openai.com/v1/responses'); assert.equal(init.redirect, 'error');
+    assert.equal(endpoint, 'https://api.openai.com/v1/responses'); assert.equal(init.redirect, 'manual');
     const value = JSON.parse(init.body); assert.equal(value.model, model); assert.equal(value.store, false);
     assert.deepEqual(value.tools, []); assert.equal(value.text.format.type, 'json_schema'); assert.equal(value.text.format.strict, true);
     assert.equal(value.text.format.schema.additionalProperties, false);

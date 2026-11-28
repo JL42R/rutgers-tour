@@ -47,7 +47,7 @@ test('first release contains exactly 20 existing facts with valid draft-only joi
 test('the exact Spring 2027 question uses one bounded Rutgers-only Responses search and safe clickable citations', async () => {
   const calls = [];
   const runtime = runtimeWith(async (endpoint, init) => {
-    assert.equal(endpoint, 'https://api.openai.com/v1/responses'); assert.equal(init.redirect, 'error');
+    assert.equal(endpoint, 'https://api.openai.com/v1/responses'); assert.equal(init.redirect, 'manual');
     calls.push(JSON.parse(init.body)); return fakeSearchResponse();
   });
   const result = await search(runtime); assert.equal(result.status, 'answered'); assert.equal(calls.length, 1);

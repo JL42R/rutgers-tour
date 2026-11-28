@@ -1,5 +1,6 @@
-import { createOpenAIResponseClient, singleAssistantText } from './openai-response-client.js';
-import { officialRutgersUrl } from '../../src/guide-web-result.js';
+import { createOpenAIResponseClient, singleAssistantText, OpenAIResponseClientError } from './openai-response-client.js';
+import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.js';
+import { officialRutgersUrl, uniqueGuideCitations } from '../../src/guide-web-result.js';
 import { readBoundedJson } from './http-bounds.js';
 import { SEARCH_MODEL } from './guide-search-profile.js';
 
@@ -23,12 +24,14 @@ export function webSearchDecision({ question, consent, localOutcome }) {
 
 /** No knowledge writer, tools with side effects, or access to professor documents. */
 export function createGuideWebSearch(options) {
-  const client = createOpenAIResponseClient(options);
+  const client = createOpenAIResponseClient({ ...options, diagnosticOperation: 'search' });
+  const diagnose = createProviderDiagnosticReporter(options.onProviderDiagnostic);
   return Object.freeze({
     async search({ question, consent, localOutcome }, invocation) {
       const decision = webSearchDecision({ question, consent, localOutcome });
       if (decision !== 'search') return result(decision, decision === 'consent_required'
         ? 'Select live web search before sending a question.' : 'Use approved local information or clarify the question first.');
+      let validationCategory = 'search_trace_invalid';
       try {
         const response = await client.request({
           max_output_tokens: 500, max_tool_calls: 1,
@@ -52,9 +55,12 @@ export function createGuideWebSearch(options) {
         if (searches.length !== 1 || searches[0].status !== 'completed' || !Array.isArray(searches[0].action?.sources)) throw new Error();
         const retrieved = new Set(searches[0].action.sources.map(s => officialRutgersUrl(s.url)));
         if (retrieved.has(null) || retrieved.size === 0) throw new Error();
+        validationCategory = 'invalid_response';
         const text = singleAssistantText(response, { allowSearch: true });
-        if (text.text.length > 1600 || UNSAFE_ANSWER.test(text.text) || /[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text.text) ||
-            !Array.isArray(text.annotations) || text.annotations.length < 1 || text.annotations.length > 6) throw new Error();
+        validationCategory = 'search_output_unsafe';
+        if (text.text.length > 1600 || UNSAFE_ANSWER.test(text.text) || /[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text.text)) throw new Error();
+        validationCategory = 'search_citation_invalid';
+        if (!Array.isArray(text.annotations) || text.annotations.length < 1 || text.annotations.length > 6) throw new Error();
         const citations = text.annotations.map(a => {
           const url = officialRutgersUrl(a.url);
           if (a.type !== 'url_citation' || !url || !retrieved.has(url) ||
@@ -65,8 +71,11 @@ export function createGuideWebSearch(options) {
         });
         for (const url of text.text.match(/https?:\/\/[^\s)\]]+/gi) ?? []) if (!retrieved.has(officialRutgersUrl(url))) throw new Error();
         return Object.freeze({ kind: 'live_web', status: 'answered', answerText: text.text,
-          citations: Object.freeze(citations), retrievedAt: new Date().toISOString() });
-      } catch { return result('unavailable', 'Live Rutgers information is unavailable. Please check an official Rutgers website or try again later.'); }
+          citations: Object.freeze(uniqueGuideCitations(citations)), retrievedAt: new Date().toISOString() });
+      } catch (error) {
+        if (!(error instanceof OpenAIResponseClientError)) diagnose({ operation: 'search', category: validationCategory, upstreamStatus: 200 });
+        return result('unavailable', 'Live Rutgers information is unavailable. Please check an official Rutgers website or try again later.');
+      }
     }
   });
 }

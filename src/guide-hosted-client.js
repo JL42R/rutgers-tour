@@ -1,5 +1,5 @@
 import { GUIDE_API_SCHEMA_VERSION, validateGuideResponse } from './guide-api-contract.js';
-import { officialRutgersUrl } from './guide-web-result.js';
+import { officialRutgersUrl, uniqueGuideCitations, guideAnswerText } from './guide-web-result.js';
 
 const emptyContext = () => ({ topicIds: [], specialistNpcIds: [], destinationZoneIds: [] });
 const unavailable = () => ({ kind: 'client_error', answerText: 'The Guide is unavailable. Please try again later or use the scripted guides.' });
@@ -24,7 +24,8 @@ export function safeGuideSourceUrl(value) {
 
 /** Trusted build configuration only. The shared tour does not import/activate this yet. */
 export function createHostedGuideClient({ enabled = false, endpoint, release, fetchImpl = globalThis.fetch,
-  pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false } = {}) {
+  pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false,
+  publicAccess = false, getChallengeToken } = {}) {
   let url;
   try { url = new URL(endpoint); } catch { if (enabled) throw new TypeError('Invalid Guide endpoint.'); }
   const allowedTransport = url && ((url.protocol === 'https:' && !url.port && pageOrigin === 'https://jl42r.github.io') ||
@@ -34,6 +35,8 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
       !url || url.pathname !== '/guide-assist' || url.search || url.hash || url.username || url.password || !allowedTransport)) {
     throw new TypeError('Invalid Guide activation configuration.');
   }
+  if (enabled && publicAccess && (url.href !== 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist' ||
+      typeof getChallengeToken !== 'function')) throw new TypeError('Invalid public Guide configuration.');
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000 || typeof fetchImpl !== 'function') throw new TypeError('Invalid Guide transport.');
   let context = emptyContext();
   let publicQuestion = null;
@@ -54,8 +57,14 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
       const requestId = `hosted-${++sequence}`;
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
+        const proofHeaders = {};
+        if (publicAccess) {
+          const token = await untilAbort(Promise.resolve().then(() => getChallengeToken()), controller.signal);
+          if (typeof token !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(token)) throw new Error();
+          proofHeaders['X-Guide-Turnstile'] = token;
+        }
         const response = await untilAbort(fetchImpl(url.href, { method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
-          headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', ...proofHeaders }, signal: controller.signal,
           body: JSON.stringify({ request: { schemaVersion: GUIDE_API_SCHEMA_VERSION, requestId, question: submittedQuestion, temporaryContext: context }, webConsent }) }), controller.signal);
         // Limit streaming bytes; never trust Content-Length alone.
         const reader = response.body?.getReader();
@@ -80,7 +89,8 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
                 : value.citations.length !== 0)) throw new Error();
           // Live web answers never create approved context IDs or update the catalog.
           if (value.status === 'answered') { context = emptyContext(); if (!publicFollowUp) publicQuestion = question; }
-          return value;
+          return { kind: 'live_web', status: value.status, answerText: value.answerText, retrievedAt: value.retrievedAt,
+            citations: uniqueGuideCitations(value.citations) };
         }
         if (value.kind !== 'approved_local' || value.response?.requestId !== requestId ||
             !validateGuideResponse(value.response, { catalog: release.catalog }).valid) {
@@ -103,7 +113,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
 export function renderApprovedGuideResult(container, envelope, release, documentRef = document) {
   if (!validateGuideResponse(envelope, { catalog: release.catalog }).valid) throw new TypeError('Invalid approved Guide result.');
   const label = documentRef.createElement('p'); label.textContent = envelope.outcome === 'answered' ? 'Approved local tour knowledge' : 'Local Guide response';
-  const answer = documentRef.createElement('p'); answer.textContent = envelope.answerText;
+  const answer = documentRef.createElement('p'); answer.textContent = guideAnswerText(envelope.answerText, []);
   const list = documentRef.createElement('ul');
   for (const sourceId of new Set(envelope.factReferences.map(ref => ref.sourceId))) {
     const source = release.sources[sourceId]; if (!source) throw new TypeError('Missing released source.');
@@ -112,6 +122,7 @@ export function renderApprovedGuideResult(container, envelope, release, document
     if (href) {
       const link = documentRef.createElement('a'); link.textContent = text; link.href = href;
       link.target = '_blank'; link.rel = 'noopener noreferrer'; item.appendChild(link);
+      if (link.style) { link.style.color = '#8fcaff'; link.style.textDecoration = 'underline'; }
     } else item.textContent = text;
     list.appendChild(item);
   }

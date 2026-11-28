@@ -644,7 +644,7 @@ test('offline adapter safety: forbids redirect following and never retries rejec
   await expectCode(adapter.generateResponse(modelRequest()), 'provider_error');
   assert.equal(calls, 1);
   assert.equal(bodyReads, 0);
-  assert.equal(init.redirect, 'error');
+  assert.equal(init.redirect, 'manual');
 });
 
 test('offline adapter safety: pre-cancelled calls read no key and send no fake request', async () => {

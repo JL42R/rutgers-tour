@@ -97,7 +97,7 @@ export class Dialogue {
 
   getFocusableControls() {
     const candidates = this.el.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      'button, [href], input, select, textarea, iframe, [tabindex]:not([tabindex="-1"])'
     );
     return [...candidates].filter((element) => {
       if (!(element instanceof HTMLElement) || element.matches(':disabled')) return false;
@@ -286,6 +286,7 @@ export class Dialogue {
       void this.submitAIQuestion(input, askButton, cancelButton, searchConsent);
     });
     this.choicesEl.appendChild(form);
+    provider?.mountQuestionForm?.(form, askButton);
     input.focus();
     this.speakCurrentText();
   }

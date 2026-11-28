@@ -380,7 +380,8 @@ export function createOpenAIGuideModel(options = {}) {
               }
               return fetchImpl(OPENAI_RESPONSES_ENDPOINT, {
                 method: 'POST',
-                redirect: 'error',
+                // Workers rejects redirect:error before sending any request.
+                redirect: 'manual',
                 headers: {
                   'Authorization': `Bearer ${apiKey}`,
                   'Content-Type': 'application/json'

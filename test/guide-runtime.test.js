@@ -69,7 +69,7 @@ test('runtime constructs without credential access or network and preserves cano
   const { url, init } = s.calls[0]; const payload = JSON.parse(init.body);
   assert.equal(url, 'https://api.openai.com/v1/responses');
   assert.equal(init.headers.Authorization, 'Bearer ' + credential);
-  assert.equal(init.redirect, 'error'); assert.equal(payload.model, 'reviewed-test-model');
+  assert.equal(init.redirect, 'manual'); assert.equal(payload.model, 'reviewed-test-model');
   assert.equal(payload.max_output_tokens, 211); assert.equal(payload.store, false);
   assert.deepEqual(payload.tools, []); assert.equal(payload.text.format.strict, true);
   assert.ok(!JSON.stringify(result).includes(credential));

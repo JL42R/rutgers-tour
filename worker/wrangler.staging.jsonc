@@ -2,7 +2,7 @@
   "name": "rutgers-core-guide-staging",
   "main": "src/production-guide.js",
   "compatibility_date": "2026-11-24",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "vars": {
     "GUIDE_ENABLED": "0",

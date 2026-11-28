@@ -1,10 +1,11 @@
-const OPERATIONS = new Set(['generation', 'invocation']);
+const OPERATIONS = new Set(['generation', 'invocation', 'search', 'verification']);
 const CATEGORIES = new Set([
   'request_rejected', 'authentication_failed', 'access_denied', 'model_or_endpoint_not_found',
   'rate_or_quota_limited', 'upstream_error', 'http_error', 'credentials_unavailable',
   'network_error', 'local_limit', 'timeout', 'cancelled', 'invalid_json',
   'invalid_response', 'invalid_structured_output', 'incomplete_response',
-  'model_refusal', 'empty_output', 'invalid_request', 'unknown_failure'
+  'model_refusal', 'empty_output', 'invalid_request', 'unknown_failure', 'durable_limit',
+  'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe'
 ]);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
@@ -46,6 +47,6 @@ export function providerFailureCategory(error, upstreamStatus) {
 export class GuideProviderTransportError extends Error {
   constructor(code) {
     super('Guide provider transport failed.');
-    this.code = ['local_limit', 'invalid_response'].includes(code) ? code : 'connection_failed';
+    this.code = ['local_limit', 'invalid_response', 'durable_limit', 'staging_test_unavailable'].includes(code) ? code : 'connection_failed';
   }
 }

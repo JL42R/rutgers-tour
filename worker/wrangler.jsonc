@@ -1,13 +1,21 @@
 {
   "name": "rutgers-core-guide",
-  "main": "src/production-guide.js",
+  "main": "src/public-guide.js",
   "compatibility_date": "2026-11-24",
   "workers_dev": false,
   "preview_urls": false,
   "vars": {
     "GUIDE_ENABLED": "0",
+    "GUIDE_ENABLE_WEB_SEARCH": "0",
+    "GUIDE_PUBLIC_MODE": "turnstile-v1",
     "GUIDE_ANSWER_MODE": "grounded",
-    "GUIDE_RELEASE_KNOWLEDGE_VERSION": "core-production-2026-11-28-v1"
+    "GUIDE_RELEASE_KNOWLEDGE_VERSION": "core-production-2026-11-28-v1",
+    "GUIDE_OPENAI_MODEL": "gpt-5.4-mini-2026-03-17",
+    "GUIDE_INPUT_RATE_MICRO_USD_PER_MILLION": "750000",
+    "GUIDE_OUTPUT_RATE_MICRO_USD_PER_MILLION": "4500000",
+    "GUIDE_DAILY_BUDGET_MICRO_USD": "1000000",
+    "GUIDE_LIFETIME_BUDGET_MICRO_USD": "2000000",
+    "GUIDE_MAX_PROVIDER_LIFETIME_REQUESTS": "20"
   },
   "durable_objects": {
     "bindings": [{ "name": "GUIDE_BUDGET", "class_name": "GuideBudget" }]

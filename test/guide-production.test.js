@@ -168,9 +168,11 @@ test('even an unrelated draft source prevents a production manifest release', as
   assert.equal(s.storage.data.size, 0);
 });
 
-test('default deployment config has no routes, no preview URLs, no provider model or secrets, and no search activation', () => {
+test('public deployment config remains unrouted and disabled with reviewed model and no plaintext secrets', () => {
   const config = JSON.parse(readFileSync(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8'));
   assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.routes, undefined);
-  assert.equal(config.vars.GUIDE_ENABLED, '0'); assert.equal(config.vars.GUIDE_OPENAI_MODEL, undefined);
-  assert.equal(config.vars.OPENAI_API_KEY, undefined); assert.equal(config.vars.GUIDE_ENABLE_WEB_SEARCH, undefined);
+  assert.equal(config.main, 'src/public-guide.js'); assert.equal(config.vars.GUIDE_PUBLIC_MODE, 'turnstile-v1');
+  assert.equal(config.vars.GUIDE_ENABLED, '0'); assert.equal(config.vars.GUIDE_OPENAI_MODEL, 'gpt-5.4-mini-2026-03-17');
+  assert.equal(config.vars.OPENAI_API_KEY, undefined); assert.equal(config.vars.GUIDE_ENABLE_WEB_SEARCH, '0');
+  assert.equal(config.vars.GUIDE_TURNSTILE_SECRET_KEY, undefined); assert.equal(config.vars.GUIDE_CLIENT_HASH_SECRET, undefined);
 });

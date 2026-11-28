@@ -4,6 +4,25 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-28
 
+### Public browser AI prepared after successful protected search
+- Carried our verified native-Worker redirect fixes, safe diagnostics and controlled
+  test tooling into this existing isolated integration without merging branches.
+- Added URL deduplication with retained citation spans, clean prose/links and matching
+  narration. Kept the actual Scheduling attribution; no substitute source invented.
+- Prepared a separate disabled public Worker with server-verified Turnstile, atomic
+  durable proof replay rejection and the existing financial/rate/error controls.
+- Mounted a fresh visitor check in the hallway question form using one optional
+  dialogue hook. Existing main registration, scripted NPCs, progress, geometry,
+  assets and navigation remain unchanged. Synced stale staging config to the
+  already-approved route-on/paid-off baseline; Access restrictions remain intact.
+- Real Chrome checks at a simulated Pages HTTPS origin pass for preflight/POST,
+  CORS denial, clean cited calendar output, local knowledge and follow-ups, using
+  only mocked challenge/provider transport. No production deployment or paid test.
+  Review `docs/GUIDE_PUBLIC_BROWSER_RELEASE.md` for exact remaining activation gates.
+- Validation: 1026/1026 tests, build, 52/52 real-release and 64/64 draft gates,
+  public/staging Worker dry-runs, native persistence checks and the actual Chrome
+  dialogue/CORS regression pass with fake transport. Bundle-size warning remains.
+
 ### Isolated latest-main website integration prepared
 - Created our own `codex/ai-guide-launch-integration` worktree from main `4b9ffab0`,
   preserving the original AI branch and every teammate worktree. Reconciled the
