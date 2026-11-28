@@ -4,6 +4,20 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-28
 
+### Paid-off public routing and browser connectivity prepared
+- Prepared only the production workers.dev exposure toggle in a generated local
+  profile; AI/search/previews, account, code, facts, budgets and namespace stay fixed.
+  The original route-off rollback config, all tour files and frontend switch are unchanged.
+- Added pinned-namespace routed/off inspection, strict config checks and a safe
+  disabled HTTP probe. Actual Pages-origin console validation can happen before
+  GitHub integration; full real-widget/NPC acceptance remains a later live gate.
+- Read-only GitHub main review found no commits beyond integration base `4b9ffab0`.
+  No PR is planned: first Cloudflare verification, then reviewed direct integration,
+  then public activation. No deploy, paid test, push, merge or teammate worktree change.
+- Validation: 1054/1054 tests, build, release evaluations, route/baseline Worker
+  dry-runs, native SQLite persistence and paid-off/enabled-mock Chrome modes pass.
+  Paid-off Chrome made zero provider/Siteverify calls; real edge test remains pending.
+
 ### Public Turnstile key and production secret workflow prepared
 - Set the user-supplied public site key; frontend activation remains false. Managed
   widget, Pages hostname and pre-clearance-off settings are recorded from the user.

@@ -8,6 +8,8 @@ import release from '../worker/knowledge/approved.v1.json' with { type: 'json' }
 
 // Real Chromium CORS and actual NPC dialogue; ALL network/provider/challenge I/O mocked.
 const root = fileURLToPath(new URL('../', import.meta.url));
+if (process.argv.length > 3 || (process.argv[2] && process.argv[2] !== '--disabled')) throw new Error('Use no argument or --disabled.');
+const disabled = process.argv[2] === '--disabled';
 const require = createRequire(new URL('../worker/package.json', import.meta.url));
 const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
 const output = fileURLToPath(new URL('../tmp/public-browser-' + Date.now() + '/', import.meta.url));
@@ -18,7 +20,7 @@ console.log('Preparing local mock Worker.');
 const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'public-local-browser', modules: true,
   script: worker.outputFiles[0].text, compatibilityDate: '2026-11-24',
   durableObjects: { GUIDE_BUDGET: { className: 'GuideBudget', useSQLite: true } },
-  bindings: { GUIDE_ENABLED: '1', GUIDE_ENABLE_WEB_SEARCH: '1', GUIDE_PUBLIC_MODE: 'turnstile-v1', GUIDE_ANSWER_MODE: 'grounded',
+  bindings: { GUIDE_ENABLED: disabled ? '0' : '1', GUIDE_ENABLE_WEB_SEARCH: disabled ? '0' : '1', GUIDE_PUBLIC_MODE: 'turnstile-v1', GUIDE_ANSWER_MODE: 'grounded',
     GUIDE_RELEASE_KNOWLEDGE_VERSION: release.knowledgeVersion, GUIDE_OPENAI_MODEL: 'gpt-5.4-mini-2026-03-17',
     OPENAI_API_KEY: 'fake-browser-provider-key', GUIDE_CLIENT_HASH_SECRET: 'fake-browser-hmac-at-least-thirty-two-characters',
     GUIDE_TURNSTILE_SECRET_KEY: 'fake-browser-turnstile-secret', GUIDE_DAILY_BUDGET_MICRO_USD: '1000000', GUIDE_LIFETIME_BUDGET_MICRO_USD: '2000000',
@@ -54,6 +56,16 @@ import release from './src/guide-browser-release.json';
 import {HOSTED_GUIDE_CONFIG} from './src/guide-hosted-config.js';
 window.browserCheck = (async () => {
   document.querySelectorAll('body > *').forEach(el=>{if(!['dialogue','app'].includes(el.id)&&el.tagName!=='SCRIPT')el.remove();});
+  if (${disabled}) {
+    const statuses=[],codes=[];
+    for(const proof of [null,'invalid-browser-disabled-proof','invalid-browser-disabled-proof']) {
+      const response=await fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',credentials:'omit',redirect:'error',
+        headers:{'Content-Type':'application/json',...(proof?{'X-Guide-Turnstile':proof}:{})},body:'{}'});
+      const value=await response.json();statuses.push(response.status);codes.push(value.error?.code);
+    }
+    window.searchReady=true;await new Promise(resolve=>window.resumeChecks=resolve);
+    return {origin:location.origin,statuses,codes,turnstileValidation:'not_reached_while_disabled'};
+  }
   let n=0; const widgets=new Map();
   window.turnstile={render(host,options){const b=document.createElement('button');b.type='button';b.textContent='Verify test visitor';
     if(options.sitekey!=='0x4AAAAAAGXS6jAv0DS_GRS-'||options.action!=='core-guide')throw new Error('Configured public widget mismatch');
@@ -128,17 +140,22 @@ try {
   console.log('Loading mocked Pages document.');
   await send('Page.navigate',{url:'https://jl42r.github.io/'});
   for(let i=0;i<200;i++){const v=await send('Runtime.evaluate',{expression:'Boolean(window.searchReady)',returnByValue:true});if(v.result.value)break;if(i===199)throw new Error('Browser search did not finish.');await delay(100);}
-  await writeFile(output+'/calendar.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  if(!disabled)await writeFile(output+'/calendar.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
   await send('Runtime.evaluate',{expression:'window.resumeChecks()'});
   const result=await send('Runtime.evaluate',{expression:'window.browserCheck',awaitPromise:true,returnByValue:true});
   if(result.exceptionDetails)throw new Error('Browser dialogue check failed.'); const report=result.result.value;
-  assert.equal(report.origin,'https://jl42r.github.io');assert.equal(report.search.links.length,1);
-  assert.match(report.search.text,/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
-  assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
-  assert.equal(report.completed,false);assert.equal(report.closed,true);assert.ok(counts.preflights>=1);assert.equal(counts.posts,3);
+  assert.equal(report.origin,'https://jl42r.github.io');
+  if(disabled){assert.deepEqual(report.statuses,[503,503,503]);assert.deepEqual(report.codes,['guide_disabled','guide_disabled','guide_disabled']);
+    assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);
+  }else{
+    assert.equal(report.search.links.length,1);assert.match(report.search.text,/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
+    assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
+    assert.equal(report.completed,false);assert.equal(report.closed,true);
+  }
+  assert.ok(counts.preflights>=1);assert.equal(counts.posts,3);
   denyCors=true;
   const denied=await send('Runtime.evaluate',{expression:`fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',headers:{'Content-Type':'application/json','X-Guide-Turnstile':'fake-denied-proof'},body:'{}'}).then(()=>false,()=>true)`,awaitPromise:true,returnByValue:true});
   assert.equal(denied.result.value,true);
   await writeFile(output+'/report.json',JSON.stringify({mode:'real_chromium_pages_origin_all_transport_mocked',corsDenied:true,counts,...report},null,2));
-  console.log(JSON.stringify({passed:true,mode:'real_chromium_all_transport_mocked',counts,artifact:output,paidCalls:0}));
+  console.log(JSON.stringify({passed:true,mode:disabled?'real_chromium_disabled_all_transport_mocked':'real_chromium_all_transport_mocked',counts,artifact:output,paidCalls:0}));
 }finally{if(socket){try{await Promise.race([send('Browser.close',{},null),delay(1000)]);}catch{}socket.close();}chrome.kill();await runtime.dispose();}

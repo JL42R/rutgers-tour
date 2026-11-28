@@ -1,5 +1,12 @@
 # Public CORE Guide: browser integration and remaining release gates
 
+**Current next step:** the user completed the disabled/unrouted production upload
+and installed all three secrets; administrative inspection confirms it. Do not
+repeat secret installation. See [the route-only connectivity review](GUIDE_PUBLIC_ROUTE_REVIEW.md)
+for the next exact deployment/probe/rollback commands. The agreed sequence is
+Cloudflare verification, reviewed integration into latest main **without a PR**,
+then public AI activation. Earlier setup evidence below is retained as history.
+
 Prepared locally on `codex/ai-live-development`, with the actual tour integration
 in the existing `tmp/guide-launch-integration` worktree on
 `codex/ai-guide-launch-integration`. No production/staging deployment, paid request,
@@ -27,9 +34,10 @@ Read-only staging inspection confirmed disabled version
 existing secrets, the original namespace and all 116 exact approved fact IDs/texts.
 The existing hostname Access policy and first/second attempt history are untouched.
 The successful live answer is test evidence, not a new approved knowledge record.
-An account-scoped administrative GET for the production Worker's settings returned
-404: `rutgers-core-guide` has not been created in this account. This is resource
-inventory evidence, not an inference about Access from a public URL's status.
+Before the user's disabled-first deployment, an account-scoped administrative GET
+returned 404. Production now exists with all three secret names installed; see the
+current route review. That earlier result was resource inventory evidence, not an
+inference about Access from a public URL's status.
 
 ## Separate public endpoint and defense
 
@@ -190,7 +198,8 @@ search and SQLite restart checks pass. The existing large-bundle warning remains
    staging test does not establish this production edge acceptance.
 8. Complete actual keyboard/mobile/3D/NVDA acceptance, especially existing #33.
    Then explicitly authorize the website activation switch, team integration,
-   Git push/PR/merge and Pages publication. None is implicit in local preparation.
+   reviewed direct Git integration/push and Pages publication. No PR is planned;
+   none of those actions is implicit in local preparation.
 
 Emergency backend rollback after an authorized launch: use the account-pinned
 production command above with the committed config (both flags `0`, route off).
@@ -223,7 +232,7 @@ activation must use a separate reviewed configuration; never enable this baselin
 in place. The local `--check-config` guard makes no remote request and refuses an
 enabled, rerouted or staging-bound configuration before deploy/rollback commands.
 
-Current preparation validation: **1016/1016 AI tests**, **1043/1043 integration
+Previous disabled-first preparation validation: **1016/1016 AI tests**, **1043/1043 integration
 tests**, both production builds, 52/52 approved-release and 64/64 draft gates,
 Worker dry-run, PowerShell syntax parsing and actual Chrome CORS/NPC checks using
 the configured site key with mocked Siteverify/provider transport pass. These
@@ -231,8 +240,9 @@ checks cover missing/wrong private secrets, replay, budgets and safe errors;
 the actual private secret's validity remains untested until the user installs it
 and separately authorizes real edge acceptance. An anonymous read-only staging
 GET returned 302 to Access; administrative inspection confirmed its unchanged
-disabled version and all 116 facts. Production settings still return administrative
-404 (Worker not created). No private input, secret write or deployment was executed.
+disabled version and all 116 facts. At that earlier preparation production was
+not yet created; the user has since deployed it and installed the secrets. No
+private input, secret write or deployment was executed by the agent during preparation.
 
 Validation commands (offline/fake only):
 

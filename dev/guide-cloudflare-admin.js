@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 export const GUIDE_CF_ACCOUNT = 'e098ee5f6ce13cd7dc6ad6630c286a82';
 export const GUIDE_CF_WORKER = 'rutgers-core-guide-staging';
 export const GUIDE_CF_PRODUCTION_WORKER = 'rutgers-core-guide';
+export const GUIDE_CF_PRODUCTION_NAMESPACE = '160d2698e5404b4fbefc0c125ed5295f';
 export const GUIDE_CF_BUDGET_NAMESPACE = '729cba6777304894bc65bb6b73f26db0';
 export function runGuideWrangler(args, input) {
   try {
@@ -69,9 +70,9 @@ export function createGuideCloudflareAdmin(worker = GUIDE_CF_WORKER) {
   };
 }
 
-export function requireDisabledGuideProduction(state) {
-  if (state.account !== GUIDE_CF_ACCOUNT || state.worker !== GUIDE_CF_PRODUCTION_WORKER ||
-      state.accountSubdomain !== 'hhe7' || state.routeEnabled !== false || state.previewsEnabled !== false ||
+export function requireDisabledGuideProduction(state, { routeEnabled = false } = {}) {
+  if (typeof routeEnabled !== 'boolean' || state.account !== GUIDE_CF_ACCOUNT || state.worker !== GUIDE_CF_PRODUCTION_WORKER ||
+      state.accountSubdomain !== 'hhe7' || state.routeEnabled !== routeEnabled || state.previewsEnabled !== false ||
       state.hasPlaintextCredentialBinding || !state.hasPublicGuard || !state.providerManualRedirects ||
       state.vars.GUIDE_ENABLED !== '0' || state.vars.GUIDE_ENABLE_WEB_SEARCH !== '0' ||
       state.vars.GUIDE_PUBLIC_MODE !== 'turnstile-v1' || state.vars.GUIDE_STAGING_TEST_MODE !== undefined ||
