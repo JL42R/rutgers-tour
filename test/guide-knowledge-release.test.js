@@ -53,6 +53,7 @@ test('releasing reviewed records filters unrelated drafts and preserves their ap
 });
 test('frontend and paid staging switches remain disabled while the reviewed staging route is enabled', () => {
   assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
+  assert.equal(HOSTED_GUIDE_CONFIG.chatEnabled, true);
   assert.equal(HOSTED_GUIDE_CONFIG.endpoint, 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist');
   assert.equal(HOSTED_GUIDE_CONFIG.publicAccess, true); assert.equal(HOSTED_GUIDE_CONFIG.turnstileSiteKey, '0x4AAAAAAGXS6jAv0DS_GRS-');
   const config = json('worker/wrangler.staging.jsonc');

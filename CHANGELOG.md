@@ -2,6 +2,26 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-11-29
+
+### Actual CORE Guide chat entry and safe offline acceptance fixed
+- Separated chat availability from hosted-request activation: the paid-off flag
+  previously skipped NPC provider registration, leaving only scripted Continue.
+  Normal Guide interactions now offer Ask immediately and a visible Close chat;
+  the automatic welcome and all other NPC scripts stay intact.
+- Added a strictly loopback/Vite-dev-only approved-fact offline preview with no
+  provider transport, credentials, live search or Turnstile token. It retains
+  follow-ups and safe clickable sources and is excluded from production output.
+- Made disabled backend and public-widget hostname restrictions explicit UI states.
+  HTTP 503 guide_disabled is safely distinguished from a missing interface.
+- Replaced the previous browser coverage gap with real main registration and NPC
+  E/Talk entry checks, native Chrome input/Enter and touch submission, follow-up,
+  citations, close and navigation-resume coverage. Added six regression cases.
+- Validation: 1063/1063 tests and production build; release/draft evaluations;
+  disabled Worker checks and Chrome offline/disabled/mocked-hosted flows.
+  All 116 facts, Worker code/security/budgets and teammate assets remain intact.
+  No push, merge, Worker deployment, paid call or backend activation.
+
 ## 2026-11-28
 
 ### Complete latest-main AI integration reviewed locally

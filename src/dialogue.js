@@ -212,6 +212,11 @@ export class Dialogue {
         addButton('Close', () => this.close());
       }
     }
+    // Offer chat immediately on a normal Guide interaction, preserving the welcome
+    // and every existing scripted Continue/choice. No dialogue JSON changes needed.
+    if (this.activeQuestionProvider?.offerFromStart === true && (node.next || node.choices?.length)) {
+      addButton(`${this.choicesEl.children.length + 1}. ${this.activeQuestionProvider.questionButtonLabel}`, () => this.showAIQuestionForm());
+    }
     this.el.scrollTop = 0;
     this.choicesEl.firstElementChild?.focus({ preventScroll: true });
     this.speakCurrentText();
@@ -372,6 +377,7 @@ export class Dialogue {
     };
     addButton('1. Ask another question', () => this.showAIQuestionForm());
     addButton('2. Return to normal dialogue', () => this.returnToScriptedDialogue());
+    if (this.activeQuestionProvider?.offerFromStart === true) addButton('3. Close chat', () => this.close());
     this.choicesEl.firstElementChild?.focus();
     this.speakCurrentText();
     // Preview responses never grant completion; existing scripted terminal/echo rules do.

@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { Dialogue } from '../src/dialogue.js';
 import { createHostedHallwayQuestionProvider } from '../src/guide-hallway-hosted.js';
+import { HOSTED_GUIDE_CONFIG } from '../src/guide-hosted-config.js';
+import { createOfflineHallwayQuestionProvider } from '../src/guide-hallway-offline.js';
+import vm from 'node:vm';
 import { createHallwayLocalQuestionProvider, GUIDE_LIVE_DISCLOSURE } from '../src/guide-hallway-local.js';
 import { createGuideRuntime } from '../worker/src/guide-runtime.js';
 import { fakeReleasedGuideFetch } from '../test-support/guide-production-fixtures.js';
@@ -736,6 +739,47 @@ test('Hosted hallway: automatic welcome stays scripted and later terminal offers
   s.dialogue.close(); await s.dialogue.start(guide); finishScript(s.dialogue);
   assert.match(s.dialogue.choicesEl.textContent, /Ask the CORE Guide/);
   assert.equal(s.calls.length, 0);
+});
+
+test('actual main registers paid-off chat; first interaction offers input without Continue, SDK or network', async t => {
+  const s = setup(t); let requests = 0;
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  const registration = main.slice(main.indexOf('// Register only the hallway Guide'), main.indexOf('// The localhost provider'));
+  vm.runInNewContext(registration, { dialogue: s.dialogue, HOSTED_GUIDE_CONFIG,
+    createHostedHallwayQuestionProvider: config => createHostedHallwayQuestionProvider({ ...config,
+      fetchImpl() { requests++; throw new Error('No hosted request allowed.'); } }) });
+  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
+  await s.dialogue.start(guide, { allowQuestionProvider: false, initialWelcome: true });
+  assert.doesNotMatch(s.dialogue.choicesEl.textContent, /Ask the CORE Guide/);
+  s.dialogue.close(); await s.dialogue.start(guide);
+  assert.equal(s.dialogue.currentNodeId, 'start');
+  assert.match(s.dialogue.choicesEl.children[1].textContent, /Ask the CORE Guide/);
+  s.doc.emitKey({ key: '2', code: 'Digit2' });
+  assert.equal(s.dialogue.aiMode, true);
+  const form = s.dialogue.choicesEl.firstElementChild, input = form.children[0], [ask, cancel] = form.children[1].children;
+  assert.notEqual(ask.disabled, true); input.value = 'What is the folding machine?';
+  await s.dialogue.submitAIQuestion(input, ask, cancel);
+  assert.match(s.dialogue.textEl.textContent, /intentionally disabled/);
+  assert.equal(requests, 0);
+  assert.match(s.dialogue.choicesEl.children[2].textContent, /Close chat/);
+  s.doc.emitKey({ key: '3', code: 'Digit3' }); assert.equal(s.dialogue.isOpen, false);
+  assert.equal(s.dialogue.completedNpcIds.has(guide.id), false);
+});
+
+test('offline actual dialogue answers approved facts, retains follow-up context and closes without paid transport', async t => {
+  const s = setup(t); const p = createOfflineHallwayQuestionProvider({ isDevelopment: true, hostname: 'localhost', search: '?guideOffline=1' });
+  s.dialogue.registerQuestionProvider(guide.id, p); await s.dialogue.start(guide);
+  s.dialogue.choicesEl.children[1].click();
+  async function submit(question) {
+    const form = s.dialogue.choicesEl.firstElementChild, input = form.children[0], [ask, cancel] = form.children[1].children;
+    input.value = question; await s.dialogue.submitAIQuestion(input, ask, cancel);
+    assert.match(s.dialogue.textEl.textContent, /LOCAL OFFLINE PREVIEW/);
+    assert.match(s.dialogue.textEl.textContent, /flat sheet/);
+  }
+  await submit('What is the folding machine?');
+  s.dialogue.choicesEl.firstElementChild.click(); await submit('Tell me more');
+  s.dialogue.close(); assert.equal(s.dialogue.isOpen, false);
+  assert.equal(s.dialogue.completedNpcIds.has(guide.id), false);
 });
 
 test('Hosted hallway: real folding answers, follow-ups, safe source links and narration use the existing UI', async t => {

@@ -1,5 +1,12 @@
 # Complete local AI integration review - November 28, 2026
 
+> Superseded interface acceptance, November 29: the manual test exposed that
+> `enabled=false` also suppressed NPC chat registration. The fix keeps paid
+> requests off while registering chat, adds immediate Ask/Close actions and a
+> loopback-only offline preview. See [the exact manual retest](GUIDE_CHAT_ACCEPTANCE.md).
+> The latest local commit in the handoff supersedes the prior integration SHA.
+> Original verification below is retained with the current state updated.
+
 The combined candidate preserves the AI implementation and the latest team's tour.
 It is ready for review on `codex/ai-guide-launch-integration`; this report does not
 supply authorization to push, publish, deploy or enable paid AI. The agreed order
@@ -27,8 +34,9 @@ Keep this ignored backup directory locally; it is not part of the outgoing code.
 Only `origin/main` was refreshed. Main has not advanced beyond the existing
 integration base, so no new merge, rebase or cherry-pick was needed. Local main,
 teammate branches/worktrees and the AI development branch were not changed.
-The local commit accompanying this report contains only the review tools,
-combined-browser harness and documentation listed below; obtain its full reviewed
+The original review commit contained the audit/browser tools and documentation.
+The subsequent chat fix also changes the reviewed hallway registration, optional
+dialogue hooks and AI-owned client/adapter, with a dev-only preview and tests; obtain its full reviewed
 SHA with `git rev-parse HEAD` and the final handoff. A file cannot contain its own
 commit SHA.
 
@@ -53,16 +61,16 @@ boundaries, exclusions, D1/D3 behavior, NPC placements and Tour Progress are int
 
 | File | Required compatibility change |
 | --- | --- |
-| `src/main.js` | Register the hosted provider only for `hallway-guide` behind the trusted disabled release switch. Keep automatic scripted welcome. Preserve main's mobile/door/room navigation and harden only the existing development-only loopback connector. |
-| `src/dialogue.js` | Optional provider label, an unchecked per-question web-search consent box, optional form/challenge mount hook, safe structured rendering and keyboard access to the challenge iframe. Preserve scripted text/completion, cancellation, focus, narration and stale-response checks. |
+| `src/main.js` | Register the `hallway-guide` chat independently of hosted requests, which remain disabled; add the guarded dev-only offline preview. Keep automatic scripted welcome. Preserve main's mobile/door/room navigation and harden only the existing development-only loopback connector. |
+| `src/dialogue.js` | Immediate optional Ask/Close chat, provider label, unchecked per-question web-search consent, optional challenge mount, safe rendering and keyboard access to the challenge iframe. Preserve scripted text/completion, cancellation, focus, narration and stale-response checks. |
 | `test/dialogue-local.integration.test.js` | Keep main's newer Room 116 P2/P3 and touch cases while retaining the AI-provider registration regression. The earlier copy/apply overlap was reconciled by adding the missing AI case instead of replacing teammate cases. |
 | `src/guide-hallway-hosted.js` | New AI-owned adapter uses the existing provider contract, renders validated text/source links and canonical directions, preserves follow-ups and distinguishes live sources from approved tour facts. |
-| `src/guide-hosted-config.js` | Public endpoint and Turnstile site key are configured; `enabled: false` remains committed. No URL flag or visitor input can activate production AI. |
+| `src/guide-hosted-config.js` | Public endpoint and site key are configured; `chatEnabled: true` opens the interface while `enabled: false` still blocks hosted requests. No URL flag or visitor input can activate production AI. |
 | `test/guide-hallway-local.test.js`, `test/guide-knowledge-release.test.js` | Retain original AI coverage while asserting hosted-provider precedence and the configured public endpoint/site key with activation still false. |
 
-These compatibility resolutions were already present in the integration starting
-head. This review found no further runtime conflict requiring a shared-file edit,
-and did not change either shared runtime file. No feature was removed to make the
+The original latest-main compatibility resolutions preceded the manual retest. The initial review found no further runtime overlap. The subsequent manual
+acceptance found a missing UI registration, now fixed in the two shared hooks
+without changing any scripted text, geometry or navigation. No feature was removed to make the
 integration pass. Main's scripts still run when the AI is disabled.
 
 The full changed-file inventory is at the end of this report. It includes the
@@ -97,8 +105,9 @@ The committed production `worker/wrangler.jsonc` intentionally remains the
 route-off/paid-off rollback profile. The ignored generated
 `worker/tmp/guide-production-route.jsonc` represents route-on/paid-off. Do not
 redeploy either merely to integrate GitHub: GitHub Pages does not deploy Workers.
-The browser release switch also remains false, so the new AI form is deliberately
-unavailable in the actual release until a separate reviewed activation.
+The hosted-request switch remains false. Chat availability is separate and true,
+so the NPC form opens and explains the intentional paid-off state. The local offline
+preview is development-only; see GUIDE_CHAT_ACCEPTANCE.md.
 
 **A push to main automatically publishes the static site.** The unchanged
 `.github/workflows/deploy.yml` runs `npm ci`, the Room 116 `npm test` subset and the
@@ -110,7 +119,7 @@ must also cover the resulting static website publication. No PR is planned.
 
 | Check | Result |
 | --- | --- |
-| Full combined `test/` + `tests/` Node suite | 1,057 passed; zero failures/skips |
+| Full combined `test/` + `tests/` Node suite | 1,063 passed; zero failures/skips after the chat fix |
 | Full untouched AI development suite | 1,027 passed; zero failures/skips |
 | Production Vite builds in both workspaces | Passed; existing large-bundle warning remains |
 | Approved release evaluation, mocked provider | 52/52 passed |
@@ -168,6 +177,10 @@ node dev/check-guide-public-browser.js --disabled
 if ($LASTEXITCODE -ne 0) { throw 'Disabled browser check failed' }
 node dev/check-guide-public-browser.js
 if ($LASTEXITCODE -ne 0) { throw 'Mocked browser check failed' }
+node dev/check-guide-public-browser.js --offline
+if ($LASTEXITCODE -ne 0) { throw 'Offline desktop check failed' }
+node dev/check-guide-public-browser.js --offline-touch
+if ($LASTEXITCODE -ne 0) { throw 'Offline touch check failed' }
 node dev/check-guide-public-browser.js --tour
 if ($LASTEXITCODE -ne 0) { throw 'Combined browser check failed' }
 node dev/audit-guide-integration.js
@@ -251,8 +264,8 @@ node --test @guideTests
 if ($LASTEXITCODE -ne 0) { throw 'Full suite failed' }
 npm.cmd run build
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-node --input-type=module -e "import {HOSTED_GUIDE_CONFIG as c} from './src/guide-hosted-config.js'; if(c.enabled!==false) process.exit(1);"
-if ($LASTEXITCODE -ne 0) { throw 'Frontend AI must remain disabled' }
+node --input-type=module -e "import {HOSTED_GUIDE_CONFIG as c} from './src/guide-hosted-config.js'; if(c.enabled!==false||c.chatEnabled!==true) process.exit(1);"
+if ($LASTEXITCODE -ne 0) { throw 'Chat must be available and hosted requests disabled' }
 node dev/check-guide-cloudflare-production.js --inspect-route
 if ($LASTEXITCODE -ne 0) { throw 'Production paid-off inspection failed' }
 if (git status --porcelain) { throw 'Review changed files before publishing' }
@@ -284,54 +297,55 @@ listed. The categories below describe each file's review responsibility.
 | M | `.gitignore` | Repository ignore/line-ending policy or changelog |
 | M | `CHANGELOG.md` | Repository ignore/line-ending policy or changelog |
 | M | `DESIGN.md` | Repository ignore/line-ending policy or changelog |
-| A | `dev/audit-guide-integration.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/build-guide-production-release.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-cloudflare-production.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-cloudflare-search.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-cloudflare-staging.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-native-workerd.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-public-browser.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-search.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/check-guide-workerd.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/evaluate-guide-assistant.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/evaluate-guide-production.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-assistant.html` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-cloudflare-admin.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-cloudflare-private-input.ps1` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-cloudflare-test-client.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-hosted-diagnostics.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-integration-audit-rules.js` | Local development, release preparation or verification tooling; not a public entry point |
-| M | `dev/guide-local-server.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-offline-preview-server.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-production-private-input.ps1` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-production-route.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-production-secrets.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/guide-search.html` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/prepare-guide-cloudflare-test.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/prepare-guide-release.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `dev/prepare-main-guide-review.js` | Local development, release preparation or verification tooling; not a public entry point |
-| A | `docs/GUIDE_CLOUDFLARE_FAILURE_2026-11-28.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_CLOUDFLARE_ONE_SEARCH.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_CLOUDFLARE_SECOND_SEARCH.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_FINAL_INTEGRATION.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_FIRST_RELEASE_APPROVAL.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_HOSTING_PREPARATION.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_INTEGRATION_REPORT.md` | Review evidence, procedures, integration/activation gates |
-| M | `docs/GUIDE_LOCAL_BROWSER.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_NEXT_STAGE.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_NPC_INTEGRATION_PROPOSAL.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_ONE_SEARCH_TEST.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_PRODUCTION_RELEASE.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_PROVIDER_DIAGNOSTICS.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_PUBLIC_BROWSER_RELEASE.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_PUBLIC_ROUTE_REVIEW.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_PUBLICATION_AUTHORIZATION.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_RELEASE_REVIEW.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_RUNTIME.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_RUTGERS_PUBLIC_DRAFT.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_STAGE_REPORT.md` | Review evidence, procedures, integration/activation gates |
-| A | `docs/GUIDE_STAGING_SETUP.md` | Review evidence, procedures, integration/activation gates |
-| M | `docs/PLAN.md` | Review evidence, procedures, integration/activation gates |
+| A | `dev/audit-guide-integration.js` | Local development, release preparation or verification tooling |
+| A | `dev/build-guide-production-release.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-cloudflare-production.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-cloudflare-search.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-cloudflare-staging.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-native-workerd.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-public-browser.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-search.js` | Local development, release preparation or verification tooling |
+| A | `dev/check-guide-workerd.js` | Local development, release preparation or verification tooling |
+| A | `dev/evaluate-guide-assistant.js` | Local development, release preparation or verification tooling |
+| A | `dev/evaluate-guide-production.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-assistant.html` | Local development, release preparation or verification tooling |
+| A | `dev/guide-cloudflare-admin.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-cloudflare-private-input.ps1` | Local development, release preparation or verification tooling |
+| A | `dev/guide-cloudflare-test-client.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-hosted-diagnostics.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-integration-audit-rules.js` | Local development, release preparation or verification tooling |
+| M | `dev/guide-local-server.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-offline-preview-server.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-production-private-input.ps1` | Local development, release preparation or verification tooling |
+| A | `dev/guide-production-route.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-production-secrets.js` | Local development, release preparation or verification tooling |
+| A | `dev/guide-search.html` | Local development, release preparation or verification tooling |
+| A | `dev/prepare-guide-cloudflare-test.js` | Local development, release preparation or verification tooling |
+| A | `dev/prepare-guide-release.js` | Local development, release preparation or verification tooling |
+| A | `dev/prepare-main-guide-review.js` | Local development, release preparation or verification tooling |
+| A | `docs/GUIDE_CHAT_ACCEPTANCE.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_CLOUDFLARE_FAILURE_2026-11-28.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_CLOUDFLARE_ONE_SEARCH.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_CLOUDFLARE_SECOND_SEARCH.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_FINAL_INTEGRATION.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_FIRST_RELEASE_APPROVAL.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_HOSTING_PREPARATION.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_INTEGRATION_REPORT.md` | Review evidence, procedures and acceptance gates |
+| M | `docs/GUIDE_LOCAL_BROWSER.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_NEXT_STAGE.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_NPC_INTEGRATION_PROPOSAL.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_ONE_SEARCH_TEST.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_PRODUCTION_RELEASE.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_PROVIDER_DIAGNOSTICS.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_PUBLIC_BROWSER_RELEASE.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_PUBLIC_ROUTE_REVIEW.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_PUBLICATION_AUTHORIZATION.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_RELEASE_REVIEW.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_RUNTIME.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_RUTGERS_PUBLIC_DRAFT.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_STAGE_REPORT.md` | Review evidence, procedures and acceptance gates |
+| A | `docs/GUIDE_STAGING_SETUP.md` | Review evidence, procedures and acceptance gates |
+| M | `docs/PLAN.md` | Review evidence, procedures and acceptance gates |
 | A | `knowledge/guide-assistant-evaluation.review.v1.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
 | A | `knowledge/guide-first-release.candidate.v1.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
 | A | `knowledge/guide-main-integration.review.v1.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
@@ -346,16 +360,17 @@ listed. The categories below describe each file's review responsibility.
 | A | `knowledge/rutgers-public.draft.v1.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
 | A | `knowledge/rutgers-public.draft.v2.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
 | A | `knowledge/rutgers-supplement.draft.v1.json` | Knowledge source/draft/review/evaluation data; publication status preserved |
-| M | `src/dialogue.js` | Minimal shared dialogue/hallway compatibility hook described above |
-| A | `src/guide-browser-release.json` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| A | `src/guide-hallway-hosted.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| M | `src/guide-hallway-local.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| A | `src/guide-hosted-client.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| A | `src/guide-hosted-config.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| M | `src/guide-local-api.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| A | `src/guide-turnstile.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| A | `src/guide-web-result.js` | AI-owned browser client, contracts, conversation, rendering, challenge or release data |
-| M | `src/main.js` | Minimal shared dialogue/hallway compatibility hook described above |
+| M | `src/dialogue.js` | Minimal shared dialogue/hallway compatibility hook |
+| A | `src/guide-browser-release.json` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-hallway-hosted.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| M | `src/guide-hallway-local.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-hallway-offline.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-hosted-client.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-hosted-config.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| M | `src/guide-local-api.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-turnstile.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| A | `src/guide-web-result.js` | AI-owned client, contracts, conversation, rendering, preview or release data |
+| M | `src/main.js` | Minimal shared dialogue/hallway compatibility hook |
 | A | `test-support/guide-assistant-fixtures.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | A | `test-support/guide-production-fixtures.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | M | `test/dialogue-local.integration.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
@@ -363,6 +378,7 @@ listed. The categories below describe each file's review responsibility.
 | A | `test/guide-cloudflare-acceptance.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | A | `test/guide-grounded-answer.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | M | `test/guide-hallway-local.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
+| A | `test/guide-hallway-offline.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | A | `test/guide-hosted-client.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | A | `test/guide-hosted-failure-diagnostics.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
 | A | `test/guide-integration-audit.test.js` | AI, UI compatibility or safety regression coverage and test fixtures |
@@ -405,4 +421,4 @@ listed. The categories below describe each file's review responsibility.
 | A | `worker/wrangler.jsonc` | Worker runtime, model/abuse controls, release data or isolated deployment configuration |
 | A | `worker/wrangler.staging.jsonc` | Worker runtime, model/abuse controls, release data or isolated deployment configuration |
 
-Total: **124 changed paths**. Rerun the auditor after the final local commit to bind the evidence to its exact SHA.
+Total: **127 changed paths**. Rerun the auditor after the final local commit to bind the evidence to its exact SHA.

@@ -14,7 +14,7 @@ const preserve = path => path.startsWith('public/') || path.startsWith('.github/
   path.startsWith('tests/') || path.startsWith('test/touch-') || path === 'test/npc-discoverability.test.js';
 for (const [path, sha] of main) if (preserve(path) && integrated.get(path) !== sha) mismatches.push({ category: 'teammate_preservation', path });
 const expectedAiDifferences = new Set(['src/guide-hosted-config.js', 'test/guide-knowledge-release.test.js', 'test/guide-hallway-local.test.js',
-  'test/dialogue-local.integration.test.js']);
+  'test/dialogue-local.integration.test.js', 'src/guide-hosted-client.js', 'src/guide-hallway-hosted.js', 'test/guide-hosted-client.test.js']);
 const aiOwned = path => path.startsWith('worker/') || path.startsWith('knowledge/') || path.startsWith('dev/') ||
   path.startsWith('src/guide-') || path.startsWith('test/guide-') || path === 'test/openai-guide-model.test.js';
 for (const [path, sha] of ai) if (aiOwned(path) && !expectedAiDifferences.has(path) && integrated.get(path) !== sha) {

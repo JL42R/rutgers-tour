@@ -2,6 +2,7 @@ import { GUIDE_API_SCHEMA_VERSION, validateGuideResponse } from './guide-api-con
 import { officialRutgersUrl, uniqueGuideCitations, guideAnswerText } from './guide-web-result.js';
 
 const emptyContext = () => ({ topicIds: [], specialistNpcIds: [], destinationZoneIds: [] });
+export const GUIDE_DISABLED_MESSAGE = 'Live AI responses are intentionally disabled. The chat interface is working, but no paid request was made. Please use the scripted tour guides.';
 const unavailable = () => ({ kind: 'client_error', answerText: 'The Guide is unavailable. Please try again later or use the scripted guides.' });
 const publicFollowUps = new Set(['tell me more', 'tell me more about that', 'explain that more simply']);
 function untilAbort(promise, signal) {
@@ -22,7 +23,7 @@ export function safeGuideSourceUrl(value) {
   } catch { return null; }
 }
 
-/** Trusted build configuration only. The shared tour does not import/activate this yet. */
+/** Trusted build configuration only; UI availability never activates this transport. */
 export function createHostedGuideClient({ enabled = false, endpoint, release, fetchImpl = globalThis.fetch,
   pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false,
   publicAccess = false, getChallengeToken } = {}) {
@@ -48,7 +49,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
     reset() { cancel(); context = emptyContext(); publicQuestion = null; },
     async ask(question, { webConsent = false } = {}) {
       cancel();
-      if (!enabled) return { kind: 'disabled', answerText: 'The AI Guide is awaiting activation. Please use the scripted tour guides.' };
+      if (!enabled) return { kind: 'disabled', code: 'guide_disabled', answerText: GUIDE_DISABLED_MESSAGE };
       if (typeof question !== 'string' || !question.trim() || question.length > 300 || typeof webConsent !== 'boolean') return unavailable();
       const publicFollowUp = publicQuestion && publicFollowUps.has(question.toLowerCase().replace(/[?.!]+$/g, '').trim());
       const submittedQuestion = publicFollowUp ? `${publicQuestion} — ${question}` : question;
@@ -81,6 +82,9 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
         const bytes = new Uint8Array(total); let offset = 0;
         for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
         const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        if (response.status === 503 && value.error?.code === 'guide_disabled') {
+          return { kind: 'disabled', code: 'guide_disabled', answerText: GUIDE_DISABLED_MESSAGE };
+        }
         if (value.kind === 'live_web') {
           if (!response.ok || !['answered', 'consent_required', 'disabled', 'not_needed', 'unsupported', 'unavailable'].includes(value.status) ||
               typeof value.answerText !== 'string' || value.answerText.length > 1600 || !Array.isArray(value.citations) ||

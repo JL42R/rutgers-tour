@@ -23,6 +23,14 @@ test('hosted client is disabled by default and cannot be activated by a URL para
   const client = createHostedGuideClient({ fetchImpl: () => { calls++; throw new Error(); } });
   assert.equal((await client.ask('Rutgers')).kind, 'disabled'); assert.equal(calls, 0);
 });
+
+test('paid-off Worker error has a distinct safe UI state and never prints provider details', async () => {
+  const s = setup({ fetchImpl: async () => new Response(JSON.stringify({ error: { code: 'guide_disabled', detail: 'private-server-debug' } }), { status: 503 }) });
+  const result = await s.client.ask('Rutgers');
+  assert.equal(result.kind, 'disabled'); assert.equal(result.code, 'guide_disabled');
+  assert.match(result.answerText, /intentionally disabled/);
+  assert.doesNotMatch(JSON.stringify(result), /private-server-debug/);
+});
 test('trusted endpoint, origin and release catalog must match before activation', () => {
   const { config } = setup();
   for (const change of [{ endpoint: 'http://attacker.test/guide-assist' }, { endpoint: 'https://guide.example.test/guide-assist?on=1' },

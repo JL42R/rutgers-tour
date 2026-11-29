@@ -1,21 +1,28 @@
-import { createHostedGuideClient, renderApprovedGuideResult } from './guide-hosted-client.js';
+import { createHostedGuideClient, renderApprovedGuideResult, GUIDE_DISABLED_MESSAGE } from './guide-hosted-client.js';
 import { renderGuideWebResult, guideAnswerText } from './guide-web-result.js';
 import { createGuideTurnstile } from './guide-turnstile.js';
 
 /** Adapts the validated hosted client to the existing hallway-only provider UI. */
 export function createHostedHallwayQuestionProvider(config) {
-  const challenge = config.publicAccess ? (config.challenge ?? createGuideTurnstile({ siteKey: config.turnstileSiteKey })) : null;
-  const client = createHostedGuideClient({ ...config, ...(challenge ? { getChallengeToken: () => challenge.takeToken() } : {}) });
+  const wrongPublicOrigin = config.enabled === true && config.publicAccess === true &&
+    (config.pageOrigin ?? globalThis.location?.origin) !== 'https://jl42r.github.io';
+  const enabled = config.enabled === true && !wrongPublicOrigin;
+  const challenge = enabled && config.publicAccess ? (config.challenge ?? createGuideTurnstile({ siteKey: config.turnstileSiteKey })) : null;
+  const client = createHostedGuideClient({ ...config, enabled, ...(challenge ? { getChallengeToken: () => challenge.takeToken() } : {}) });
+  const inactiveMessage = wrongPublicOrigin
+    ? 'The public visitor check is restricted to jl42r.github.io. Use the local offline preview on localhost; no hosted request was made.'
+    : GUIDE_DISABLED_MESSAGE;
   const errorMessage = 'The CORE Guide is unavailable. Please try again later or use the scripted guides.';
   return Object.freeze({
-    npcId: 'hallway-guide', questionButtonLabel: 'Ask the CORE Guide', supportsWebSearch: true,
-    disclosure: 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.',
+    npcId: 'hallway-guide', questionButtonLabel: 'Ask the CORE Guide', offerFromStart: true, supportsWebSearch: enabled,
+    disclosure: enabled ? 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.' : inactiveMessage,
     prompt: 'What would you like to know about Rutgers ISE or this tour?',
     inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about Rutgers ISE or the tour',
     validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Checking the CORE Guide…', errorMessage,
     reset: () => { client.reset(); challenge?.clear(); },
     ...(challenge ? { mountQuestionForm: (form, button) => challenge.mount(form, button) } : {}),
     async ask(question, options) {
+      if (!enabled) return { response: inactiveMessage, result: { kind: 'disabled', code: wrongPublicOrigin ? 'visitor_hostname_unavailable' : 'guide_disabled' } };
       const result = await client.ask(question, options);
       if (result.kind === 'cancelled') return { stale: true };
       let response = result.answerText ?? errorMessage;

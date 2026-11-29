@@ -83,7 +83,7 @@ dialogue.onComplete = (npcId) => {
 tracker.onReset = () => dialogue.completedNpcIds.clear();
 
 // Register only the hallway Guide; the automatic welcome stays scripted.
-if (HOSTED_GUIDE_CONFIG.enabled === true) {
+if (HOSTED_GUIDE_CONFIG.chatEnabled === true) {
   dialogue.registerQuestionProvider('hallway-guide', createHostedHallwayQuestionProvider(HOSTED_GUIDE_CONFIG));
 }
 
@@ -97,7 +97,16 @@ if (import.meta.env.DEV) {
   }
   const guideParams = new URLSearchParams(window.location.search);
   const guideFlags = ['guideMock', 'guideLive'].filter(key => guideParams.has(key));
-  if (HOSTED_GUIDE_CONFIG.enabled !== true && window.location.hostname === '127.0.0.1' && guideParams.get('guideBackend') === 'local' &&
+  if (HOSTED_GUIDE_CONFIG.enabled !== true && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname) &&
+      guideParams.get('guideOffline') === '1' && guideParams.getAll('guideOffline').length === 1 &&
+      !['guideMock', 'guideLive', 'guideBackend', 'guideProfile'].some(key => guideParams.has(key))) {
+    void import('./guide-hallway-offline.js').then(offline => {
+      dialogue.registerQuestionProvider('hallway-guide', offline.createOfflineHallwayQuestionProvider({
+        isDevelopment: true, hostname: window.location.hostname, search: window.location.search
+      }));
+    }).catch(() => console.warn('The offline Guide preview could not be enabled.'));
+  }
+  if (!guideParams.has('guideOffline') && HOSTED_GUIDE_CONFIG.enabled !== true && window.location.hostname === '127.0.0.1' && guideParams.get('guideBackend') === 'local' &&
       guideParams.getAll('guideBackend').length === 1 && guideParams.getAll('guideProfile').length <= 1 &&
       guideFlags.length === 1 && guideParams.getAll(guideFlags[0]).length === 1 &&
       guideParams.get(guideFlags[0]) === '1') {
