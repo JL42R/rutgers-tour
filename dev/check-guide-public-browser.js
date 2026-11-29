@@ -4,12 +4,14 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { resolve, sep } from 'node:path';
 import release from '../worker/knowledge/approved.v1.json' with { type: 'json' };
 
 // Real Chromium CORS and actual NPC dialogue; ALL network/provider/challenge I/O mocked.
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (process.argv.length > 3 || (process.argv[2] && process.argv[2] !== '--disabled')) throw new Error('Use no argument or --disabled.');
+if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour'].includes(process.argv[2]))) throw new Error('Use no argument, --disabled or --tour.');
 const disabled = process.argv[2] === '--disabled';
+const tour = process.argv[2] === '--tour';
 const require = createRequire(new URL('../worker/package.json', import.meta.url));
 const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
 const output = fileURLToPath(new URL('../tmp/public-browser-' + Date.now() + '/', import.meta.url));
@@ -55,7 +57,7 @@ import {createHostedHallwayQuestionProvider} from './src/guide-hallway-hosted.js
 import release from './src/guide-browser-release.json';
 import {HOSTED_GUIDE_CONFIG} from './src/guide-hosted-config.js';
 window.browserCheck = (async () => {
-  document.querySelectorAll('body > *').forEach(el=>{if(!['dialogue','app'].includes(el.id)&&el.tagName!=='SCRIPT')el.remove();});
+  if (!${tour}) document.querySelectorAll('body > *').forEach(el=>{if(!['dialogue','app'].includes(el.id)&&el.tagName!=='SCRIPT')el.remove();});
   if (${disabled}) {
     const statuses=[],codes=[];
     for(const proof of [null,'invalid-browser-disabled-proof','invalid-browser-disabled-proof']) {
@@ -70,7 +72,45 @@ window.browserCheck = (async () => {
   window.turnstile={render(host,options){const b=document.createElement('button');b.type='button';b.textContent='Verify test visitor';
     if(options.sitekey!=='0x4AAAAAAGXS6jAv0DS_GRS-'||options.action!=='core-guide')throw new Error('Configured public widget mismatch');
     b.onclick=()=>options.callback('fake-browser-proof-'+(++n));host.appendChild(b);const frame=document.createElement('iframe');frame.title='Mock visitor check';host.appendChild(frame);widgets.set(n,b);return n;},remove(id){widgets.get(id)?.remove();}};
-  const d=new Dialogue(); window.checkDialogue=d;
+  let tourResult=null;
+  if (${tour}) {
+    for(let i=0;i<500;i++){const t=window.__tourIntegrationCheck;if(t?.zones.current&&t.dialogue.isOpen)break;
+      if(i===499)throw new Error('Combined tour did not load');await new Promise(r=>setTimeout(r,100));}
+    const t=window.__tourIntegrationCheck;
+    if(HOSTED_GUIDE_CONFIG.enabled!==false||t.dialogue.questionProviders.size!==0)throw new Error('Committed AI switch was enabled');
+    if(t.zones.current.id!=='hallway')throw new Error('Wrong initial zone');
+    await new Promise(r=>setTimeout(r,800));
+    const renderCalls=t.renderer.info.render.calls;t.renderer.setAnimationLoop(null);
+    if(!renderCalls||!t.hasSplatMesh())throw new Error('Real splat/WebGL rendering unavailable');
+    let welcomeNodes=0;while(t.dialogue.data.nodes[t.dialogue.currentNodeId].next){t.dialogue.choicesEl.firstElementChild.click();welcomeNodes++;}
+    t.dialogue.choicesEl.firstElementChild.click();await new Promise(r=>setTimeout(r,20));
+    if(!t.roomNavigation.isOpen)throw new Error('Welcome lost room selector');document.getElementById('room-explore').click();
+    const loadedZones=['hallway'];
+    for(const zone of ['printing-room','hallway','project-studio','hallway']){
+      await t.switchZone(zone);if(t.zones.current.id!==zone||!t.hasSplatMesh())throw new Error('Real zone asset load failed');
+      t.renderer.render(t.scene,t.camera);loadedZones.push(zone);
+    }
+    // Spark sorts asynchronously. Let the final zone settle before the screenshot;
+    // one render immediately after switching only shows the non-splat scene objects.
+    for(let i=0;i<8;i++){await t.spark.update({scene:t.scene,camera:t.camera});t.renderer.render(t.scene,t.camera);await new Promise(r=>setTimeout(r,100));}
+    if(!(t.spark.activeSplats>0))throw new Error('Asynchronous splat rendering did not settle');
+    const scripts=[];let nodes=0;
+    for(const zone of t.zones.config.zones)for(const npc of zone.npcs??[]){
+      await t.dialogue.start(npc);if(t.controls.enabled)throw new Error('Movement must pause during dialogue');
+      if(t.dialogue.activeQuestionProvider)throw new Error('Script replaced by AI');
+      for(const [id,node]of Object.entries(t.dialogue.data.nodes)){t.dialogue.showNode(id);nodes++;
+        const text=node.touchText&&document.body.hasAttribute('data-touch-navigation')?node.touchText:node.text;
+        if(t.dialogue.textEl.textContent!==text)throw new Error('Scripted text changed');}
+      scripts.push(npc.id);t.dialogue.close();if(!t.controls.enabled)throw new Error('Movement did not resume');
+    }
+    if(scripts.length!==12)throw new Error('Active NPC inventory changed');
+    tourResult={webglDrawCalls:renderCalls,activeSplats:t.spark.activeSplats,zone:t.zones.current.id,loadedZones,realSplatLoaded:true,npcIds:scripts,scriptedNodes:nodes,welcomeNodes,
+      originalAiSwitchDisabled:true,roomSelectorPassed:true,softwareWebgl:true};
+    window.searchReady=true;window.tourScreenshotReady=true;await new Promise(resolve=>window.resumeTourChecks=resolve);
+    // AI is injected only into this test session after scripted behavior is verified.
+    t.dialogue.completedNpcIds.delete('hallway-guide');
+  }
+  const d=${tour}?window.__tourIntegrationCheck.dialogue:new Dialogue(); window.checkDialogue=d;
   d.registerQuestionProvider('hallway-guide',createHostedHallwayQuestionProvider({...HOSTED_GUIDE_CONFIG,enabled:true,release}));
   await d.start({id:'hallway-guide',name:'CORE Guide',dialogueFile:'/dialogue/hallway-guide.json'});
   async function ask(question,web){d.showAIQuestionForm();const form=d.choicesEl.firstElementChild;
@@ -85,14 +125,18 @@ window.browserCheck = (async () => {
   window.searchReady=true; await new Promise(resolve=>window.resumeChecks=resolve);
   const local=await ask('What is the folding machine?',false);const follow=await ask('Tell me more',false);
   const completed=d.completedNpcIds.has('hallway-guide');d.close();
-  return {origin:location.origin,search,local,follow,completed,closed:!d.isOpen};
-})();`;
+  return {origin:location.origin,search,local,follow,completed,closed:!d.isOpen,tour:tourResult};
+})();
+window.browserCheck.catch(()=>{window.browserCheckFailed=true;});`;
 const browserBundle = await build({ stdin: { contents: browserCode, resolveDir: root, sourcefile: 'public-browser-check.js' }, bundle: true, format: 'iife', platform: 'browser', write: false });
+const tourBundle = tour ? await build({ stdin: { contents: (await readFile(root+'/src/main.js','utf8')) +
+  '\nimport {SplatMesh as IntegrationSplatMesh} from "@sparkjsdev/spark";\nwindow.__tourIntegrationCheck={dialogue,controls,zones,tracker,npcs,roomNavigation,camera,renderer,spark,scene,switchZone,hasSplatMesh:()=>zones.currentGroup.children.some(o=>o instanceof IntegrationSplatMesh)};',
+  resolveDir: root+'/src', sourcefile:'main.js' },bundle:true,format:'iife',platform:'browser',write:false,define:{'import.meta.env.DEV':'false'} }) : null;
 let html = await readFile(root + '/index.html', 'utf8');
-html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', '<script src="/browser-check.js"></script></body>');
+html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', (tour?'<script src="/tour-main.js"></script>':'')+'<script src="/browser-check.js"></script></body>');
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run',
   '--disable-background-networking', '--disable-extensions', '--remote-debugging-port=0', '--user-data-dir=' + output + '/profile',
-  '--host-resolver-rules=MAP * ~NOTFOUND', 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  '--host-resolver-rules=MAP * ~NOTFOUND', ...(tour?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]), 'about:blank'], { windowsHide: true, stdio: 'ignore' });
 console.log('Starting isolated headless browser.');
 let socket, id=0; const pending=new Map(); let session, denyCors=false; const networkTasks=new Set();
 function send(method, params={}, sessionId=session) { const requestId=++id;
@@ -121,9 +165,17 @@ try {
         }else if(u.origin==='https://jl42r.github.io'){
           if(u.pathname==='/')response=new Response(html,{headers:{'Content-Type':'text/html'}});
           else if(u.pathname==='/browser-check.js')response=new Response(browserBundle.outputFiles[0].text,{headers:{'Content-Type':'text/javascript'}});
+          else if(u.pathname==='/tour-main.js'&&tourBundle)response=new Response(tourBundle.outputFiles[0].text,{headers:{'Content-Type':'text/javascript'}});
           else if(u.pathname==='/dialogue/hallway-guide.json')response=new Response(await readFile(root+'/public/dialogue/hallway-guide.json'),{headers:{'Content-Type':'application/json'}});
           else if(u.pathname.startsWith('/portraits/')&&!u.pathname.includes('..')){try{response=new Response(await readFile(root+'/public'+u.pathname),{headers:{'Content-Type':'image/png'}});}catch{response=new Response('',{status:404});}}
-          else response=new Response('',{status:404});
+          else if(tour){const publicRoot=resolve(root,'public'),file=resolve(publicRoot,'.'+decodeURIComponent(u.pathname));
+            if(!file.startsWith(publicRoot+sep))response=new Response('',{status:403});else try{
+              let bytes=await readFile(file);const headers={'Content-Type':u.pathname.endsWith('.json')?'application/json':u.pathname.endsWith('.png')?'image/png':'application/octet-stream','Accept-Ranges':'bytes'};
+              const range=new Headers(request.headers).get('range')?.match(/^bytes=(\d+)-(\d*)$/);
+              if(range){const total=bytes.length,start=Number(range[1]),end=range[2]?Math.min(Number(range[2]),total-1):total-1;bytes=bytes.subarray(start,end+1);headers['Content-Range']='bytes '+start+'-'+end+'/'+total;response=new Response(bytes,{status:206,headers});}
+              else response=new Response(bytes,{headers});
+            }catch{response=new Response('',{status:404});}
+          }else response=new Response('',{status:404});
         }else response=new Response('',{status:403});
         await send('Fetch.fulfillRequest',{requestId,responseCode:response.status,responseHeaders:[...response.headers].map(([name,value])=>({name,value})),body:Buffer.from(await response.arrayBuffer()).toString('base64')},value.sessionId);
       })();networkTasks.add(task);task.finally(()=>networkTasks.delete(task)).catch(async()=>{
@@ -139,7 +191,12 @@ try {
   await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
   console.log('Loading mocked Pages document.');
   await send('Page.navigate',{url:'https://jl42r.github.io/'});
-  for(let i=0;i<200;i++){const v=await send('Runtime.evaluate',{expression:'Boolean(window.searchReady)',returnByValue:true});if(v.result.value)break;if(i===199)throw new Error('Browser search did not finish.');await delay(100);}
+  const polls=tour?600:200;
+  for(let i=0;i<polls;i++){const v=await send('Runtime.evaluate',{expression:'({ready:Boolean(window.searchReady),failed:Boolean(window.browserCheckFailed)})',returnByValue:true});
+    if(v.result.value.failed)throw new Error('Browser scenario failed.');if(v.result.value.ready)break;if(i===polls-1)throw new Error('Browser search did not finish.');await delay(100);}
+  if(tour){await writeFile(output+'/combined-tour.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await send('Runtime.evaluate',{expression:'window.searchReady=false;window.resumeTourChecks()'});
+    for(let i=0;i<200;i++){const v=await send('Runtime.evaluate',{expression:'Boolean(window.searchReady)',returnByValue:true});if(v.result.value)break;if(i===199)throw new Error('AI scenario did not finish.');await delay(100);}}
   if(!disabled)await writeFile(output+'/calendar.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
   await send('Runtime.evaluate',{expression:'window.resumeChecks()'});
   const result=await send('Runtime.evaluate',{expression:'window.browserCheck',awaitPromise:true,returnByValue:true});
@@ -150,12 +207,13 @@ try {
   }else{
     assert.equal(report.search.links.length,1);assert.match(report.search.text,/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
     assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
-    assert.equal(report.completed,false);assert.equal(report.closed,true);
+    assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
   assert.ok(counts.preflights>=1);assert.equal(counts.posts,3);
   denyCors=true;
   const denied=await send('Runtime.evaluate',{expression:`fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',headers:{'Content-Type':'application/json','X-Guide-Turnstile':'fake-denied-proof'},body:'{}'}).then(()=>false,()=>true)`,awaitPromise:true,returnByValue:true});
   assert.equal(denied.result.value,true);
-  await writeFile(output+'/report.json',JSON.stringify({mode:'real_chromium_pages_origin_all_transport_mocked',corsDenied:true,counts,...report},null,2));
-  console.log(JSON.stringify({passed:true,mode:disabled?'real_chromium_disabled_all_transport_mocked':'real_chromium_all_transport_mocked',counts,artifact:output,paidCalls:0}));
+  const mode=disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':'real_chromium_all_transport_mocked';
+  await writeFile(output+'/report.json',JSON.stringify({passed:true,mode,corsDenied:true,paidCalls:0,counts,...report},null,2));
+  console.log(JSON.stringify({passed:true,mode,counts,artifact:output,paidCalls:0}));
 }finally{if(socket){try{await Promise.race([send('Browser.close',{},null),delay(1000)]);}catch{}socket.close();}chrome.kill();await runtime.dispose();}

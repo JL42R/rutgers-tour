@@ -4,6 +4,26 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-28
 
+### Complete latest-main AI integration reviewed locally
+- Preserved both AI branches with backup refs and a verified complete-history bundle.
+  Refreshed only origin/main; it remains the existing 4b9ffab0 integration base.
+  No teammate branch, local main, Worker, secret or durable ledger was changed.
+- Audited the complete candidate: 62 protected teammate files match main; Worker
+  and knowledge trees match the AI branch; all 116 approved facts and AI controls
+  remain intact. Added a metadata-only outgoing-history/path/credential audit and
+  three focused regression tests.
+- Extended isolated actual-Chrome checks to the combined tour: real three-zone
+  assets, welcome/room chooser, 12 NPCs and 176 scripted nodes, then cited mocked
+  search, real approved exhibit retrieval and follow-ups. Software rendering is
+  not manual visual, touch, hardware-FPS or NVDA acceptance.
+- Validation: 1057/1057 combined tests, 1027/1027 untouched AI tests, both builds,
+  52/52 approved and 64/64 draft evaluations, three disabled Worker dry-runs,
+  native durable persistence/error/cap checks and three mocked browser modes.
+- Recorded the user's real production browser CORS success with paid flags off.
+  Updated the full integration report and future guarded direct-main push steps.
+  A future main push auto-publishes Pages and requires explicit authorization;
+  frontend AI stays disabled. No PR, push, merge, deploy or paid request occurred.
+
 ### Paid-off public routing and browser connectivity prepared
 - Prepared only the production workers.dev exposure toggle in a generated local
   profile; AI/search/previews, account, code, facts, budgets and namespace stay fixed.

@@ -1,11 +1,12 @@
 # Public CORE Guide: browser integration and remaining release gates
 
-**Current next step:** the user completed the disabled/unrouted production upload
-and installed all three secrets; administrative inspection confirms it. Do not
-repeat secret installation. See [the route-only connectivity review](GUIDE_PUBLIC_ROUTE_REVIEW.md)
-for the next exact deployment/probe/rollback commands. The agreed sequence is
-Cloudflare verification, reviewed integration into latest main **without a PR**,
-then public AI activation. Earlier setup evidence below is retained as history.
+**Current next step:** the user passed real production browser connectivity from
+`https://jl42r.github.io/rutgers-tour/`: readable HTTP 503 `guide_disabled`.
+Production routing is on, all three secrets exist, and both paid flags remain off.
+Do not repeat the route deployment or secret installation. Review the
+[complete latest-main integration](GUIDE_FINAL_INTEGRATION.md) before a separately
+authorized direct-main push (which auto-publishes Pages), then separately review
+public AI activation. Earlier setup evidence below is retained as history.
 
 Prepared locally on `codex/ai-live-development`, with the actual tour integration
 in the existing `tmp/guide-launch-integration` worktree on

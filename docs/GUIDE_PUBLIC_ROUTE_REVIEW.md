@@ -1,5 +1,12 @@
 # Public route connectivity review — AI remains disabled
 
+> Completed since this preparation: the user verified a real Pages-origin POST
+> with readable HTTP 503 `guide_disabled`. Read-only inspection now shows version
+> `e1127eff-aba0-4428-8cb5-17883a0c4176`, route on, previews off and both paid flags
+> off. Do not rerun the deployment below for GitHub integration. The current step
+> is [local combined integration review](GUIDE_FINAL_INTEGRATION.md); older account
+> evidence and deployment commands below are retained as history.
+
 Order agreed with the user: **Cloudflare verification, reviewed integration into
 latest main without a pull request, then public AI activation**. This preparation
 does not authorize or execute a deploy, push, merge, secret write or paid request.
