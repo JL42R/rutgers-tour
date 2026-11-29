@@ -34,13 +34,12 @@ test('actual main imports offline module only under its guarded dev opt-in and l
     [true, 'jl42r.github.io', '?guideOffline=1', 0], [true, 'localhost', '?guideOffline=1&guideLive=1', 0],
     [true, 'localhost', '', 0]]) {
     let imports = 0, registrations = 0;
-    vm.runInNewContext(guard, { IS_DEV, HOSTED_GUIDE_CONFIG, URLSearchParams, console,
+    vm.runInNewContext(guard, { IS_DEV, HOSTED_GUIDE_CONFIG: { ...HOSTED_GUIDE_CONFIG, enabled: false }, URLSearchParams, console,
       window: { location: { hostname, search } }, dialogue: { registerQuestionProvider() { registrations++; } },
       loadOffline() { imports++; return Promise.resolve({ createOfflineHallwayQuestionProvider }); } });
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(imports, expected); assert.equal(registrations, expected);
   }
-  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
 });
 
 test('localhost visitor-check restriction is distinct from disabled backend and makes no network calls', async () => {

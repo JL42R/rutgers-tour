@@ -1,6 +1,17 @@
 # DECTA — Project Plan (September – November 2026)
 
-**Current deadline (user direction, November 24): December 2, 2026.** The target is a
+**Expo scope update (user direction, November 29):** the expo is **one day**, with
+approximately 50–100 visitors plus follow-ups and $100 prepaid API funding. Prepare
+a $90 cumulative reservation cap with a $10 intended buffer; any required daily
+field equals the cumulative cap so it adds no tighter spending ceiling. These are
+proposals, not applied spending settings. The expo date itself is not specified.
+Before the deadline, review the model/profile, verify real public Turnstile with
+paid calls off, then run separately authorized controlled real acceptance. Keep AI
+enabled for the expo only after a successful owner go decision. See
+`GUIDE_PUBLIC_ACTIVATION.md` and `GUIDE_EXPO_REVIEW.md`; no deployment, funding,
+paid test, push, merge or teammate-branch authorization is implied.
+
+**Current deadline (user direction, November 24, reaffirmed November 29): December 2, 2026.** The target is a
 fully deployed AI Guide in the public tour. This authorizes AI development and
 hosting preparation; pushing, merging, public deployment, paid tests and content
 approval still require the separate decisions recorded in the Guide documents.

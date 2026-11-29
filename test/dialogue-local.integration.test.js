@@ -741,14 +741,13 @@ test('Hosted hallway: automatic welcome stays scripted and later terminal offers
   assert.equal(s.calls.length, 0);
 });
 
-test('actual main registers paid-off chat; first interaction offers input without Continue, SDK or network', async t => {
+test('actual main registers a paid-off chat configuration; first interaction offers input without Continue, SDK or network', async t => {
   const s = setup(t); let requests = 0;
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   const registration = main.slice(main.indexOf('// Register only the hallway Guide'), main.indexOf('// The localhost provider'));
-  vm.runInNewContext(registration, { dialogue: s.dialogue, HOSTED_GUIDE_CONFIG,
+  vm.runInNewContext(registration, { dialogue: s.dialogue, HOSTED_GUIDE_CONFIG: { ...HOSTED_GUIDE_CONFIG, enabled: false },
     createHostedHallwayQuestionProvider: config => createHostedHallwayQuestionProvider({ ...config,
       fetchImpl() { requests++; throw new Error('No hosted request allowed.'); } }) });
-  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
   await s.dialogue.start(guide, { allowQuestionProvider: false, initialWelcome: true });
   assert.doesNotMatch(s.dialogue.choicesEl.textContent, /Ask the CORE Guide/);
   s.dialogue.close(); await s.dialogue.start(guide);

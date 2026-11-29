@@ -4,6 +4,57 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-29
 
+### One-day expo activation proposal and compatibility preparation
+- Superseded the development-only pilot plan with the user's one-day, $100-funded
+  expo requirements: proposed $90 cumulative reservations, an equal/redundant daily
+  field and 600 provider attempts. No active spending/model/flag setting changed.
+- Added an explicitly inactive, fail-closed expo profile supporting pinned GPT-5.4
+  local generation/verification plus existing mini Rutgers search. Retained the
+  $0.6127 conservative search bound, all 116 facts, canonical routes and defaults.
+- Prepared paid-off server-side verification mode, higher bounded expo concurrency,
+  shared-IP/global rate controls, longer bounded timeouts, source-sealed proposal
+  configs/inspectors and backend-first emergency commands. No ledger reset/refund.
+- Added representative 64-question comparisons for both local models (128 offline
+  cases), native verification/replay/restart/burst checks and policy regressions.
+  Real model quality, account quotas, real widget usability and NVDA remain gates.
+- Investigated four dev-tool package findings: none occur in emitted browser/Worker
+  graphs; proposed patched versions are verified available but dependencies stay
+  unchanged. Documented owner dashboard checks, realistic cost/capacity projections,
+  retrieval/canonical-answer limitations and exact later release/rollback steps.
+- All work remains local preparation: no push, merge, deployment, activation,
+  secret change, spending increase, paid call or teammate-branch operation.
+- Validation: 1074/1074 tests, 55/55 Room 116 checks, 128/128 model-pair offline
+  evaluations, 52/52 release and 64/64 draft gates, both Pages builds, native
+  proof/verification/burst/persistence checks and three proposed Worker dry-runs.
+  All three candidate bundles match one local seal; production remains on its
+  original disabled code/version. Real model quality and owner quotas are unverified.
+
+### Coordinated public AI activation prepared with both request switches off
+- Fetched main `af18e6b`, confirmed its successful Pages deployment and recorded
+  the owner's five passed public tour checks. Read-only production inspection
+  confirms the disabled Worker, all 116 exact facts, three secret names, original
+  production namespace and unchanged $1/day, $2 lifetime, 20-attempt caps.
+- Verified account widget hostname/managed/pre-clearance settings. Added local-only
+  paired live/off profile preparation, a reversible frontend switch helper and
+  guarded inspectors; neither public switch was activated. Secret values and
+  tokens are excluded from inspection output.
+- Added native public-entry fake-upstream token/replay/restart verification and
+  an unchanged-cap two-day acceptance rehearsal, plus an enabled Pages build
+  check that leaves tracked source disabled. No model, Worker runtime, fact,
+  navigation, portrait, geometry or scripted dialogue changes.
+- Documented exact later Pages/Worker activation and backend-first rollback,
+  realistic reservation capacity, two attended test windows, optional separately
+  approved expansion, and remaining real-widget/provider/accessibility gates.
+  Current ledger balances are not exposed by the existing Worker; never assume zero.
+- Dependency audits identify four high-severity frontend development-tool packages;
+  shipped frontend dependencies and Worker tooling have zero reported advisories.
+  No dependency upgrades, push, PR, deployment, secret write or paid request.
+- Validation: 1067/1067 tests, 55 Room 116 checks, both Pages builds, 52/52 release
+  and 64/64 draft evaluations, five mocked Chrome modes, native security/persistence
+  checks, three Worker dry-runs and the integration/credential audit pass. Both
+  public Worker bundles exactly match deployed code. Rollback inspection permits
+  an inactive newer upload only for the exact verified disabled version/code.
+
 ### Actual CORE Guide chat entry and safe offline acceptance fixed
 - Separated chat availability from hosted-request activation: the paid-off flag
   previously skipped NPC provider registration, leaving only scripted Continue.

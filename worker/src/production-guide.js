@@ -7,6 +7,7 @@ import { SEARCH_MODEL } from './guide-search-profile.js';
 import { checkStagingSearchTest, matchesStagingSearchRequest, STAGING_GUIDE_HOST } from './guide-staging-test.js';
 import { GuideProviderTransportError } from './guide-provider-diagnostics.js';
 import { PUBLIC_GUIDE_HOST, PUBLIC_CHALLENGE_HEADER, verifyGuideChallenge, guideChallengeHash } from './guide-public-access.js';
+import { guideDeploymentPolicy } from './guide-deployment-policy.js';
 export { GuideBudget } from './guide-budget.js';
 
 export const PRODUCTION_TOUR_ORIGIN = 'https://jl42r.github.io';
@@ -41,9 +42,13 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
         'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' + (publicAccess ? ', X-Guide-Turnstile' : '') } });
     }
     if (request.method !== 'POST') return error('method_not_allowed', 405);
-    if (env.GUIDE_ENABLED !== '1') return error('guide_disabled', 503);
+    const verificationOnly = publicAccess && env.GUIDE_VERIFICATION_ONLY === '1';
+    if (env.GUIDE_ENABLED !== '1' && !verificationOnly) return error('guide_disabled', 503);
+    if (env.GUIDE_VERIFICATION_ONLY !== undefined && !['0', '1'].includes(env.GUIDE_VERIFICATION_ONLY)) return error('guide_unavailable', 503);
+    if (verificationOnly && env.GUIDE_ENABLE_WEB_SEARCH !== '0') return error('guide_unavailable', 503);
     if (publicAccess && (env.GUIDE_PUBLIC_MODE !== 'turnstile-v1' || env.GUIDE_STAGING_TEST_MODE !== undefined)) return error('guide_unavailable', 503);
     try {
+      const policy = guideDeploymentPolicy(env);
       if (publicAccess) {
         if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return error('invalid_request', 415);
         try { await readBoundedJson(request.clone(), 4096); } catch { return error('invalid_request', 400); }
@@ -72,19 +77,21 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
         try { await budget('/consume-proof', { client: hash, tokenHash: await guideChallengeHash(token) }); }
         catch { return error('challenge_required', 403); }
       }
+      if (verificationOnly) return error('guide_verification_only', 503);
       let providerDiagnostic = null;
       const runtime = createGuideRuntime({
         knowledge, retrievalProfile, allowedOrigins: [PRODUCTION_TOUR_ORIGIN], model: env.GUIDE_OPENAI_MODEL,
+        searchModel: policy.searchModel,
         getApiKey: () => env.OPENAI_API_KEY, answerMode: env.GUIDE_ANSWER_MODE ?? 'canonical',
         enableWebSearch: env.GUIDE_ENABLE_WEB_SEARCH === '1',
         onProviderDiagnostic: record => { providerDiagnostic = record; },
-        requestTimeoutMs: 10000, maxOutputTokens: 600,
+        requestTimeoutMs: policy.requestTimeoutMs, maxOutputTokens: 600,
         async fetchImpl(endpoint, init) {
           try { checkStagingSearchTest(env); } catch { throw new GuideProviderTransportError('staging_test_unavailable'); }
           if (init.signal.aborted || new TextEncoder().encode(init.body).length > 32768) throw new Error();
           const body = JSON.parse(init.body);
           const hasTools = Array.isArray(body.tools) && body.tools.length > 0;
-          if (endpoint !== 'https://api.openai.com/v1/responses' || body.model !== env.GUIDE_OPENAI_MODEL ||
+          if (endpoint !== 'https://api.openai.com/v1/responses' || body.model !== (hasTools ? policy.searchModel : env.GUIDE_OPENAI_MODEL) ||
               body.store !== false || body.max_output_tokens > 600 || body.service_tier !== 'default' ||
               (hasTools && (env.GUIDE_ENABLE_WEB_SEARCH !== '1' || body.model !== SEARCH_MODEL ||
                 body.tools.length !== 1 || body.tools[0].type !== 'web_search' || body.max_tool_calls !== 1 ||

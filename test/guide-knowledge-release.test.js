@@ -6,6 +6,7 @@ import { validateGuideKnowledge } from '../src/guide-knowledge-schema.js';
 import { prepareApprovedKnowledge } from '../worker/src/approved-knowledge.js';
 import { prepareGuideRelease } from '../worker/src/guide-release.js';
 import { HOSTED_GUIDE_CONFIG } from '../src/guide-hosted-config.js';
+import { assertHostedGuideDeployment } from '../test-support/guide-hosted-deployment-assertions.js';
 import { assistantFixture } from '../test-support/guide-assistant-fixtures.js';
 
 const json = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
@@ -51,8 +52,8 @@ test('releasing reviewed records filters unrelated drafts and preserves their ap
   assert.deepEqual(release.browser.catalog.factIds, release.knowledge.facts.map(f => f.id));
   assert.equal(release.browser.knowledgeVersion, release.knowledge.knowledgeVersion);
 });
-test('frontend and paid staging switches remain disabled while the reviewed staging route is enabled', () => {
-  assert.equal(HOSTED_GUIDE_CONFIG.enabled, false);
+test('frontend uses a reviewed build state and staging stays paid-off with its reviewed route', () => {
+  assertHostedGuideDeployment(HOSTED_GUIDE_CONFIG);
   assert.equal(HOSTED_GUIDE_CONFIG.chatEnabled, true);
   assert.equal(HOSTED_GUIDE_CONFIG.endpoint, 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist');
   assert.equal(HOSTED_GUIDE_CONFIG.publicAccess, true); assert.equal(HOSTED_GUIDE_CONFIG.turnstileSiteKey, '0x4AAAAAAGXS6jAv0DS_GRS-');

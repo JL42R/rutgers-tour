@@ -26,7 +26,7 @@ export function safeGuideSourceUrl(value) {
 /** Trusted build configuration only; UI availability never activates this transport. */
 export function createHostedGuideClient({ enabled = false, endpoint, release, fetchImpl = globalThis.fetch,
   pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false,
-  publicAccess = false, getChallengeToken } = {}) {
+  publicAccess = false, getChallengeToken, expoProfile } = {}) {
   let url;
   try { url = new URL(endpoint); } catch { if (enabled) throw new TypeError('Invalid Guide endpoint.'); }
   const allowedTransport = url && ((url.protocol === 'https:' && !url.port && pageOrigin === 'https://jl42r.github.io') ||
@@ -38,7 +38,9 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
   }
   if (enabled && publicAccess && (url.href !== 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist' ||
       typeof getChallengeToken !== 'function')) throw new TypeError('Invalid public Guide configuration.');
-  if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000 || typeof fetchImpl !== 'function') throw new TypeError('Invalid Guide transport.');
+  if ((expoProfile !== undefined && expoProfile !== 'core-expo-2026-v1') ||
+      !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > (expoProfile ? 45000 : 30000) ||
+      typeof fetchImpl !== 'function') throw new TypeError('Invalid Guide transport.');
   let context = emptyContext();
   let publicQuestion = null;
   let active;

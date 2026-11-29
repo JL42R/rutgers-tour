@@ -8,7 +8,7 @@ import { createGuideAssistantHandler } from './guide-assistant.js';
 import { createProviderDiagnosticReporter, GuideProviderTransportError } from './guide-provider-diagnostics.js';
 
 const OPTION_FIELDS = new Set([
-  'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'fetchImpl',
+  'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'searchModel', 'fetchImpl',
   'allowedOrigins', 'requestTimeoutMs', 'maxOutputTokens', 'limits', 'answerMode', 'enableWebSearch', 'onProviderDiagnostic'
 ]);
 const DEFAULT_LIMITS = Object.freeze({
@@ -66,6 +66,8 @@ export function createGuideRuntime(options = {}) {
     throw invalidConfiguration();
   }
   const allowedOrigins = origins(options.allowedOrigins);
+  if (options.searchModel !== undefined && (typeof options.searchModel !== 'string' ||
+      !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(options.searchModel))) throw invalidConfiguration();
   const onProviderDiagnostic = createProviderDiagnosticReporter(options.onProviderDiagnostic);
   const answerMode = options.answerMode ?? 'canonical';
   if (!['canonical', 'grounded'].includes(answerMode)) throw invalidConfiguration();
@@ -152,7 +154,7 @@ export function createGuideRuntime(options = {}) {
     }
   };
   const model = createOpenAIGuideModel(providerOptions);
-  const webSearch = options.enableWebSearch === true ? createGuideWebSearch(providerOptions) : null;
+  const webSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, model: options.searchModel ?? options.model }) : null;
   const searchPublicInformation = webSearch ? async (input, invocation = {}) => {
     const knowledge = await loadKnowledge();
     return webSearch.search({ question: input?.question, consent: input?.consent,

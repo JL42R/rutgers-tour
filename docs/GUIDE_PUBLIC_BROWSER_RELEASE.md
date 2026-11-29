@@ -1,6 +1,15 @@
 # Public CORE Guide: browser integration and remaining release gates
 
-**Current next step:** the user passed real production browser connectivity from
+**2026-11-29 update:** main `af18e6b` is now published and the owner reports all
+five public tour acceptance checks passed. Use the
+[coordinated activation review](GUIDE_PUBLIC_ACTIVATION.md) for the next steps,
+current production inspection, proposed one-day expo profile and backend-first rollback.
+The current $1/$2 development limits stay installed until separate approval; the
+new $90 cumulative expo proposal and model/capacity review are in
+[the expo review](GUIDE_EXPO_REVIEW.md).
+The earlier push/route instructions below are historical preparation evidence.
+
+**Historical pre-publication next step:** the user passed real production browser connectivity from
 `https://jl42r.github.io/rutgers-tour/`: readable HTTP 503 `guide_disabled`.
 Production routing is on, all three secrets exist, and both paid flags remain off.
 Do not repeat the route deployment or secret installation. Review the
