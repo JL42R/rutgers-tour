@@ -4,6 +4,32 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-29
 
+### Source-aware engineering research prepared locally
+- Replaced blanket Rutgers-only technical search with separate official Rutgers
+  and reviewed engineering-source policies. Local evidence remains first; current
+  university facts stay on official Rutgers websites.
+- Added deterministic approved equipment anchors and distinct external explanations
+  for Room 116/folding and supported technical follow-ups. Preserved all 116 facts,
+  scripted NPCs, three environments, protected geometry and navigation.
+- Retained consent, safe citation URLs, retrieved-source membership, text-only
+  rendering and injection/safety defenses. Added bounded public-source GET evidence
+  and an independent strict-schema technical verifier; failures expose no research.
+- Retained Turnstile and durable spending/rate/concurrency protections unchanged.
+  Proposed full-model evidence checks add $0.096040 per technical turn, for a total
+  $0.708740 reservation. No active model, budget, deployment or request flag changed.
+- Expanded offline expo evaluation to 72 questions per model (144 cases), added
+  adversarial/actual-reservation and native SQLite replay checks, and technical
+  browser labels/narration/citations. Public GET probes read NIST/Inria; the tested
+  Prusa page failed closed. Real quality, latency and source availability remain gates.
+- Updated ordered activation/rollback commands, $90-cap capacity analysis and the
+  19-turn plus burst acceptance envelope ($9.06778 / 46 provider attempts maximum).
+  No push, deployment, paid request, budget increase or teammate-branch change.
+- Validation: 1094/1094 tests, 55/55 Room 116 checks, 144/144 expo comparisons,
+  52/52 release and 64/64 draft gates; both frontend builds; native security,
+  technical/restart checks; technical/disabled/tour/mobile Chromium modes; three
+  identical Worker dry-run bundles; preservation/secret audit and runtime graphs.
+  Four development-tool advisories remain; runtime/Worker npm audits report zero.
+
 ### One-day expo activation proposal and compatibility preparation
 - Superseded the development-only pilot plan with the user's one-day, $100-funded
   expo requirements: proposed $90 cumulative reservations, an equal/redundant daily

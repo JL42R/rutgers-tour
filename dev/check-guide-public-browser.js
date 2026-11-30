@@ -6,10 +6,15 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { resolve, sep } from 'node:path';
 import release from '../worker/knowledge/approved.v1.json' with { type: 'json' };
+import { fakeTechnicalGuideFetch } from '../test-support/guide-technical-fixtures.js';
+import { prepareGuideExpoProposal } from './guide-expo-proposal.js';
+import { readGuideBaseline } from './guide-activation.js';
 
 // Real Chromium CORS and actual NPC dialogue; ALL network/provider/challenge I/O mocked.
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch'].includes(process.argv[2]))) throw new Error('Use no argument, --disabled, --tour, --offline or --offline-touch.');
+if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical'].includes(process.argv[2]))) throw new Error('Use no argument, --disabled, --tour, --offline, --offline-touch or --technical.');
+const technical = process.argv[2] === '--technical';
+const technicalTransport = fakeTechnicalGuideFetch();
 const disabled = process.argv[2] === '--disabled';
 const offline = ['--offline', '--offline-touch'].includes(process.argv[2]);
 const touch = process.argv[2] === '--offline-touch';
@@ -20,7 +25,7 @@ const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
 const output = fileURLToPath(new URL('../tmp/public-browser-' + Date.now() + '/', import.meta.url));
 await mkdir(output, { recursive: true });
 const worker = await build({ entryPoints: [root + '/worker/src/public-guide.js'], bundle: true, format: 'esm', platform: 'browser', write: false });
-const counts = { preflights: 0, posts: 0, provider: 0, siteverify: 0 };
+const counts = { preflights: 0, posts: 0, provider: 0, siteverify: 0, source: 0 };
 console.log('Preparing local mock Worker.');
 const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'public-local-browser', modules: true,
   script: worker.outputFiles[0].text, compatibilityDate: '2026-11-24',
@@ -29,11 +34,17 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'pub
     GUIDE_RELEASE_KNOWLEDGE_VERSION: release.knowledgeVersion, GUIDE_OPENAI_MODEL: 'gpt-5.4-mini-2026-03-17',
     OPENAI_API_KEY: 'fake-browser-provider-key', GUIDE_CLIENT_HASH_SECRET: 'fake-browser-hmac-at-least-thirty-two-characters',
     GUIDE_TURNSTILE_SECRET_KEY: 'fake-browser-turnstile-secret', GUIDE_DAILY_BUDGET_MICRO_USD: '1000000', GUIDE_LIFETIME_BUDGET_MICRO_USD: '2000000',
-    GUIDE_MAX_PROVIDER_LIFETIME_REQUESTS: '20', GUIDE_INPUT_RATE_MICRO_USD_PER_MILLION: '750000', GUIDE_OUTPUT_RATE_MICRO_USD_PER_MILLION: '4500000' },
+    GUIDE_MAX_PROVIDER_LIFETIME_REQUESTS: '20', GUIDE_INPUT_RATE_MICRO_USD_PER_MILLION: '750000', GUIDE_OUTPUT_RATE_MICRO_USD_PER_MILLION: '4500000',
+    ...(technical ? prepareGuideExpoProposal(readGuideBaseline()).profiles.live.vars : {}) },
   outboundService: async request => {
     if (request.url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
       counts.siteverify++;
       return new Response(JSON.stringify({ success: true, hostname: 'jl42r.github.io', action: 'core-guide', challenge_ts: new Date().toISOString() }));
+    }
+    if (technical) {
+      request.url === 'https://api.openai.com/v1/responses' ? counts.provider++ : counts.source++;
+      return technicalTransport(request.url, { method: request.method, redirect: 'manual', credentials: 'omit',
+        headers: Object.fromEntries(request.headers), ...(request.method === 'POST' ? { body: await request.text() } : {}) });
     }
     assert.equal(request.url, 'https://api.openai.com/v1/responses'); counts.provider++;
     const body = await request.json(); let output;
@@ -170,8 +181,10 @@ window.browserCheck = (async () => {
   const search=await ask('Where can I find the Rutgers Spring 2027 academic calendar, and when does the semester begin?',true);
   window.searchReady=true; await new Promise(resolve=>window.resumeChecks=resolve);
   const local=await ask('What is the folding machine?',false);const follow=await ask('Tell me more',false);
+  let technicalAnswers=null;
+  if (${technical}) technicalAnswers=[await ask('Explain how the Room 116 folding machine works using external sources.',true),await ask('Explain Gaussian splatting.',true)];
   const completed=d.completedNpcIds.has('hallway-guide');d.close();
-  return {origin:location.origin,search,local,follow,completed,closed:!d.isOpen,tour:tourResult};
+  return {origin:location.origin,search,local,follow,technicalAnswers,completed,closed:!d.isOpen,tour:tourResult};
 })();
 window.browserCheck.catch(error=>{window.browserCheckFailed=true;window.browserCheckFailure=String(error?.message).slice(0,200);});`;
 const browserBundle = await build({ stdin: { contents: browserCode, resolveDir: root, sourcefile: 'public-browser-check.js' }, bundle: true, format: 'iife', platform: 'browser', write: false });
@@ -256,19 +269,30 @@ try {
   const result=await send('Runtime.evaluate',{expression:'window.browserCheck',awaitPromise:true,returnByValue:true});
   if(result.exceptionDetails)throw new Error('Browser dialogue check failed.'); const report=result.result.value;
   assert.equal(report.origin,browserOrigin);
+  await writeFile(output+'/scenario.json',JSON.stringify(report,null,2));
   if(offline){assert.equal(report.results.length,3);assert.equal(report.navigationResumed,true);assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);assert.equal(counts.posts,0);}
   else if(disabled){assert.deepEqual(report.statuses,[503,503,503]);assert.deepEqual(report.codes,['guide_disabled','guide_disabled','guide_disabled']);
     assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);
   }else{
-    assert.equal(report.search.links.length,1);assert.match(report.search.text,/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
+    assert.equal(report.search.links.length,1);assert.match(report.search.text,technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
     assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
     assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
-  if(!offline){assert.ok(counts.preflights>=1);assert.equal(counts.posts,3);
+  if(technical) {
+    assert.equal(report.technicalAnswers.length,2); assert.equal(counts.source,2);
+    assert.match(report.technicalAnswers[0].text,/Approved local tour knowledge/);
+    assert.match(report.technicalAnswers[0].text,/Room 116/);
+    for(const answer of report.technicalAnswers) {
+      assert.match(answer.text,/Externally researched general engineering/);
+      assert.ok(answer.links.some(link=>link.url.includes('nist.gov')||link.url.includes('inria.fr')));
+      assert.match(answer.narration,/general engineering/);
+    }
+  }
+  if(!offline){assert.ok(counts.preflights>=1);assert.equal(counts.posts,technical?5:3);
   denyCors=true;
   const denied=await send('Runtime.evaluate',{expression:`fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',headers:{'Content-Type':'application/json','X-Guide-Turnstile':'fake-denied-proof'},body:'{}'}).then(()=>false,()=>true)`,awaitPromise:true,returnByValue:true});
   assert.equal(denied.result.value,true);}
-  const mode=offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':'real_chromium_all_transport_mocked';
+  const mode=offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':technical?'real_chromium_technical_all_transport_mocked':'real_chromium_all_transport_mocked';
   await writeFile(output+'/report.json',JSON.stringify({passed:true,mode,corsDenied:offline?'not_applicable_offline':true,paidCalls:0,counts,...report},null,2));
   console.log(JSON.stringify({passed:true,mode,counts,artifact:output,paidCalls:0}));
 }finally{if(socket){try{await Promise.race([send('Browser.close',{},null),delay(1000)]);}catch{}socket.close();}chrome.kill();await runtime.dispose();}

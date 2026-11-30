@@ -1,6 +1,7 @@
 import { createHostedGuideClient, renderApprovedGuideResult, GUIDE_DISABLED_MESSAGE } from './guide-hosted-client.js';
 import { renderGuideWebResult, guideAnswerText } from './guide-web-result.js';
 import { createGuideTurnstile } from './guide-turnstile.js';
+import { TECHNICAL_RESEARCH_POLICY } from './guide-research-policy.js';
 
 /** Adapts the validated hosted client to the existing hallway-only provider UI. */
 export function createHostedHallwayQuestionProvider(config) {
@@ -16,8 +17,8 @@ export function createHostedHallwayQuestionProvider(config) {
   return Object.freeze({
     npcId: 'hallway-guide', questionButtonLabel: 'Ask the CORE Guide', offerFromStart: true, supportsWebSearch: enabled,
     disclosure: enabled ? 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.' : inactiveMessage,
-    prompt: 'What would you like to know about Rutgers ISE or this tour?',
-    inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about Rutgers ISE or the tour',
+    prompt: 'What would you like to know about Rutgers ISE, this tour or the engineering behind the equipment?',
+    inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about the tour, equipment or engineering',
     validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Checking the CORE Guide…', errorMessage,
     reset: () => { client.reset(); challenge?.clear(); },
     ...(challenge ? { mountQuestionForm: (form, button) => challenge.mount(form, button) } : {}),
@@ -31,9 +32,13 @@ export function createHostedHallwayQuestionProvider(config) {
         response = `${result.response.outcome === 'answered' ? 'Approved local tour knowledge. ' : ''}${guideAnswerText(result.response.answerText, [])}` +
           (result.response.canonicalDirections ? ` Directions: ${result.response.canonicalDirections}` : '') +
           (sources.length ? ` Sources: ${sources.join('; ')}.` : '') +
-          (result.webSearchAvailable ? ' You can enable live Rutgers web search when asking this question again.' : '');
+          (result.webSearchAvailable ? ' You can enable live web research for an additional sourced explanation.' : '');
       } else if (result.kind === 'live_web' && result.status === 'answered') {
-        response = `Live Rutgers web information. ${guideAnswerText(result.answerText, result.citations)} Sources: ${result.citations.map(c => c.title).join('; ')}.`;
+        const label = result.sourcePolicy === TECHNICAL_RESEARCH_POLICY
+          ? 'Externally researched general engineering, separate from approved tour facts.'
+          : 'Live web information, separate from approved tour facts.';
+        response = (result.approvedLocal ? `Approved local tour knowledge. ${result.approvedLocal.answerText} ` : '') +
+          `${label} ${guideAnswerText(result.answerText, result.citations, result.sourcePolicy)} Sources: ${result.citations.map(c => c.title).join('; ')}.`;
       }
       return { response, result };
     },
@@ -44,12 +49,15 @@ export function createHostedHallwayQuestionProvider(config) {
         renderApprovedGuideResult(container, result.response, config.release);
         if (result.webSearchAvailable) {
           const hint = document.createElement('p');
-          hint.textContent = 'You can enable live Rutgers web search when asking this question again.';
+          hint.textContent = 'You can enable live web research for an additional sourced explanation.';
           container.appendChild(hint);
         }
       } else if (result?.kind === 'live_web' && result.status === 'answered') {
         container.textContent = '';
-        renderGuideWebResult(container, result);
+        if (result.approvedLocal) {
+          renderApprovedGuideResult(container, result.approvedLocal, config.release);
+          const external = document.createElement('section'); renderGuideWebResult(external, result); container.appendChild(external);
+        } else renderGuideWebResult(container, result);
       }
     }
   });

@@ -15,6 +15,16 @@ NPCs, three environments, geometry/navigation and progress rules stay intact.
 Cloudflare preparation remains disabled; paid requests, pushing, merging and
 public deployment still require explicit authorization.
 
+## Source-aware engineering research preparation — 2026-11-29
+
+The user authorized broadening technical searches beyond Rutgers while retaining
+official-only Rutgers institutional lookups. Approved local equipment identity and
+externally researched general principles stay separate; no web content enters the
+116-fact release. Search consent, citation validation, independent technical
+evidence verification, Turnstile and durable spending controls remain required.
+See `docs/GUIDE_SOURCE_AWARE_RESEARCH.md`. This is local preparation, not permission
+to deploy, activate paid traffic or apply the proposed expo limits.
+
 ## AI preparation authorization — 2026-11-24
 
 The user authorized continued work on an opt-in conversational mode, Responses

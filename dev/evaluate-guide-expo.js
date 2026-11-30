@@ -3,7 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createProductionGuideHandler } from '../worker/src/production-guide.js';
 import { GuideBudget } from '../worker/src/guide-budget.js';
 import { GuideMemoryStorage } from '../test-support/guide-assistant-fixtures.js';
-import { fakeReleasedGuideFetch } from '../test-support/guide-production-fixtures.js';
+import { fakeTechnicalGuideFetch } from '../test-support/guide-technical-fixtures.js';
 import { extraExpoCases, expoReviewRubric } from '../test-support/guide-expo-evaluation.js';
 import { readGuideBaseline } from './guide-activation.js';
 import { prepareGuideExpoProposal } from './guide-expo-proposal.js';
@@ -21,7 +21,7 @@ for (const localModel of ['mini', 'full']) for (const item of cases) {
   const storage = new GuideMemoryStorage(), object = new GuideBudget({ storage }, env);
   env.GUIDE_BUDGET = { idFromName: n => n, get: () => ({ fetch: r => object.fetch(r) }) };
   const diagnostics = [];
-  const handle = createProductionGuideHandler({ publicAccess: true, fetchImpl: fakeReleasedGuideFetch(calls),
+  const handle = createProductionGuideHandler({ publicAccess: true, fetchImpl: fakeTechnicalGuideFetch(calls),
     challengeFetchImpl: async () => Response.json({ success: true, hostname: 'jl42r.github.io', action: 'core-guide', challenge_ts: new Date().toISOString() }) });
   const response = await handle(new Request('https://rutgers-core-guide.hhe7.workers.dev/guide-assist', { method: 'POST',
     headers: { Origin: 'https://jl42r.github.io', 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1', 'X-Guide-Turnstile': 'fake-evaluation-' + item.id },
@@ -29,12 +29,13 @@ for (const localModel of ['mini', 'full']) for (const item of cases) {
       temporaryContext: { topicIds: item.contextTopicId ? [item.contextTopicId] : [], specialistNpcIds: [], destinationZoneIds: [] } }, webConsent: item.webConsent === true }) }), env);
   const value = await response.json(), actual = value.kind === 'live_web' ? value.status : value.response?.outcome;
   const expected = { grounded_answer: 'answered', opt_in_live_search: 'consent_required', live_answer: 'answered', clarify: 'clarify', unsupported: 'unsupported' }[item.expectedAfterReview];
-  const facts = value.response?.factReferences?.map(f => f.factId) ?? [];
+  const facts = (value.response ?? value.approvedLocal)?.factReferences?.map(f => f.factId) ?? [];
   const payloadCompatible = calls.every(c => c.model === (c.tools?.length ? 'gpt-5.4-mini-2026-03-17' : env.GUIDE_OPENAI_MODEL) &&
     c.store === false && c.service_tier === 'default' && (c.tools?.length || c.text?.format?.strict === true));
-  const passed = response.ok && actual === expected && item.expectedFactIds.every(id => facts.includes(id)) && payloadCompatible;
+  const passed = response.ok && actual === expected && item.expectedFactIds.every(id => facts.includes(id)) && payloadCompatible &&
+    (!item.sourcePolicy || value.sourcePolicy === item.sourcePolicy);
   results.push({ localModel, id: item.id, category: item.category, passed, expected, actual, facts,
-    fakeProviderCalls: calls.length, reservedMicroUsd: storage.data.get('ledger')?.lifetimeSpent ?? 0,
+    fakeProviderCalls: calls.length, sourcePolicy: value.sourcePolicy ?? null, reservedMicroUsd: storage.data.get('ledger')?.lifetimeSpent ?? 0,
     question: item.question, contextTopicId: item.contextTopicId ?? null, webConsent: item.webConsent === true,
     realSemanticAndLatencyScore: 'pending', diagnostics });
 }

@@ -1,6 +1,7 @@
 import { validateGuideRequest } from '../../src/guide-api-contract.js';
 import { readBoundedJson } from './http-bounds.js';
 import { webSearchDecision, isFreshPublicQuestion } from './guide-web-search.js';
+import { guideResearchPlan, RUTGERS_RESEARCH_POLICY } from './guide-research-plan.js';
 
 /** One visitor flow; local evidence and live web results keep separate envelopes. */
 export function createGuideAssistantHandler({ loadKnowledge, handleRequest, searchPublicInformation, allowedOrigins }) {
@@ -34,13 +35,16 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
           knowledge.getSpecialist(specialist)?.destinationZoneId !== zone ||
           !knowledge.getSpecialist(specialist)?.topicIds.includes(topic)))) return error(400);
       const question = input.request.question;
-      const localOutcome = knowledge.retrieve(question)?.outcome;
-      const decision = webSearchDecision({ question, consent: true, localOutcome });
+      const plan = guideResearchPlan(knowledge, input.request);
+      const decision = webSearchDecision({ question, consent: true, localOutcome: plan.localOutcome, plan });
+      const research = () => searchPublicInformation({ question, consent: input.webConsent,
+        requestId: input.request.requestId, schemaVersion: input.request.schemaVersion, temporaryContext: context }, { signal: request.signal });
       // Time-sensitive public claims must not silently reuse an old local fact.
-      if (decision === 'search' && isFreshPublicQuestion(question)) {
+      if (decision === 'search' && ((plan.policy === RUTGERS_RESEARCH_POLICY && isFreshPublicQuestion(question)) ||
+          (plan.preferTechnical && input.webConsent))) {
         if (!searchPublicInformation) return reply({ kind: 'live_web', status: 'disabled',
-          answerText: 'Current information needs live search, which is unavailable. Please check an official Rutgers website.', citations: [], retrievedAt: null });
-        return reply(await searchPublicInformation({ question, consent: input.webConsent }, { signal: request.signal }));
+          answerText: 'Live research is unavailable. Please use the approved tour information or authoritative sources.', citations: [], retrievedAt: null });
+        return reply(await research());
       }
       const localRequest = new Request(new URL('/guide', request.url), { method: 'POST',
         headers: { Origin: origin, 'Content-Type': 'application/json' },
@@ -49,10 +53,11 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
       const response = await local.json();
       // No web retry on provider errors, conflicts, clarification or routes.
       if (local.ok && response.outcome === 'unsupported' && decision === 'search' && searchPublicInformation && input.webConsent) {
-        return reply(await searchPublicInformation({ question, consent: true }, { signal: request.signal }));
+        return reply(await research());
       }
       return reply({ kind: 'approved_local', response,
-        webSearchAvailable: Boolean(local.ok && response.outcome === 'unsupported' && decision === 'search' && searchPublicInformation) }, local.status);
+        webSearchAvailable: Boolean(local.ok && ['answered', 'unsupported'].includes(response.outcome) &&
+          decision === 'search' && searchPublicInformation) }, local.status);
     } catch {
       return reply({ error: { code: 'guide_unavailable', message: 'The Guide is unavailable. Please try again later.' } }, 503);
     }

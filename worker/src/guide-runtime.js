@@ -6,9 +6,11 @@ import { readBoundedJson } from './http-bounds.js';
 import { createGuideWebSearch } from './guide-web-search.js';
 import { createGuideAssistantHandler } from './guide-assistant.js';
 import { createProviderDiagnosticReporter, GuideProviderTransportError } from './guide-provider-diagnostics.js';
+import { guideResearchPlan } from './guide-research-plan.js';
+import { createGuideResearchVerifier } from './guide-research-evidence.js';
 
 const OPTION_FIELDS = new Set([
-  'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'searchModel', 'fetchImpl',
+  'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'searchModel', 'fetchImpl', 'sourceFetchImpl',
   'allowedOrigins', 'requestTimeoutMs', 'maxOutputTokens', 'limits', 'answerMode', 'enableWebSearch', 'onProviderDiagnostic'
 ]);
 const DEFAULT_LIMITS = Object.freeze({
@@ -68,6 +70,7 @@ export function createGuideRuntime(options = {}) {
   const allowedOrigins = origins(options.allowedOrigins);
   if (options.searchModel !== undefined && (typeof options.searchModel !== 'string' ||
       !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(options.searchModel))) throw invalidConfiguration();
+  if (options.sourceFetchImpl !== undefined && typeof options.sourceFetchImpl !== 'function') throw invalidConfiguration();
   const onProviderDiagnostic = createProviderDiagnosticReporter(options.onProviderDiagnostic);
   const answerMode = options.answerMode ?? 'canonical';
   if (!['canonical', 'grounded'].includes(answerMode)) throw invalidConfiguration();
@@ -154,11 +157,13 @@ export function createGuideRuntime(options = {}) {
     }
   };
   const model = createOpenAIGuideModel(providerOptions);
-  const webSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, model: options.searchModel ?? options.model }) : null;
+  const webSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, model: options.searchModel ?? options.model,
+    sourceFetchImpl: options.sourceFetchImpl ?? options.fetchImpl, verifyResearch: createGuideResearchVerifier(providerOptions) }) : null;
   const searchPublicInformation = webSearch ? async (input, invocation = {}) => {
     const knowledge = await loadKnowledge();
-    return webSearch.search({ question: input?.question, consent: input?.consent,
-      localOutcome: knowledge.retrieve(input?.question)?.outcome }, invocation);
+    const plan = guideResearchPlan(knowledge, { question: input?.question, temporaryContext: input?.temporaryContext,
+      schemaVersion: input?.schemaVersion ?? '1.1', requestId: input?.requestId ?? 'research' });
+    return webSearch.search({ question: input?.question, consent: input?.consent, localOutcome: plan.localOutcome, plan }, invocation);
   } : null;
   const handleRequest = createGuideHandler({
     loadKnowledge,

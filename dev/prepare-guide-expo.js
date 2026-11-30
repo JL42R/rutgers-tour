@@ -8,8 +8,9 @@ import { probeDisabledGuideRoute } from './guide-production-route.js';
 
 // Local profile generation / read-only inspection only; no deploy, push or paid I/O.
 const digest = value => createHash('sha256').update(value).digest('hex');
-const sourcePaths = () => execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'worker/src', 'worker/knowledge'],
-  { encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean).sort();
+const sourcePaths = () => execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--',
+  'worker/src', 'worker/knowledge', 'src/guide-*.js', 'src/guide-*.json'],
+  { encoding: 'utf8' }).trim().split(/\r?\n/).filter(p => p && p !== 'src/guide-hosted-config.js').sort();
 const sourceHash = () => digest(sourcePaths().map(p => p + '\n' + digest(readFileSync(p))).join('\n'));
 try {
   const mode = process.argv[2]; if (process.argv.length !== 3) throw new Error();
@@ -19,7 +20,7 @@ try {
     mkdirSync('worker/tmp', { recursive: true });
     for (const [phase, config] of Object.entries(proposal.profiles)) writeFileSync(`worker/tmp/guide-expo-${phase}.jsonc`, JSON.stringify(config, null, 2) + '\n');
     writeFileSync('tmp/guide-expo-proposal.json', JSON.stringify({ ...proposal, sourceHash: sourceHash(),
-      capacity: [expoReservationProjection(120, 30), expoReservationProjection(160, 40), expoReservationProjection(200, 0)] }, null, 2) + '\n');
+      capacity: [expoReservationProjection(120, 30), expoReservationProjection(160, 40), expoReservationProjection(160, 40, 40), expoReservationProjection(200, 0)] }, null, 2) + '\n');
     console.log('Draft profiles prepared only. Current production/source config and all active spending settings unchanged.');
   } else if (mode === '--seal-bundle') {
     const recorded = JSON.parse(readFileSync('tmp/guide-expo-proposal.json', 'utf8'));

@@ -16,7 +16,9 @@ for (const [path, sha] of main) if (preserve(path) && integrated.get(path) !== s
 const expectedAiDifferences = new Set(['src/guide-hosted-config.js', 'test/guide-knowledge-release.test.js', 'test/guide-hallway-local.test.js',
   'test/dialogue-local.integration.test.js', 'src/guide-hosted-client.js', 'src/guide-hallway-hosted.js', 'test/guide-hosted-client.test.js',
   // Reviewed inactive expo support. Facts, profiles, defaults and deployment files stay fixed.
-  'worker/src/guide-budget.js', 'worker/src/guide-runtime.js', 'worker/src/production-guide.js']);
+  'worker/src/guide-budget.js', 'worker/src/guide-runtime.js', 'worker/src/production-guide.js',
+  // Reviewed source-aware research and citation transport; no knowledge/geometry exceptions.
+  'worker/src/guide-web-search.js', 'worker/src/guide-assistant.js', 'src/guide-web-result.js']);
 const aiOwned = path => path.startsWith('worker/') || path.startsWith('knowledge/') || path.startsWith('dev/') ||
   path.startsWith('src/guide-') || path.startsWith('test/guide-') || path === 'test/openai-guide-model.test.js';
 for (const [path, sha] of ai) if (aiOwned(path) && !expectedAiDifferences.has(path) && integrated.get(path) !== sha) {

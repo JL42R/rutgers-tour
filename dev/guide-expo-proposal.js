@@ -32,12 +32,12 @@ export function requireGuideExpoState(state, proposal, phase, codeSha256) {
       Object.entries(profile.vars).some(([key, value]) => state.vars[key] !== value)) throw new Error('Deployed profile mismatch.');
 }
 
-export function expoReservationProjection(localQuestions, searches) {
-  if (![localQuestions, searches].every(n => Number.isSafeInteger(n) && n >= 0)) throw new TypeError('Invalid question count.');
+export function expoReservationProjection(localQuestions, searches, technicalSearches = 0) {
+  if (![localQuestions, searches, technicalSearches].every(n => Number.isSafeInteger(n) && n >= 0) || technicalSearches > searches) throw new TypeError('Invalid question count.');
   const localRequestMicroUsd = Math.ceil((34816 * 2500000 + 600 * 15000000) / 1000000);
   const searchMicroUsd = 612700;
-  const attempts = 2 * localQuestions + searches;
-  const reservedMicroUsd = 2 * localQuestions * localRequestMicroUsd + searches * searchMicroUsd;
+  const attempts = 2 * localQuestions + searches + technicalSearches;
+  const reservedMicroUsd = 2 * localQuestions * localRequestMicroUsd + searches * searchMicroUsd + technicalSearches * localRequestMicroUsd;
   return { localQuestions, searches, maximumProviderAttempts: attempts, reservedMicroUsd,
     fitsProposedCaps: attempts <= 600 && reservedMicroUsd <= 90000000 };
 }

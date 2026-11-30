@@ -1,10 +1,10 @@
 import { GUIDE_API_SCHEMA_VERSION, validateGuideResponse } from './guide-api-contract.js';
-import { officialRutgersUrl, uniqueGuideCitations, guideAnswerText } from './guide-web-result.js';
+import { uniqueGuideCitations, guideAnswerText } from './guide-web-result.js';
+import { guideResearchUrl, guideResearchFollowUp, researchQuestionPolicy, RUTGERS_RESEARCH_POLICY, TECHNICAL_RESEARCH_POLICY } from './guide-research-policy.js';
 
 const emptyContext = () => ({ topicIds: [], specialistNpcIds: [], destinationZoneIds: [] });
 export const GUIDE_DISABLED_MESSAGE = 'Live AI responses are intentionally disabled. The chat interface is working, but no paid request was made. Please use the scripted tour guides.';
 const unavailable = () => ({ kind: 'client_error', answerText: 'The Guide is unavailable. Please try again later or use the scripted guides.' });
-const publicFollowUps = new Set(['tell me more', 'tell me more about that', 'explain that more simply']);
 function untilAbort(promise, signal) {
   return new Promise((resolve, reject) => {
     const abort = () => reject(new Error('Guide request cancelled.'));
@@ -53,7 +53,9 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
       cancel();
       if (!enabled) return { kind: 'disabled', code: 'guide_disabled', answerText: GUIDE_DISABLED_MESSAGE };
       if (typeof question !== 'string' || !question.trim() || question.length > 300 || typeof webConsent !== 'boolean') return unavailable();
-      const publicFollowUp = publicQuestion && publicFollowUps.has(question.toLowerCase().replace(/[?.!]+$/g, '').trim());
+      const publicFollowUp = publicQuestion && guideResearchFollowUp(question) &&
+        researchQuestionPolicy(question) !== RUTGERS_RESEARCH_POLICY &&
+        !/\b(?:gaussian|splatting|cad|additive manufacturing)\b/i.test(question);
       const submittedQuestion = publicFollowUp ? `${publicQuestion} — ${question}` : question;
       if (submittedQuestion.length > 300) return { kind: 'client_error', answerText: 'Please include the public topic in a shorter question.' };
       const controller = new AbortController(); active = controller;
@@ -88,15 +90,26 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
           return { kind: 'disabled', code: 'guide_disabled', answerText: GUIDE_DISABLED_MESSAGE };
         }
         if (value.kind === 'live_web') {
+          const policy = value.sourcePolicy ?? RUTGERS_RESEARCH_POLICY;
+          if (![RUTGERS_RESEARCH_POLICY, TECHNICAL_RESEARCH_POLICY].includes(policy)) throw new Error();
           if (!response.ok || !['answered', 'consent_required', 'disabled', 'not_needed', 'unsupported', 'unavailable'].includes(value.status) ||
               typeof value.answerText !== 'string' || value.answerText.length > 1600 || !Array.isArray(value.citations) ||
               (value.status === 'answered' ? value.citations.length < 1 || value.citations.length > 6 ||
-                value.citations.some(c => !officialRutgersUrl(c.url) || typeof c.title !== 'string' || !c.title.trim() || c.title.length > 160)
+                value.citations.some(c => !guideResearchUrl(c.url, policy) || typeof c.title !== 'string' || !c.title.trim() || c.title.length > 160)
                 : value.citations.length !== 0)) throw new Error();
+          const approvedLocal = value.approvedLocal ?? null;
+          if (policy === TECHNICAL_RESEARCH_POLICY && value.status === 'answered' &&
+              (value.verification !== 'external-evidence-v1' || (approvedLocal &&
+                !validateGuideResponse(approvedLocal, { catalog: release.catalog, expectedRequestId: requestId }).valid))) throw new Error();
+          if (policy !== TECHNICAL_RESEARCH_POLICY && approvedLocal) throw new Error();
           // Live web answers never create approved context IDs or update the catalog.
-          if (value.status === 'answered') { context = emptyContext(); if (!publicFollowUp) publicQuestion = question; }
+          if (value.status === 'answered') {
+            context = approvedLocal ? { topicIds: [approvedLocal.topicId], specialistNpcIds: [], destinationZoneIds: [] } : emptyContext();
+            if (!publicFollowUp) publicQuestion = question;
+          }
           return { kind: 'live_web', status: value.status, answerText: value.answerText, retrievedAt: value.retrievedAt,
-            citations: uniqueGuideCitations(value.citations) };
+            sourcePolicy: policy, ...(policy === TECHNICAL_RESEARCH_POLICY ? { approvedLocal, verification: value.verification } : {}),
+            citations: uniqueGuideCitations(value.citations, policy) };
         }
         if (value.kind !== 'approved_local' || value.response?.requestId !== requestId ||
             !validateGuideResponse(value.response, { catalog: release.catalog }).valid) {

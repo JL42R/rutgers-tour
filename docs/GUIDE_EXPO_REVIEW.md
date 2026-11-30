@@ -23,7 +23,8 @@ confirm the API features and prices. Full GPT-5.4 long-context pricing rises abo
 272k input tokens; do not reuse mini's search price bound for full-model search.
 
 **Provisional choice:** full GPT-5.4 for approved-local generation and its independent
-semantic grounding check, mini for the existing one-search official Rutgers lookup.
+semantic grounding check, mini for one-search official Rutgers or reviewed technical
+lookups, with full-model independent evidence verification for technical explanations.
 This spends more where explanation matters, retains the known search adapter,
 and avoids paying for a large full-model search context without evidence of benefit.
 The current/default model remains mini; the proposed pair is inactive until a later
@@ -79,7 +80,7 @@ Existing production acceptance usage counts toward the $90, rather than being re
 | Per-call timeout / browser timeout | 15 seconds / 45 seconds in explicitly selected expo UI |
 | Automatic retries | None; neither server nor client retries failed paid calls |
 | Proofs | Fresh managed Turnstile per question; server validation plus global atomic replay rejection |
-| Scope | Same 116 facts, three zones, local-first retrieval, consent for fresh public Rutgers search |
+| Scope | Same 116 facts/three zones; local-first, consent; official Rutgers or reviewed technical sources |
 
 A 150-attempt cap is too low: 100 visitors plus 50 follow-ups can need 300 provider
 attempts when all are two-call local answers. 600 supports up to 300 such turns,
@@ -87,6 +88,13 @@ subject to dollars, prior usage and abuse. Canonical routes normally use one cal
 unsupported/clarification can use zero. Failed provider dispatch, 401/429, timeout,
 invalid JSON/citations and cancellation retain reservations and attempts. There is
 no provider retry/refund based on a cheaper actual invoice.
+
+Source-aware technical research adds a tool-free evidence-verification dispatch.
+Its total is **$0.708740 / two attempts** ($0.612700 + $0.096040), with no reduction
+of either existing bound. Mixed local anchors are deterministic and do not add a
+generation call to that turn. 160 local + 40 technical turns reserve **$59.0824 /
+400 attempts**; before prior usage, all-technical capacity is 126 turns. See
+[the source policy, cost scenarios and evidence limits](GUIDE_SOURCE_AWARE_RESEARCH.md).
 
 ## Realistic invoices versus conservative reservations
 
@@ -179,11 +187,13 @@ those project/org limits. Keep the Worker's atomic reservations as the primary c
 
 ## Evaluation and live acceptance
 
-`node dev/evaluate-guide-expo.js` rehearses 64 representative questions through
-the actual public handler for both local-model choices (128 cases), using only
+`node dev/evaluate-guide-expo.js` rehearses 72 representative questions through
+the actual public handler for both local-model choices (144 cases), using only
 fake HTTP. It includes Rutgers/university and ISE information, tour navigation,
 Room 116, folding purpose/mechanism/location/advising/patent history, other project
 history, qualifications, unsupported claims, injection, public search and follow-ups.
+Eight added cases cover folding mechanics, PLA/PETG, additive manufacturing,
+Gaussian splatting, CAD and mixed approved-local/external equipment follow-ups.
 The approved release and draft-publication suites remain separate (52 and 64 cases).
 Expected references come from the existing release; the evaluation never approves
 new facts or imports model/visitor text. An offline pass cannot establish real
@@ -212,14 +222,22 @@ Initial attended public-site sample (one attempt per item, two explicit chat sto
 12. Tell me more (same calendar topic; consent on again)
 13. What is the current official Rutgers ISE website, and what does the department study? (consent on)
 14. Explain that more simply (same web topic; consent on again)
+15. Explain how the Room 116 folding machine works using external sources (consent on; separate approved anchor)
+16. Why is alignment important? (same folding topic; consent on; separate general explanation)
+17. Compare PLA and PETG for 3D printing (consent on; do not infer unit compatibility)
+18. Explain Gaussian splatting (consent on; research citation)
+19. Explain additive manufacturing (consent on; research citation)
 
-Ten local questions plus four searches reserve at most **$4.3716 / 24 attempts**.
+Ten local, four official and five technical turns reserve at most **$7.9153 /
+34 attempts**. Six additional local burst questions add at most $1.15248 /
+12 attempts: **$9.06778 / 46 attempts** together. Pace individual questions across
+minute windows so shared-IP throttling is distinguishable from provider failure.
 Real security gates run first in verification-only mode with **zero** provider
 calls. Restrict acceptance to these questions initially; stop on a critical failure,
 provider errors, unexpected model/fallback, misleading citations or usage mismatch.
 If comparison with actual mini answers is needed, authorize a separate controlled
 profile/test window; this preparation never calls either real model automatically.
-The 64-case sheet is available for broader review, not authorization to run 128 paid
+The 72-case sheet is available for broader review, not authorization to run 144 paid
 requests. Acceptance remains part of the same $90 ledger and cannot be refunded/reset.
 
 Open the actual official cited pages at test time. The current
@@ -227,6 +245,10 @@ Open the actual official cited pages at test time. The current
 lists January 19, 2027 for spring start with school exceptions; the
 [ISE homepage](https://ise.rutgers.edu/) is an independent reference. These review
 notes are not new approved facts, and must not be substituted for missing citations.
+For technical answers, open each actual cited manufacturer/government/research
+page and check the explanation and unknown-unit qualifications. External evidence
+must not be labeled locally approved. The extra verifier cannot prove correctness;
+a source failure must not fall back to model memory.
 
 Known retrieval gaps: broad "What can I see in Room 116?" and "Did Dr. Elsayed build
 this folding machine?" currently return safe unsupported. Specific project/advising
@@ -251,6 +273,8 @@ runtime is constructed per request. Leases are per provider dispatch, not per
 whole chat. Timeouts/close cancel client work but cannot undo already billed calls.
 There are no invisible retries. The 45-second browser timeout accommodates two
 15-second local stages plus up to five seconds Siteverify and network overhead.
+Technical answers also include a bounded five-second parallel evidence-fetch stage;
+the 45-second client bound has less spare time and needs real latency acceptance.
 If real latency violates acceptance, tune with new budget/lease tests before release.
 
 Turnstile verifies hostname/action/time server-side; durable six-minute proof-hash
@@ -301,13 +325,15 @@ CI installs. No claim of a fresh `npm ci` in this worktree is made.
 
 ## Verification commands
 
-Recorded local results: 1,074/1,074 full tests; 55/55 Room 116 checks; 128/128
+Recorded local results: 1,094/1,094 full tests; 55/55 Room 116 checks; 144/144
 expo comparisons; 52/52 released and 64/64 draft gates; default and future-enabled
 Pages builds; native public rejection, verification-only, six-question expo burst
 and restart checks; original native search checks; mocked Chrome tour/disabled/touch
-flows; bundle dependency audit; and all three proposed Worker dry-runs pass.
+flows plus technical mixed-answer rendering; bundle dependency audit; and all
+three proposed Worker dry-runs pass. The three-source unpaid HTTP probe has two
+readable sources and one unreadable Prusa page; see the source-policy risks.
 The verification/live/off bundles share SHA-256
-`8df6c2e175fec2276262706000b77ff12c78ec6b6eff4936f53cc0a68e3b51e2`.
+`414400dc697a21b46da20697c6265e49831d50c0a5d06187f53e5a126e5ada83`.
 It is a local candidate hash, **not** the currently deployed disabled Worker hash.
 Read-only production reinspection confirms the original $1/$2/20, mini model,
 both paid flags 0, original namespace and 116 facts. No real model, live widget
@@ -329,6 +355,9 @@ node dev/check-guide-public-security.js --expo
 node dev/check-guide-workerd.js --released
 node dev/check-guide-native-workerd.js
 node dev/check-guide-native-workerd.js --second
+node dev/check-guide-technical-workerd.js
+node dev/check-guide-technical-sources.js --public-http
+node dev/check-guide-public-browser.js --technical
 node dev/check-guide-public-browser.js --disabled
 node dev/check-guide-public-browser.js --tour
 node dev/check-guide-public-browser.js --offline-touch

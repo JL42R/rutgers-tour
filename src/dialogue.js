@@ -279,7 +279,7 @@ export class Dialogue {
       searchConsent = document.createElement('input');
       searchConsent.type = 'checkbox';
       searchConsent.checked = false;
-      const wording = 'Allow live Rutgers web search for this question. Your question will be sent to the AI provider.';
+      const wording = 'Allow live web research for this question: official Rutgers sources or trusted engineering references. Your question will be sent to the AI provider.';
       searchConsent.setAttribute('aria-label', wording);
       const consentText = document.createElement('span');
       consentText.textContent = wording;

@@ -2,7 +2,8 @@
 
 Updated 2026-11-29. Readiness target: December 2, 2026; the expo itself is one day.
 The actual expo date has not been specified. This supersedes the earlier two-day
-$1/day, $2-lifetime development pilot. See [the detailed review](GUIDE_EXPO_REVIEW.md).
+$1/day, $2-lifetime development pilot. See [the detailed review](GUIDE_EXPO_REVIEW.md)
+and [source-aware technical research](GUIDE_SOURCE_AWARE_RESEARCH.md).
 
 **Review only: no push, deployment, activation, secret change, ledger reset or
 spending increase has occurred.** All checked-in deployment settings and the
@@ -22,13 +23,17 @@ explicitly selected policy and generated local proposal files.
   150 attempts would cover only 75 two-call questions before any searches/testing.
 - Provisional quality-first profile: `gpt-5.4-2026-03-05` for approved local
   generation and grounding verification, `gpt-5.4-mini-2026-03-17` for one-call
-  official Rutgers lookups. Keep local evidence first, opt-in search, approved
+  official Rutgers and reviewed engineering lookups. Full-model technical evidence
+  verification is separate. Keep local evidence first, opt-in search, approved
   source references, web citations and canonical specialist directions.
 - Keep conservative search reservations: $0.612700 per search. Full-model local
   requests reserve $0.096040 each, up to $0.192080 for two-call answers.
   Example: 160 local questions + 40 searches = at most $55.2408 / 360 attempts.
-  These are reservations, not predicted invoices. Actual token costs should be
-  measured during acceptance. All-search traffic exhausts $90 after 146 searches;
+  If all 40 searches are technical, added checks raise this to $59.0824 /
+  400 attempts; each technical turn reserves $0.708740. These are reservations,
+  not predicted invoices. Actual token costs should be
+  measured during acceptance. All-official-lookup traffic allows 146 searches;
+  all-technical traffic allows at most 126 turns before prior usage/testing;
   no finite budget guarantees arbitrary traffic or unlimited follow-ups.
 
 The model choice is conditional on real account access, payload acceptance, latency
@@ -76,7 +81,8 @@ future commands, not actions performed during preparation.
    node dev/prepare-guide-activation.js --inspect-off
    node dev/inspect-guide-widget.js
    node dev/prepare-guide-expo.js --prepare-proposal
-   node worker/node_modules/wrangler/bin/wrangler.js deploy --dry-run --config worker/tmp/guide-expo-verification.jsonc --outdir ../../tmp/guide-expo-worker
+   $guideReviewOut = Join-Path (Get-Location) 'tmp/guide-expo-worker'
+   node worker/node_modules/wrangler/bin/wrangler.js deploy --dry-run --config worker/tmp/guide-expo-verification.jsonc --outdir $guideReviewOut
    node dev/prepare-guide-expo.js --seal-bundle
    ```
 
@@ -85,6 +91,9 @@ future commands, not actions performed during preparation.
    contains the proposed $90/$90/600 settings and two pinned models. `verification`
    keeps the current development budgets and both paid flags 0. The manifest is a
    local review seal, not approval. If source changes, regenerate and dry-run again.
+   The seal includes shared Guide policy/citation source, excluding only the
+   separately reviewed frontend activation-config edit. Use an absolute output
+   path: Wrangler's relative `outdir` resolution depends on the generated config.
 
 3. After authorization to publish the frontend request UI, leave the Worker disabled:
 
@@ -142,7 +151,11 @@ future commands, not actions performed during preparation.
    links, naturalness, follow-ups, provider outcomes, actual billed tokens, reserved
    dollars and measured browser latency. An approved fallback answer alone does
    not prove a live model succeeded. Stop on a critical error or unexpected usage.
-   Test a six-question burst and shared-campus-IP behavior before leaving it live.
+   Include folding/alignment, PLA/PETG, Gaussian splatting and additive manufacturing
+   with opened citations and mixed follow-ups. Confirm calendar lookups stay
+   Rutgers-only. Source/semantic failure must show unavailable rather than guessed
+   unit features. Test a six-question burst and shared-campus-IP behavior before
+   leaving it live.
    Recheck all five tour acceptance checks, a real phone and NVDA announcements.
 
 7. **Keep AI enabled for the one-day expo only after successful acceptance and

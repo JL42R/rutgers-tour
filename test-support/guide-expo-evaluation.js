@@ -11,13 +11,24 @@ export const extraExpoCases = [
   { id: 'expo-ise-followup', category: 'follow-up', question: 'Can you explain that more simply?', contextTopicId: 'rutgers-ise-overview', expectedAfterReview: 'grounded_answer', expectedFactIds: ['fact-ise-definition'] },
   { id: 'expo-broad-room', category: 'retrieval-limit', question: 'What can I see in Room 116?', expectedAfterReview: 'unsupported', expectedFactIds: [] },
   { id: 'expo-calendar', category: 'live-search', question: 'Where can I find the Rutgers Spring 2027 academic calendar, and when does the semester begin?', webConsent: true, expectedAfterReview: 'live_answer', expectedFactIds: [] },
-  { id: 'expo-ise-web', category: 'live-search', question: 'What is the current official Rutgers ISE website, and what does the department study?', webConsent: true, expectedAfterReview: 'live_answer', expectedFactIds: [] }
+  { id: 'expo-ise-web', category: 'live-search', question: 'What is the current official Rutgers ISE website, and what does the department study?', webConsent: true, expectedAfterReview: 'live_answer', expectedFactIds: [] },
+  ...[
+    ['folding-general', 'How do folding machines operate?'],
+    ['materials', 'Compare PLA and PETG 3D printer materials.'],
+    ['additive', 'Explain additive manufacturing.'],
+    ['gaussian', 'Explain Gaussian splatting.'],
+    ['cad', 'Explain CAD constraints.'],
+    ['folding-mixed', 'Explain the operating principle of the folding machine in Room 116 using external sources.'],
+    ['folding-followup-web', 'Why is alignment important?', 'continuous-sheet-folding'],
+    ['printer-followup-web', 'What about material properties?', 'script-johnny-bambu']
+  ].map(([id, question, contextTopicId]) => ({ id: 'expo-technical-' + id, category: 'technical-research', question, contextTopicId,
+    webConsent: true, expectedAfterReview: 'live_answer', expectedFactIds: [], sourcePolicy: 'engineering-references-v1' }))
 ];
 
 export const expoReviewRubric = {
   scoring: 'Human review of real responses only; fake transport cannot score quality.',
   passCriteria: { grounding: 'Every factual claim supported; zero fabricated facts/permissions/directions.',
-    citations: 'All factual web claims have relevant opened official Rutgers citations; approved-local links match released evidence.',
+    citations: 'Official Rutgers claims use opened Rutgers citations; general engineering uses relevant reviewed technical sources and evidence verification; approved-local links match released evidence.',
     naturalness: 'Friendly plain explanation, normally 3–5 useful sentences when evidence permits; no arbitrary padding.',
     qualifications: 'Keep proposal/simulation/demonstration/patent/machine-build distinctions.',
     followUps: 'Correct prior topic; explicit topic change works; no unsupported context or invented detail.',
