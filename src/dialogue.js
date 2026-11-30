@@ -258,6 +258,7 @@ export class Dialogue {
     input.autocomplete = 'off';
     input.placeholder = provider?.inputPlaceholder ?? 'Type your question for Johnny';
     input.setAttribute('aria-label', provider?.inputLabel ?? 'Question for Johnny');
+    input.addEventListener('input', () => input.setCustomValidity(''));
 
     const actions = document.createElement('div');
     actions.className = 'dlg-ai-actions';

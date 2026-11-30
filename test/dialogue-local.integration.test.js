@@ -815,6 +815,61 @@ test('Hosted hallway: search requires fresh per-question consent and renders cli
   assert.ok(s.dialogue.getFocusableControls().some(el => el.type === 'checkbox'));
 });
 
+for (const webConsent of [false, true]) {
+  test(`Hosted hallway: editing a rejected question allows one submission with research consent ${webConsent}`, async t => {
+    const { dialogue } = setup(t);
+    const requests = [];
+    let reply;
+    dialogue.registerQuestionProvider(guide.id, {
+      ...provider((question, options) => {
+        requests.push({ question, ...options });
+        return new Promise(resolve => { reply = resolve; });
+      }),
+      supportsWebSearch: true,
+      offerFromStart: true,
+      questionButtonLabel: 'Ask the CORE Guide',
+    });
+    await dialogue.start(guide);
+    dialogue.choicesEl.children[1].click();
+    const form = dialogue.choicesEl.firstElementChild;
+    const [input, actions, researchLabel] = form.children;
+    const ask = actions.firstElementChild;
+    const consent = researchLabel.firstElementChild;
+    assert.equal(input.required, true);
+    assert.equal(consent.checked, false);
+    consent.checked = webConsent;
+
+    // Exercise the shared submit handler used by both Enter and the Ask button.
+    for (const value of ['', '   ', ' \t ']) {
+      input.value = value;
+      input.emit('input');
+      assert.equal(input.validationMessage ?? '', '');
+      assert.equal(form.emit('submit').prevented, true);
+      assert.equal(input.validationMessage, 'Use 1–300 characters.');
+      assert.equal(input.reported, true);
+      assert.equal(consent.checked, webConsent);
+      assert.deepEqual(requests, []);
+    }
+
+    input.value = '  What can I visit?  ';
+    input.emit('input');
+    assert.equal(input.validationMessage, '');
+    assert.equal(dialogue.choicesEl.firstElementChild, form);
+    assert.equal(consent.checked, webConsent);
+    form.emit('submit');
+    form.emit('submit');
+    assert.equal(ask.disabled, true);
+    assert.equal(dialogue.aiSubmitting, true);
+    assert.equal(consent.checked, false);
+    assert.deepEqual(requests, [{ question: 'What can I visit?', webConsent }]);
+
+    reply({ response: 'Explore the tour.' });
+    await tick();
+    assert.equal(dialogue.textEl.textContent, 'Explore the tour.');
+    assert.equal(dialogue.aiSubmitting, false);
+  });
+}
+
 test('Hosted hallway: closing cancels pending work and rejects late content without completing a script', async t => {
   let resolve;
   const s = hostedSetup(t, { fetchImpl: () => new Promise(r => { resolve = r; }) });
