@@ -6,11 +6,13 @@ import { build } from 'esbuild';
 import { readGuideBaseline, prepareGuideActivation } from './guide-activation.js';
 import { fakeReleasedGuideFetch } from '../test-support/guide-production-fixtures.js';
 import { prepareGuideExpoProposal } from './guide-expo-proposal.js';
+import { prepareGuideProfessorProposal } from './guide-professor-proposal.js';
 
 // Native public Worker + real SQLite, with every outbound call handled locally.
 // No key access, Internet, deployed state or real Turnstile/OpenAI request.
 const mode = process.argv[2] ?? '--development';
-if (process.argv.length > 3 || !['--development', '--expo', '--verification'].includes(mode)) throw new Error('Use --expo or --verification, or no arguments.');
+if (process.argv.length > 3 || !['--development', '--expo', '--professor', '--verification'].includes(mode)) throw new Error('Use --expo, --professor or --verification, or no arguments.');
+const qualityProfile = ['--expo', '--professor'].includes(mode);
 const require = createRequire(new URL('../worker/package.json', import.meta.url));
 const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -18,8 +20,8 @@ const bundle = await build({ entryPoints: [root + '/worker/src/public-guide.js']
   format: 'esm', platform: 'browser', write: false });
 const statePath = root + '/tmp/guide-public-security-' + Date.now(); mkdirSync(statePath, { recursive: true });
 const { live: development } = prepareGuideActivation(readGuideBaseline());
-const proposal = prepareGuideExpoProposal(readGuideBaseline());
-const live = mode === '--expo' ? proposal.profiles.live : mode === '--verification' ? proposal.profiles.verification : development;
+const proposal = (mode === '--professor' ? prepareGuideProfessorProposal : prepareGuideExpoProposal)(readGuideBaseline());
+const live = qualityProfile ? proposal.profiles.live : mode === '--verification' ? proposal.profiles.verification : development;
 const calls = [], challengeCalls = [];
 const fakeProvider = fakeReleasedGuideFetch(calls);
 const create = () => new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'public-security-local',
@@ -56,6 +58,8 @@ try {
   if (mode === '--verification') {
     assert.equal((await (await ask('valid-verification-proof')).json()).error.code, 'guide_verification_only');
     assert.equal((await ask('valid-verification-proof')).status, 403); assert.equal(calls.length, 0);
+    const simultaneous = await Promise.all([ask('concurrent-verification-proof'), ask('concurrent-verification-proof')]);
+    assert.deepEqual(simultaneous.map(r => r.status).sort(), [403, 503]); assert.equal(calls.length, 0);
     await runtime.dispose(); runtime = create();
     assert.equal((await ask('valid-verification-proof')).status, 403); assert.equal(calls.length, 0);
     console.log(JSON.stringify({ passed: true, mode: 'native_verification_only_fake_upstream', replaySurvivesRestart: true, providerCalls: 0 }));
@@ -68,9 +72,9 @@ try {
   assert.equal((await accepted.find(r => r.status === 200).json()).status, 'answered');
   await runtime.dispose(); runtime = create();
   assert.equal((await ask('single-proof')).status, 403); assert.equal(calls.length, 1);
-  assert.equal((await (await ask('fresh-proof-after-restart')).json()).status, mode === '--expo' ? 'answered' : 'unavailable');
-  assert.equal(calls.length, mode === '--expo' ? 2 : 1);
-  if (mode === '--expo') {
+  assert.equal((await (await ask('fresh-proof-after-restart')).json()).status, qualityProfile ? 'answered' : 'unavailable');
+  assert.equal(calls.length, qualityProfile ? 2 : 1);
+  if (qualityProfile) {
     const burst = await Promise.all(Array.from({ length: 6 }, (_, i) => ask('expo-burst-' + i, 'What is industrial and systems engineering?')));
     for (const r of burst) assert.equal((await r.json()).response.outcome, 'answered');
     assert.equal(calls.filter(c => !c.tools?.length).length, 12);

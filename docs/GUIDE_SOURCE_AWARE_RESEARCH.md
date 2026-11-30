@@ -1,5 +1,7 @@
 # Source-aware engineering research preparation
 
+**November 30 update:** main includes this research and the frontend is published. Production remains verification-only, paid AI/search off. The same models, source policy and price bounds apply to the separate $9 professor and preserved $90 expo profiles. See [current gates and commands](GUIDE_PROFESSOR_DEMO.md).
+
 2026-11-29. Local preparation only: no public activation, paid call, push, budget
 change or knowledge approval. The 116 approved facts remain byte-for-byte intact.
 Follow [the ordered activation procedure](GUIDE_PUBLIC_ACTIVATION.md).

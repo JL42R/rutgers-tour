@@ -1,5 +1,7 @@
 # DECTA — Project Plan (September – November 2026)
 
+**November 30 event/funding update:** professor demonstration is **December 1, 2026 at 2:00 PM Eastern**; expo is **December 2**. Prepare the same quality-first AI with separately reviewed $9/$9/80 professor and $90/$90/600 expo profiles, preserving ledger history. Verify the approximately $5 top-up and the $100 expected December 1 after 5 PM before use. No paid activation, test, push or spending change is authorized by preparation. See [the runbook](GUIDE_PROFESSOR_DEMO.md). This supersedes unspecified expo dates below.
+
 **Expo scope update (user direction, November 29):** the expo is **one day**, with
 approximately 50–100 visitors plus follow-ups and $100 prepaid API funding. Prepare
 a $90 cumulative reservation cap with a $10 intended buffer; any required daily
