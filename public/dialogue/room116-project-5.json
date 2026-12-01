@@ -1,11 +1,422 @@
 {
   "npc": "room116-project-5",
-  "name": "Room 116 Project 5",
+  "name": "Yulin Li",
   "nodes": {
     "start": {
-      "text": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!",
-      "completion": false,
-      "completionOnClose": true
+      "text": "Hey! I'm Yulin Li. One of the projects I've worked on here at Rutgers is MEshape, the 3D scanning system you see here. Have you ever wondered how we turn a physical object into a digital model?",
+      "choices": [
+        {
+          "label": "That's really cool! How does it work?",
+          "next": "concept"
+        },
+        {
+          "label": "What is MEshape?",
+          "next": "overview"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "concept": {
+      "text": "The idea is to capture information about a physical object from different perspectives and use that information to reconstruct its shape digitally. You're essentially creating a digital version of something that already exists.",
+      "choices": [
+        {
+          "label": "How does the scanner capture that information?",
+          "next": "hardware"
+        },
+        {
+          "label": "Why would someone need a digital version?",
+          "next": "applications"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "overview": {
+      "text": "MEshape is a 3D scanning system that combines hardware and software to generate digital models of physical objects. It's a good example of how different areas of engineering can come together in one project.",
+      "choices": [
+        {
+          "label": "What technology does it use?",
+          "next": "hardware"
+        },
+        {
+          "label": "What inspired this type of project?",
+          "next": "inspiration"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "hardware": {
+      "text": "The system uses three Raspberry Pi computers, a wireless network, and a Python-based interface. These components need to work together throughout the scanning and model generation process.",
+      "choices": [
+        {
+          "label": "What is a Raspberry Pi?",
+          "next": "raspberry_pi"
+        },
+        {
+          "label": "What does the Python software do?",
+          "next": "software"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "applications": {
+      "text": "Imagine you have an existing part but don't have its original digital design. A 3D scanner could help you recreate its geometry without having to manually measure and model every individual feature.",
+      "choices": [
+        {
+          "label": "Could that be useful in manufacturing?",
+          "next": "manufacturing"
+        },
+        {
+          "label": "Could you 3D print the scanned object?",
+          "next": "printing"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "inspiration": {
+      "text": "Think about how much effort it would take to manually recreate a complex physical object in CAD. A scanning system offers another way to approach that problem by capturing information directly from the object.",
+      "choices": [
+        {
+          "label": "Does that make the process faster?",
+          "next": "efficiency"
+        },
+        {
+          "label": "What challenges come with scanning?",
+          "next": "challenges"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "raspberry_pi": {
+      "text": "A Raspberry Pi is essentially a small computer. It's particularly useful for engineering prototypes because it allows you to connect hardware, process information, and communicate with other devices without needing a full-sized computer for everything.",
+      "choices": [
+        {
+          "label": "Why does this system use multiple computers?",
+          "next": "coordination"
+        },
+        {
+          "label": "How do they communicate?",
+          "next": "communication"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "software": {
+      "text": "The software provides a graphical interface that guides the user through the scanning process. You can start a new scan, identify the object you're scanning, and generate its digital model.",
+      "choices": [
+        {
+          "label": "Why is the interface important?",
+          "next": "interface"
+        },
+        {
+          "label": "What happens when the model is generated?",
+          "next": "output"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "manufacturing": {
+      "text": "Definitely. In manufacturing, 3D scanning can support reverse engineering, product inspection, and design improvements. You could even compare a scanned part against its intended design to investigate dimensional differences.",
+      "choices": [
+        {
+          "label": "How would you know if the scan is accurate?",
+          "next": "accuracy"
+        },
+        {
+          "label": "How does that relate to ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "printing": {
+      "text": "Potentially! Once you have a usable digital model, you could prepare it for 3D printing. You may need to clean up or modify the model first, depending on its quality and the intended application.",
+      "choices": [
+        {
+          "label": "What affects the quality of the model?",
+          "next": "challenges"
+        },
+        {
+          "label": "Is this connected to the 3D Printing Room?",
+          "next": "printing_connection"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "efficiency": {
+      "text": "It can reduce some of the manual work involved in recreating an object. But you also have to consider scanning time, processing time, accuracy, and whether the final model meets your requirements.",
+      "choices": [
+        {
+          "label": "How could you evaluate its performance?",
+          "next": "accuracy"
+        },
+        {
+          "label": "How does that relate to industrial engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "challenges": {
+      "text": "One challenge with 3D scanning is that not every object is equally easy to capture. Complex shapes, reflective surfaces, and areas that are difficult to observe can affect how well a model is reconstructed.",
+      "choices": [
+        {
+          "label": "How could engineers improve the results?",
+          "next": "improvement"
+        },
+        {
+          "label": "How would you measure accuracy?",
+          "next": "accuracy"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "coordination": {
+      "text": "Using multiple computing devices allows different parts of a system to work together. The challenge is making sure information is collected, transferred, and processed consistently throughout the operation.",
+      "choices": [
+        {
+          "label": "What happens if one component fails?",
+          "next": "reliability"
+        },
+        {
+          "label": "How do the devices communicate?",
+          "next": "communication"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "communication": {
+      "text": "MEshape uses a wireless network to connect components of the scanning system. Communication between hardware and software is an important part of making an automated process function reliably.",
+      "choices": [
+        {
+          "label": "What happens if the connection is interrupted?",
+          "next": "reliability"
+        },
+        {
+          "label": "What does the user interact with?",
+          "next": "software"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "interface": {
+      "text": "You could have a very capable piece of technology, but if it's difficult to operate, people may not want to use it. A graphical interface helps make the scanning process more approachable.",
+      "choices": [
+        {
+          "label": "Is that an example of human factors?",
+          "next": "ise"
+        },
+        {
+          "label": "What does the final model look like?",
+          "next": "output"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "output": {
+      "text": "The result is a digital representation of the physical object. Depending on the quality of the scan, that model could be used for visualization, further design work, or other engineering applications.",
+      "choices": [
+        {
+          "label": "Could this be used for reverse engineering?",
+          "next": "applications"
+        },
+        {
+          "label": "Could it be used in a virtual environment?",
+          "next": "virtual_tour"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "accuracy": {
+      "text": "One way to evaluate a scanning system would be to compare measurements from the digital model with measurements of the actual object. You could also examine repeatability, processing time, and how consistently the system generates usable models.",
+      "choices": [
+        {
+          "label": "How could those results be improved?",
+          "next": "improvement"
+        },
+        {
+          "label": "Is that where engineering statistics comes in?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "Exactly. ISE is about improving entire systems. With a project like this, you're not just thinking about the scanner itself. You're also thinking about automation, data accuracy, processing time, reliability, and the experience of the person using it.",
+      "choices": [
+        {
+          "label": "What can students learn from building something like this?",
+          "next": "student_learning"
+        },
+        {
+          "label": "How could the system be improved?",
+          "next": "improvement"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "printing_connection": {
+      "text": "Absolutely! Scanning and printing can complement each other. One converts a physical object into a digital model, while the other takes a digital design and turns it into a physical object.",
+      "choices": [
+        {
+          "label": "Could scanning also be used for virtual environments?",
+          "next": "virtual_tour"
+        },
+        {
+          "label": "How could this help manufacturing?",
+          "next": "manufacturing"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "improvement": {
+      "text": "Engineers could investigate factors such as scanning conditions, hardware coordination, and model processing. The important thing is to test changes and measure whether they actually improve the final result.",
+      "choices": [
+        {
+          "label": "How would you measure those improvements?",
+          "next": "accuracy"
+        },
+        {
+          "label": "What can students learn from this project?",
+          "next": "student_learning"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "reliability": {
+      "text": "An interruption in one part of the system could affect the entire scanning process. That's why integration and reliability are just as important as the performance of each individual component.",
+      "choices": [
+        {
+          "label": "How does that connect to ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "How could you improve the system?",
+          "next": "improvement"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "virtual_tour": {
+      "text": "Yes! Digital models can be incorporated into virtual environments. In fact, the virtual tour you're exploring uses a different 3D reconstruction technique called Gaussian Splatting to recreate real spaces digitally. Both approaches demonstrate the value of connecting physical and digital environments.",
+      "choices": [
+        {
+          "label": "That's really interesting. What can students learn from these projects?",
+          "next": "student_learning"
+        },
+        {
+          "label": "What other applications does 3D scanning have?",
+          "next": "manufacturing"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "student_learning": {
+      "text": "One of the most valuable things about projects like this is getting experience with hardware, programming, design, and problem-solving all at once. You learn how to take an idea and turn it into something that actually works.",
+      "choices": [
+        {
+          "label": "What advice would you give other engineering students?",
+          "next": "advice"
+        },
+        {
+          "label": "I'd like to revisit how the scanner works.",
+          "next": "hardware"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "advice": {
+      "text": "Don't be afraid to work on something outside your comfort zone. You don't need to know everything before starting a project. A lot of engineering is figuring things out, testing your ideas, and learning from what doesn't work.",
+      "choices": [
+        {
+          "label": "Thanks, Yulin! That's great advice.",
+          "next": "end"
+        },
+        {
+          "label": "Can we revisit the project?",
+          "next": "overview"
+        },
+        {
+          "label": "Thanks, Yulin! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "text": "No problem! Enjoy exploring the rest of Room 116. There are plenty of other interesting projects here to check out.",
+      "completion": true
+    },
+    "end": {
+      "text": "Of course! Hopefully this gives you some ideas for projects you might want to work on yourself. Enjoy the rest of the tour!",
+      "completion": true
     }
   }
 }

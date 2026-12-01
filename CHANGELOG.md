@@ -4,6 +4,10 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Room 116 MEshape guide
+- Added the approved Yulin Li scanner dialogue at P5, preserving the existing portrait, placement, radius, and tour functionality.
+
+
 ### Room 116 driving simulator guide
 - Added the approved Dr. Hoang Pham scripted dialogue at P4, retaining its portrait, position, radius, and existing tour behavior.
 

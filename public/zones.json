@@ -272,8 +272,9 @@
         },
         {
           "id": "room116-project-5",
-          "name": "Room 116 Project 5",
-          "trackerLabel": "Project 5",
+          "name": "Yulin Li",
+          "promptName": "Yulin Li",
+          "trackerLabel": "MEshape 3D Scanner",
           "markerLabel": "P5",
           "portrait": "./portraits/room116/yulin.jpeg",
           "markerImage": "./portraits/room116/yulin.jpeg",
