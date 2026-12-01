@@ -4,6 +4,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Tour feedback
+- Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
+
 ### Approved local overview and evidence-first research prepared locally
 - Confirmed verification-only production, started from `9088721`, then safely
   fast-forwarded teammate PR #97 at `a7c5ddb` without changing its files. Reproduced the

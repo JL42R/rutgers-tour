@@ -10,6 +10,7 @@ import { NPCManager } from './npc.js';
 import { Dialogue } from './dialogue.js';
 import { InteractionTracker } from './interaction-tracker.js';
 import { TourCompletion } from './tour-completion.js';
+import { TourFeedback } from './tour-feedback.js';
 import { RoomNavigation } from './room-navigation.js';
 import { npcGuidance } from './npc-guidance.js';
 import { room116ArrivalPosition } from './room116-arrival.js';
@@ -65,6 +66,10 @@ const tourCompletion = new TourCompletion({ tracker, controls, dialogue, roomNav
     setItem: (key, value) => window.localStorage.setItem(key, value),
     removeItem: key => window.localStorage.removeItem(key) } });
 let completionReady = false;
+const feedback = new TourFeedback({ controls, dialogue, roomNavigation, tourCompletion,
+  dialog: document.getElementById('tour-feedback'), openButton: document.getElementById('feedback-open'),
+  closeButton: document.getElementById('feedback-close'), frame: document.getElementById('feedback-frame'),
+  isSwitching: () => zoneSwitchInProgress || !completionReady });
 const npcs = new NPCManager(scene, dialogue, {
   talkButton: document.getElementById('touch-talk'),
   isCompleted: (npcId) => tracker.completedNpcIds.has(npcId),
@@ -271,8 +276,9 @@ renderer.setAnimationLoop(() => {
     }
   }
 
-  tourCompletion.update({ ready: completionReady, switching: zoneSwitchInProgress });
-  roomNavigation.update(camera.position, controls.yaw, zones.current?.id, zoneSwitchInProgress || tourCompletion.isOpen);
+  roomNavigation.update(camera.position, controls.yaw, zones.current?.id, zoneSwitchInProgress || tourCompletion.isOpen || feedback.isOpen);
+  feedback.update();
+  tourCompletion.update({ ready: completionReady, switching: zoneSwitchInProgress || feedback.isOpen });
   npcs.update(camera.position, controls.yaw, controls.pitch);
   room116Editor?.update?.();
   renderer.render(scene, camera);
