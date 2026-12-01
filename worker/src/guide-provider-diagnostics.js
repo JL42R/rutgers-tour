@@ -1,11 +1,15 @@
-const OPERATIONS = new Set(['generation', 'invocation', 'search', 'verification']);
+const OPERATIONS = new Set(['generation', 'invocation', 'search', 'verification', 'planning',
+  'research_plan', 'source_fetch', 'research_verification']);
 const CATEGORIES = new Set([
   'request_rejected', 'authentication_failed', 'access_denied', 'model_or_endpoint_not_found',
   'rate_or_quota_limited', 'upstream_error', 'http_error', 'credentials_unavailable',
   'network_error', 'local_limit', 'timeout', 'cancelled', 'invalid_json',
   'invalid_response', 'invalid_structured_output', 'incomplete_response',
   'model_refusal', 'empty_output', 'invalid_request', 'unknown_failure', 'durable_limit',
-  'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe'
+  'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe',
+  'plan_shape_invalid', 'plan_evidence_invalid', 'plan_local_invalid', 'plan_research_invalid',
+  'plan_outcome_invalid', 'policy_rejected', 'source_unavailable', 'evidence_rejected', 'search_evidence_unverified',
+  'output_limit_reached', 'content_filtered'
 ]);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
@@ -24,6 +28,20 @@ export function createProviderDiagnosticReporter(callback) {
     });
     try { callback(record); } catch { /* Diagnostics must not affect visitor behavior. */ }
   };
+}
+
+/** Public diagnostics contain only the same allowlisted enums and HTTP integer. */
+export function applyGuideDiagnosticHeaders(response, diagnostic) {
+  if (!diagnostic) return response;
+  createProviderDiagnosticReporter(record => {
+    const stages = { planning: 'question_planner', research_plan: 'research_plan', search: 'web_search',
+      source_fetch: 'source_fetch', research_verification: 'research_verification',
+      generation: 'local_generation', invocation: 'local_generation', verification: 'local_verification' };
+    response.headers.set('X-Guide-Failure-Stage', stages[record.operation]);
+    response.headers.set('X-Guide-Failure-Reason', record.category);
+    if (record.upstreamStatus !== null) response.headers.set('X-Guide-Upstream-Status', String(record.upstreamStatus));
+  })(diagnostic);
+  return response;
 }
 
 export function providerFailureCategory(error, upstreamStatus) {

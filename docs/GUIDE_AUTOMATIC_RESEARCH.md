@@ -1,5 +1,10 @@
 # Disclosed automatic research: professor release review
 
+**Planner incident follow-up:** [GUIDE_PLANNER_INCIDENT.md](GUIDE_PLANNER_INCIDENT.md)
+records the later one-call production failure, atomic evidence contract repair,
+safe diagnostics, current uncertainty and guarded backend-only rollout. This
+document's original seal hash is historical; regenerate/check seals for that fix.
+
 Prepared locally November 30, 2026 from `35642567851dcb9e91e1ff5d4a2d5e5958b7715d`.
 Professor demonstration: December 1, 2 PM Eastern. This review supersedes older
 checkbox, retrieval, reservation-count and latency assumptions in the professor,

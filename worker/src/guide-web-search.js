@@ -34,6 +34,7 @@ export function createGuideWebSearch(options) {
       if (decision !== 'search') return result(decision, decision === 'consent_required'
         ? 'Select live web search before sending a question.' : 'Use approved local information or clarify the question first.');
       let validationCategory = 'search_trace_invalid';
+      let validationOperation = 'search';
       try {
         const policy = plan?.policy ?? researchQuestionPolicy(question);
         const technical = policy === TECHNICAL_RESEARCH_POLICY;
@@ -85,6 +86,7 @@ export function createGuideWebSearch(options) {
         if (technical || plan?.automatic) {
           validationCategory = 'search_evidence_unverified';
           if (typeof options.verifyResearch !== 'function' || typeof options.sourceFetchImpl !== 'function') throw new Error();
+          validationOperation = 'source_fetch'; validationCategory = 'source_unavailable';
           const externalEvidence = await fetchResearchEvidence(unique, options.sourceFetchImpl, invocation?.signal, { allowPartial: !!plan?.automatic });
           if (externalEvidence.length < unique.length) {
             // Never keep claims on trust after dropping a failed citation. The
@@ -96,6 +98,7 @@ export function createGuideWebSearch(options) {
             finalCitations = unique.filter(c => readable.has(c.url)).map(c => ({ title: c.title, url: c.url, startIndex: 0, endIndex: answerText.length }));
             unique = uniqueGuideCitations(finalCitations, policy);
           }
+          validationOperation = 'research_verification'; validationCategory = 'evidence_rejected';
           if (!await options.verifyResearch({ question: plan?.originalQuestion ?? question, previousQuestion: plan?.previousQuestion ?? null,
             policy, answerText, approvedFacts: plan?.approvedFacts ?? [], externalEvidence, citations: finalCitations }, invocation)) throw new Error();
         }
@@ -104,7 +107,7 @@ export function createGuideWebSearch(options) {
           ...(plan?.automatic ? { researchVerification: 'retrieved-evidence-v1' } : {}),
           citations: Object.freeze(unique), retrievedAt: new Date().toISOString() });
       } catch (error) {
-        if (!(error instanceof OpenAIResponseClientError)) diagnose({ operation: 'search', category: validationCategory, upstreamStatus: 200 });
+        if (!(error instanceof OpenAIResponseClientError)) diagnose({ operation: validationOperation, category: validationCategory, upstreamStatus: 200 });
         return result('unavailable', 'Live information could not be verified. Please check authoritative sources or use the scripted guides.');
       }
     }

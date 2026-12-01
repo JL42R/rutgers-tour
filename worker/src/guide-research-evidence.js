@@ -75,7 +75,7 @@ export async function fetchResearchEvidence(citations, fetchImpl, signal, { allo
 
 /** Separate evidence check; external excerpts never enter approved knowledge. */
 export function createGuideResearchVerifier(options) {
-  const client = createOpenAIResponseClient(options);
+  const client = createOpenAIResponseClient({ ...options, diagnosticOperation: 'research_verification' });
   return async function verify({ question, answerText, approvedFacts, externalEvidence, citations, previousQuestion = null, policy = 'engineering-references-v1' }, invocation) {
     if (typeof answerText !== 'string' || answerText.length > 1600 || /[<>\u0000-\u0008\u007f]/.test(answerText)) return false;
     const evidenceIds = externalEvidence.map(e => e.id);

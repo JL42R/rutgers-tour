@@ -4,6 +4,23 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Research-planner contract repair and safe failure diagnostics prepared locally
+- Confirmed the latest paid upload matches the reviewed bundle and production is
+  rolled back to verification-only. Retained logs, Logpush and tail consumers were
+  disabled; the original failing provider status/output cannot be recovered.
+- Reproduced a schema-admissible research-topic/empty-facts decision causing a
+  one-call `503 guide_unavailable`. Replaced independent topic/fact fields on the
+  planner wire with nullable atomic approved evidence: catalog topic plus 1-4
+  same-topic facts, or null for external research. No question/synonym special case.
+- Added allowlisted failure-stage/reason/provider-status headers for planning,
+  research-policy rejection, search, source fetching and verification. Provider
+  HTTP/incomplete/JSON failures are distinct from completed-but-invalid plans.
+  No visitor text, raw provider response, secret or token enters diagnostics.
+- All 116 facts, current frontend/teammate code, models, security and event budgets
+  remain unchanged. Exact live cause remains unproven pending an authorized real
+  request; local fixtures and tests are not real semantic-quality acceptance.
+  See [GUIDE_PLANNER_INCIDENT.md](docs/GUIDE_PLANNER_INCIDENT.md).
+
 ### Compact CORE Guide privacy disclosure prepared locally
 - The automatic-research question form now leads with the question prompt and
   keeps its existing explanation inside a collapsed native "Privacy & AI information"

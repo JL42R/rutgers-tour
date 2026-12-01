@@ -32,6 +32,12 @@ export function fakeAutomaticGuideFetch(calls = [], sources = [], { planFor, ver
           : topicId ? { outcome: 'matched', topicId, factIds: [fact.id], answerText: fact.text, researchPolicy: null, researchQuestion: null }
             : { outcome: 'unsupported', topicId: null, factIds: [], answerText: null, researchPolicy: null, researchQuestion: null };
       }
+      // Tests may choose flat internal decisions; the actual provider wire shape
+      // represents absent approved evidence with one null, never a topic label.
+      if (!Object.hasOwn(plan, 'evidence')) {
+        const { topicId, factIds, ...decision } = plan;
+        plan = { ...decision, evidence: topicId === null && factIds?.length === 0 ? null : { topicId, factIds } };
+      }
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: JSON.stringify(plan) }] }] });
     }
     return technical(url, init);

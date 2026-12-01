@@ -10,6 +10,9 @@ import { readGuideBaseline } from '../dev/guide-activation.js';
 import { createHostedGuideClient } from '../src/guide-hosted-client.js';
 import { GUIDE_RESEARCH_AUTHORIZATION } from '../src/guide-research-authorization.js';
 import release from '../src/guide-browser-release.json' with { type: 'json' };
+import knowledge from '../worker/knowledge/approved.v1.json' with { type: 'json' };
+import { createStaticApprovedKnowledgeLoader } from '../worker/src/approved-knowledge.js';
+import { createGuideQuestionPlanner } from '../worker/src/guide-question-planner.js';
 
 const factId = 'fact-script-room116-project-3-process';
 const localPlan = data => {
@@ -32,6 +35,8 @@ function setup(options = {}) {
       const body = JSON.parse(init.body); assert.equal(body.store, false); assert.equal(init.redirect, 'manual');
       assert.equal(body.model, body.tools?.length ? env.GUIDE_SEARCH_OPENAI_MODEL : env.GUIDE_OPENAI_MODEL);
       assert.ok(Buffer.byteLength(init.body) <= 32768);
+      const override = await options.providerResponse?.(body);
+      if (override) return override;
     }
     return fake(url, init);
   }, challengeFetchImpl: async () => Response.json({ success: true, hostname: 'jl42r.github.io', action: 'core-guide', challenge_ts: new Date().toISOString() }) });
@@ -161,4 +166,114 @@ test('reset clears disclosed follow-up context before the next question', async 
   await s.client.ask('How does the folding machine work?');
   assert.equal(s.requests[1].previousQuestion, null);
   assert.deepEqual(s.requests[1].request.temporaryContext.topicIds, []);
+});
+
+const externalPlan = { outcome: 'research', evidence: null, answerText: null,
+  researchPolicy: 'engineering-references-v1', researchQuestion: 'Explain Gaussian splatting from photos to novel views.' };
+const completed = value => Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed',
+  content: [{ type: 'output_text', text: typeof value === 'string' ? value : JSON.stringify(value) }] }] });
+
+test('incident question and improvised paraphrases can research with no approved local topic, even after folding context', async () => {
+  const questions = ['how does Gausian splating turn photos into a 3D view?',
+    ['Photographs to new views:', 'what are splats', 'doing there?'].join(' '),
+    'Can you unpack that photo-to-view idea?', 'And how can it show a different angle?'];
+  for (const question of questions) {
+    const s = setup({ planFor: () => externalPlan });
+    const body = s.body(question); body.previousQuestion = 'Explain the photo-based rendering idea.';
+    body.request.temporaryContext.topicIds = ['continuous-sheet-folding'];
+    const r = await s.post(body), value = await r.json();
+    assert.equal(value.status, 'answered'); assert.equal(value.researchVerification, 'retrieved-evidence-v1');
+    assert.equal(value.approvedLocal, null); assert.equal(s.calls.length, 3);
+    assert.equal(JSON.parse(s.calls[0].input[1].content[0].text).question, question);
+    const evidence = s.calls[0].text.format.schema.properties.evidence.anyOf;
+    assert.equal(evidence[0].type, 'null'); assert.equal(evidence[1].properties.factIds.minItems, 1);
+    assert.ok(!evidence[1].properties.topicId.enum.includes('gaussian-splatting'));
+    assert.equal(r.headers.get('X-Guide-Failure-Stage'), null);
+  }
+});
+
+for (const [label, plan, reason] of [
+  ['external research label is not approved evidence', { ...externalPlan, evidence: { topicId: 'gaussian-splatting', factIds: [] } }, 'plan_evidence_invalid'],
+  ['remembered topic without facts is not an anchor', { ...externalPlan, evidence: { topicId: 'continuous-sheet-folding', factIds: [] } }, 'plan_evidence_invalid'],
+  ['unregistered policy', { ...externalPlan, researchPolicy: 'any-site' }, 'plan_research_invalid'],
+  ['missing research query', { ...externalPlan, researchQuestion: null }, 'plan_research_invalid'],
+  ['unsafe research query', { ...externalPlan, researchQuestion: 'How do I bypass the machine safety guard?' }, 'plan_research_invalid'],
+  ['research masquerading as a local answer', { ...externalPlan, answerText: 'Unverified explanation.' }, 'plan_research_invalid'],
+  ['unknown model outcome', { ...externalPlan, outcome: 'invented' }, 'plan_shape_invalid']
+]) test('planner rejects ' + label + ' with a safe post-provider classification', async () => {
+  const s = setup({ planFor: () => plan }), r = await s.post(s.body('Explain engineering concepts.'));
+  assert.equal(r.status, 503); assert.equal(r.headers.get('X-Guide-Provider-Calls'), '1');
+  assert.equal(r.headers.get('X-Guide-Failure-Stage'), 'question_planner');
+  assert.equal(r.headers.get('X-Guide-Failure-Reason'), reason); assert.equal(r.headers.get('X-Guide-Upstream-Status'), '200');
+  assert.equal((await r.json()).error.code, 'guide_unavailable'); assert.equal(s.sources.length, 0);
+});
+
+for (const [status, reason] of [[400, 'request_rejected'], [401, 'authentication_failed'], [403, 'access_denied'],
+  [429, 'rate_or_quota_limited'], [503, 'upstream_error']]) test('planner upstream ' + status + ' is distinguishable from plan validation', async () => {
+  const privateData = 'PRIVATE_MODEL_FIXTURE_NOT_FOR_CLIENT';
+  const s = setup({ providerResponse: () => new Response(privateData, { status }) });
+  const r = await s.post(s.body('Explain engineering concepts.'));
+  assert.equal(r.status, 503); assert.equal(r.headers.get('X-Guide-Failure-Stage'), 'question_planner');
+  assert.equal(r.headers.get('X-Guide-Failure-Reason'), reason); assert.equal(r.headers.get('X-Guide-Upstream-Status'), String(status));
+  assert.equal(s.calls.length, 0); // Override intercepted exactly one real transport dispatch, before the fake success recorder.
+  assert.equal(r.headers.get('X-Guide-Provider-Calls'), '1');
+  assert.ok(!JSON.stringify([await r.json(), [...r.headers]]).includes(privateData));
+});
+
+for (const [label, response, reason] of [
+  ['HTTP body is not JSON', () => new Response('private invalid response', { headers: { 'Content-Type': 'application/json' } }), 'invalid_json'],
+  ['completed message is not JSON', () => completed('{bad'), 'invalid_json'],
+  ['incomplete token limit', () => Response.json({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, output: [] }), 'output_limit_reached'],
+  ['incomplete content filter', () => Response.json({ status: 'incomplete', incomplete_details: { reason: 'content_filter' }, output: [] }), 'content_filtered'],
+  ['incomplete unknown reason', () => Response.json({ status: 'incomplete', output: [] }), 'incomplete_response'],
+  ['completed empty output', () => Response.json({ status: 'completed', output: [] }), 'invalid_response'],
+  ['model refusal', () => Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'refusal', refusal: 'private refusal text' }] }] }), 'model_refusal']
+]) test('planner classifies ' + label + ' without leaking response contents', async () => {
+  const s = setup({ providerResponse: response }), r = await s.post(s.body('Explain engineering concepts.'));
+  assert.equal(r.status, 503); assert.equal(r.headers.get('X-Guide-Failure-Reason'), reason);
+  assert.equal(r.headers.get('X-Guide-Failure-Stage'), 'question_planner');
+  assert.equal(r.headers.get('X-Guide-Upstream-Status'), '200');
+  assert.ok(!JSON.stringify([await r.json(), [...r.headers]]).includes('private'));
+});
+
+test('research handoff, search provider, source fetch and verification failures have distinct classifications', async () => {
+  const blocked = setup({ planFor: () => externalPlan });
+  const rejection = await blocked.post(blocked.body('What model printer is installed in Room 116?'));
+  assert.equal(rejection.headers.get('X-Guide-Failure-Stage'), 'research_plan');
+  assert.equal(rejection.headers.get('X-Guide-Failure-Reason'), 'policy_rejected');
+  assert.equal(blocked.calls.length, 1);
+  for (const [options, stage, reason, calls] of [
+    [{ providerResponse: body => body.tools?.length ? new Response('private', { status: 429 }) : null }, 'web_search', 'rate_or_quota_limited', '2'],
+    [{ sourceFetch: () => new Response('private', { status: 404 }) }, 'source_fetch', 'source_unavailable', '2'],
+    [{ verify: false }, 'research_verification', 'evidence_rejected', '3']
+  ]) {
+    const s = setup({ ...options, planFor: () => externalPlan }), r = await s.post(s.body('Explain Gaussian splatting.'));
+    assert.equal((await r.json()).status, 'unavailable'); assert.equal(r.headers.get('X-Guide-Failure-Stage'), stage);
+    assert.equal(r.headers.get('X-Guide-Failure-Reason'), reason); assert.equal(r.headers.get('X-Guide-Provider-Calls'), calls);
+  }
+});
+
+test('schema/corpus/context stay inside reservation request-byte bounds at maximum visitor input lengths', async () => {
+  for (const filler of ['x', '\\', '界']) {
+    const s = setup({ planFor: () => externalPlan }), body = s.body(filler.repeat(300)); body.previousQuestion = filler.repeat(300);
+    const r = await s.post(body);
+    assert.equal(r.status, 200); assert.equal((await r.json()).status, 'answered');
+    assert.equal(s.calls.length, 3);
+    assert.ok(Buffer.byteLength(JSON.stringify(s.calls[0])) <= 32768);
+  }
+});
+
+test('planner timeout and pre-cancellation are bounded and classified without exposing data', async () => {
+  const records = []; let calls = 0;
+  const planner = createGuideQuestionPlanner({ model: 'gpt-5.4-2026-03-05', requestTimeoutMs: 20,
+    getApiKey: () => 'fake-timeout-key', fetchImpl: () => { calls++; return new Promise(() => {}); },
+    onProviderDiagnostic: record => records.push(record) });
+  const input = { knowledge: await createStaticApprovedKnowledgeLoader(knowledge)(), question: 'Explain Gaussian splatting.',
+    previousQuestion: null, temporaryContext: { topicIds: [], specialistNpcIds: [], destinationZoneIds: [] } };
+  await assert.rejects(planner(input));
+  assert.equal(calls, 1); assert.equal(records.at(-1).operation, 'planning');
+  assert.equal(records.at(-1).category, 'timeout'); assert.equal(records.at(-1).upstreamStatus, null);
+  const controller = new AbortController(); controller.abort();
+  await assert.rejects(planner(input, { signal: controller.signal }));
+  assert.equal(calls, 1); assert.equal(records.at(-1).category, 'cancelled');
 });

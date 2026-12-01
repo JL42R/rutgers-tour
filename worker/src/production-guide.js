@@ -5,7 +5,7 @@ import { createGuideRuntime } from './guide-runtime.js';
 import { readBoundedBytes, readBoundedJson } from './http-bounds.js';
 import { SEARCH_MODEL } from './guide-search-profile.js';
 import { checkStagingSearchTest, matchesStagingSearchRequest, STAGING_GUIDE_HOST } from './guide-staging-test.js';
-import { GuideProviderTransportError } from './guide-provider-diagnostics.js';
+import { GuideProviderTransportError, applyGuideDiagnosticHeaders } from './guide-provider-diagnostics.js';
 import { PUBLIC_GUIDE_HOST, PUBLIC_CHALLENGE_HEADER, verifyGuideChallenge, guideChallengeHash } from './guide-public-access.js';
 import { guideDeploymentPolicy } from './guide-deployment-policy.js';
 import { validGuideSearchTool } from '../../src/guide-research-policy.js';
@@ -123,6 +123,7 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
       response.headers.set('X-Guide-Provider-Calls', String(providerCalls));
       response.headers.set('X-Guide-Local-Model', env.GUIDE_OPENAI_MODEL);
       response.headers.set('X-Guide-Elapsed-Ms', String(Math.round(performance.now() - requestStarted)));
+      applyGuideDiagnosticHeaders(response, providerDiagnostic);
       if (env.GUIDE_STAGING_TEST_MODE && providerDiagnostic) {
         return new Response(JSON.stringify({ ...await response.json(), diagnostic: providerDiagnostic }), { status: response.status, headers: response.headers });
       }

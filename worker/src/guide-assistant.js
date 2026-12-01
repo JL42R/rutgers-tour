@@ -13,6 +13,7 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
       ...(allowed ? { 'Access-Control-Allow-Origin': origin } : {}) };
     const reply = (value, status = 200) => new Response(JSON.stringify(value), { status, headers });
     const error = status => reply({ error: { code: 'invalid_request', message: 'Please ask a new question.' } }, status);
+    let failureStage = 'request_validation';
     if (!allowed) return error(403);
     if (request.method === 'OPTIONS') {
       if (request.headers.get('access-control-request-method') !== 'POST' ||
@@ -41,6 +42,7 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
           !knowledge.getSpecialist(specialist)?.topicIds.includes(topic)))) return error(400);
       const question = input.request.question;
       if (automatic) {
+        failureStage = 'question_planner';
         if (typeof planQuestion !== 'function') return error(503);
         const controller = new AbortController();
         const abort = () => controller.abort(); request.signal.addEventListener('abort', abort, { once: true });
@@ -50,13 +52,21 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
           const decision = await planQuestion({ knowledge, question, temporaryContext: context, previousQuestion: input.previousQuestion }, { signal: controller.signal });
           let result;
           if (decision.outcome === 'research') {
+            failureStage = 'research_plan';
             const plan = automaticResearchPlan(knowledge, { ...input.request, previousQuestion: input.previousQuestion }, decision);
+            if (plan.eligible) failureStage = 'web_search';
             result = searchPublicInformation && plan.eligible ? reply(await searchPublicInformation({
               question: decision.researchQuestion, consent: true, automaticPlan: plan,
               requestId: input.request.requestId, schemaVersion: input.request.schemaVersion, temporaryContext: context
             }, { signal: controller.signal })) : reply({ kind: 'live_web', status: 'unsupported',
               answerText: 'I cannot establish those details about the actual equipment. Please ask its scripted guide.', citations: [], retrievedAt: null });
+            if (!plan.eligible) {
+              result.headers.set('X-Guide-Failure-Stage', 'research_plan');
+              result.headers.set('X-Guide-Failure-Reason', 'policy_rejected');
+              result.headers.set('X-Guide-Upstream-Status', '200');
+            }
           } else if (decision.outcome === 'matched') {
+            failureStage = 'local_generation';
             const localRequest = new Request(new URL('/guide', request.url), { method: 'POST',
               headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(input.request), signal: controller.signal });
             const local = await handleRequest(localRequest, { ...decision, previousQuestion: input.previousQuestion });
@@ -104,7 +114,11 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
       }
       return result;
     } catch {
-      return reply({ error: { code: 'guide_unavailable', message: 'The Guide is unavailable. Please try again later.' } }, 503);
+      const response = reply({ error: { code: 'guide_unavailable', message: 'The Guide is unavailable. Please try again later.' } }, 503);
+      response.headers.set('X-Guide-Failure-Stage', failureStage);
+      response.headers.set('X-Guide-Failure-Reason', 'unexpected_failure');
+      if (failureStage === 'research_plan') response.headers.set('X-Guide-Upstream-Status', '200');
+      return response;
     }
   };
 }
