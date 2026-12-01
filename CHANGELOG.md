@@ -4,6 +4,10 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Tour feedback
+- Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
+
+
 ### Tour completion screen
 - Added an accessible completion modal based on existing required NPC progress, with saved acknowledgement and reset support.
 - Start and clean up a visible reduced-motion-aware confetti burst each time the modal opens.

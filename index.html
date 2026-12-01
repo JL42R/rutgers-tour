@@ -218,6 +218,20 @@
     #tour-completion-confetti .tour-confetti-piece { position: absolute; top: -18px; left: var(--x); width: 9px; height: 15px; background: var(--color); opacity: 0; animation: completion-confetti 2.5s ease-out both; }
     @keyframes completion-confetti { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift), 85vh, 0) rotate(720deg); } }
     @media (prefers-reduced-motion: reduce) { #tour-completion-confetti { display: none; } #tour-completion-confetti .tour-confetti-piece { animation: none; } }
+    #feedback-open { position: fixed; left: 16px; bottom: 64px; z-index: 3; }
+    #feedback-open:disabled { opacity: .5; cursor: default; }
+    #feedback-open:focus-visible, #feedback-close:focus-visible, #feedback-external:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    #tour-feedback { box-sizing: border-box; width: min(700px, calc(100vw - 24px)); height: min(820px, calc(100vh - 24px)); height: min(820px, calc(100dvh - 24px)); max-width: none; max-height: none; padding: 0; border: 1px solid var(--scarlet); border-radius: 12px; color: var(--text); background: #101014; overflow: hidden; }
+    #tour-feedback[open] { display: flex; flex-direction: column; }
+    #tour-feedback::backdrop { background: rgba(0,0,0,.75); }
+    #feedback-header { flex: none; padding: 14px 16px 10px; }
+    #feedback-header h2 { margin: 0 0 6px; font-size: 20px; }
+    #feedback-header p { margin: 0; line-height: 1.35; }
+    #feedback-close { float: right; margin-left: 12px; min-height: 44px; }
+    #feedback-external { display: inline-block; margin-top: 8px; color: #fff; }
+    #feedback-frame { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: white; }
+    @media (max-height: 480px) { #feedback-header { padding: 6px 12px; } #feedback-header p { font-size: 13px; } }
+    body[data-touch-navigation] #feedback-open { left: var(--touch-left); bottom: auto; top: calc(var(--touch-top) + 54px); min-height: 44px; }
     #room-selector {
       background: #101014; color: var(--text); border: 1px solid var(--scarlet);
       border-top-width: 3px; border-radius: 12px; padding: 24px;
@@ -356,6 +370,17 @@
   <div id="interact-prompt">Press <kbd>E</kbd> to talk to <span id="interact-prompt-name"></span></div>
   <div id="touch-joystick" aria-hidden="true"><span id="touch-thumb"></span></div>
   <button id="touch-talk" class="room-button" type="button" hidden>Talk</button>
+
+  <button id="feedback-open" class="room-button" type="button" aria-haspopup="dialog" disabled><span aria-hidden="true">&#9993;</span> Feedback</button>
+  <dialog id="tour-feedback" aria-labelledby="feedback-title" aria-describedby="feedback-description">
+    <div id="feedback-header">
+      <button id="feedback-close" class="room-button" type="button">Close</button>
+      <h2 id="feedback-title">Share Your Feedback</h2>
+      <p id="feedback-description">Help us improve the Rutgers ISE Virtual Tour by sharing your experience, suggestions, or any issues you encountered.</p>
+      <a id="feedback-external" href="https://docs.google.com/forms/d/e/1FAIpQLSe4VgsnIxhG7Z7ryhdo3Dw5nEzUp1sderpEH_vIFgWrW-bKUw/viewform" target="_blank" rel="noopener noreferrer">Open form in a new tab</a>
+    </div>
+    <iframe id="feedback-frame" title="Rutgers ISE Virtual Tour feedback form" loading="lazy">Loading...</iframe>
+  </dialog>
 
   <dialog id="tour-completion" aria-labelledby="tour-completion-title" aria-describedby="tour-completion-description">
     <div id="tour-completion-confetti" aria-hidden="true"></div>
