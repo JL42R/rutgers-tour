@@ -20,9 +20,15 @@ const reviewedPrivacyStyles = (path, before, after) => path === 'index.html' &&
 // Exact test-only correction; runtime/assets and completion checks stay fixed.
 const reviewedNpcBaselineTest = (path, before, after) => path === 'test/npc-discoverability.test.js' &&
   before === '285de282f4d6837eb61586465e41186e8135f30b' && after === 'dfb2307d0c9c7bd5a61afef92524d911c0721396';
+// Exact PR #97 test-harness adapters only: retain faculty assertions and provide
+// inert completion UI dependencies to the existing production-frame door tests.
+const reviewedPr97TestAdapter = (path, before, after) =>
+  (path === 'test/npc-discoverability.test.js' && before === '19b28387f0ad993153a0f57e250852c0e84fcd5f' && after === '5c366d0024a62e18f0a05f772a49e160545da91e') ||
+  (path === 'tests/door-facing-transitions.test.js' && before === '7c5b6c1765921beb7ea927c2cf2d26d02ff840f7' && after === '8d8141e56b13ae7b147dee70c8556dabfc02a94f');
 for (const [path, sha] of main) if (preserve(path) && integrated.get(path) !== sha &&
     !reviewedPrivacyStyles(path, sha, integrated.get(path)) &&
-    !reviewedNpcBaselineTest(path, sha, integrated.get(path))) mismatches.push({ category: 'teammate_preservation', path });
+    !reviewedNpcBaselineTest(path, sha, integrated.get(path)) &&
+    !reviewedPr97TestAdapter(path, sha, integrated.get(path))) mismatches.push({ category: 'teammate_preservation', path });
 const expectedAiDifferences = new Set(['src/guide-hosted-config.js', 'test/guide-knowledge-release.test.js', 'test/guide-hallway-local.test.js',
   'test/dialogue-local.integration.test.js', 'src/guide-hosted-client.js', 'src/guide-hallway-hosted.js', 'test/guide-hosted-client.test.js',
   // Reviewed inactive expo support. Facts, profiles, defaults and deployment files stay fixed.

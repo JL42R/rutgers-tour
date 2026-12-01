@@ -5,6 +5,20 @@ This document records the final stack decisions and architecture for the project
 
 ---
 
+## Approved local overview and evidence-first research preparation — 2026-12-01
+
+The owner's local/research reliability audit requests bounded multi-topic
+grounding and evaluation of evidence-first answers. The prepared local path
+retains two full-model calls, up to four approved facts across three relevant
+topics and independent subset-aware verification. Automatic research uses the
+pinned full planner, mini source search, bounded page retrieval, a full-model
+excerpt-grounded draft and a separate full-model verifier: four provider calls.
+This replaces search-prose-as-final-answer in the automatic path. Legacy optional
+research remains supported. No extra retry, knowledge mutation, model substitution,
+budget/rate increase, ledger reset or deployment is authorized. Current-stop
+display remains a UI hint, not trusted backend location. See
+[GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](docs/GUIDE_LOCAL_AND_EVIDENCE_FIRST.md).
+
 ## Disclosed automatic research authorization — 2026-11-30
 
 The owner explicitly requested a model-directed question flow and replacement of

@@ -8,6 +8,7 @@ import { createGuideAssistantHandler } from './guide-assistant.js';
 import { createProviderDiagnosticReporter, GuideProviderTransportError } from './guide-provider-diagnostics.js';
 import { guideResearchPlan } from './guide-research-plan.js';
 import { createGuideResearchVerifier } from './guide-research-evidence.js';
+import { createGuideResearchWriter } from './guide-research-writer.js';
 import { createGuideSemanticResolver } from './guide-semantic-resolution.js';
 import { createGuideQuestionPlanner } from './guide-question-planner.js';
 
@@ -164,6 +165,7 @@ export function createGuideRuntime(options = {}) {
     sourceFetchImpl: options.sourceFetchImpl ?? options.fetchImpl, verifyResearch: createGuideResearchVerifier(providerOptions) }) : null;
   const automaticSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, requestTimeoutMs: Math.min(10000, requestTimeoutMs), model: options.searchModel ?? options.model,
     sourceFetchImpl: options.sourceFetchImpl ?? options.fetchImpl,
+    writeResearch: createGuideResearchWriter(providerOptions),
     verifyResearch: createGuideResearchVerifier({ ...providerOptions, requestTimeoutMs: Math.min(10000, requestTimeoutMs) }) }) : null;
   const searchPublicInformation = webSearch ? async (input, invocation = {}) => {
     if (input?.automaticPlan) return automaticSearch.search({ question: input.question, consent: input.consent,
