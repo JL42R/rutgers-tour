@@ -9,6 +9,30 @@ no teammate branch was modified. New welcome/directional changes supplement PR #
 This review authorizes local repair/testing/commit only. No push, deployment,
 paid model call, spending-limit change or production ledger mutation occurred.
 
+Publication preflight subsequently found PR #96 merged at
+`bdab4156bf7572be55834d3bb0846323f0ebf6d8`. The expected-main guard stopped the
+authorized push of `0368296` before publication. A local merge now preserves
+PR #96's Room 116 completion tracking alongside the reviewed repair. Research
+Worker code is unchanged from `0368296`; all teammate dialogue/UI files match
+new main exactly. Only CHANGELOG.md conflicted; both entries were preserved.
+The new local integration SHA needs review before publication. Use the updated
+expected-main guard below, never force the older commit over PR #96.
+
+The first integrated run found one pre-existing PR #96 test regression: it
+compared the correctly asserted Reagan faculty presentation with a historical
+CORE Guide snapshot. The correction retains all faculty assertions, normalizes
+only the approved presentation fields before comparing historical geometry,
+and preserves all PR #96 completion tests. No product code is changed by this
+correction. The audit permits only the exact before/after blobs
+285de282f4d6837eb61586465e41186e8135f30b ->
+dfb2307d0c9c7bd5a61afef92524d911c0721396 for that one test file.
+
+PR #96 integration validation: **1,228 tests passed**, including its completion
+tracking cases and the unchanged research regressions. Production build, isolated
+Chromium automatic flow and all four Worker dry-runs passed. Research Worker code
+is byte-identical to reviewed `0368296`. The only new non-documentation correction
+is the historical test expectation described above. No publication occurred.
+
 ## What the latest receipt proves
 
 Owner reports HTTP 200, research decision, three provider calls, upstream 200,
@@ -160,7 +184,7 @@ recorded locally; human real-model quality acceptance remains pending.
 Both professor and expo seals have code SHA-256
 `e423bc26812efc690b5e54f0e0e72a1f5bab52021be8480206be9fa3c65b9e60`
 and source SHA-256
-`73cc92cad49c07f74e39119b458c5aa852817b33cacc2e913f8c163fc73b3733`.
+`36935a21537e871563ff974c766aabaa4b8ab78d2467086ae1d2f6c70cea1c65`.
 The separate exact policies remain $9/$9/80 and $90/$90/600. Ignored local bundles
 and proposal files are required for guarded deployment; stale historical seals
 must never be substituted for these source-checked artifacts.
@@ -188,7 +212,7 @@ Set-Location C:\dev\rutgers-tour-ai-live\tmp\guide-launch-integration
 $guideReviewedRelease = Read-Host 'Exact separately reviewed local repair SHA'
 git fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'STOP: fetch failed' }
-if ((git rev-parse origin/main) -cne 'b7b93f0502a605b9b1b61d7be70fb12057de5b04') { throw 'STOP: review newer teammate updates' }
+if ((git rev-parse origin/main) -cne 'bdab4156bf7572be55834d3bb0846323f0ebf6d8') { throw 'STOP: review newer teammate updates' }
 if ((git rev-parse HEAD) -cne $guideReviewedRelease -or $guideReviewedRelease -notmatch '^[0-9a-f]{40}$') { throw 'STOP: wrong reviewed release' }
 if (git status --porcelain) { throw 'STOP: dirty worktree' }
 git merge-base --is-ancestor origin/main HEAD

@@ -114,7 +114,8 @@ test('printing markers preserve main configuration outside NPC labels and portra
   const withoutStudioNPCs = structuredClone(config);
   withoutStudioNPCs.zones.find(z => z.id === 'project-studio').npcs =
     baseline.zones.find(z => z.id === 'project-studio').npcs;
-  // The faculty display name and portrait change on the existing hallway NPC only.
+  // Assert the approved faculty presentation above, then compare unchanged
+  // geometry/navigation with this historical pre-faculty snapshot.
   const hallwayGuide = withoutStudioNPCs.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
   const baselineGuide = baseline.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
   assert.equal(hallwayGuide.name, 'Dr. Randy Reagan');

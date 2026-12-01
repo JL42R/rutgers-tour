@@ -4,6 +4,18 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Release integration preserves new teammate PR #96
+- The final publication fetch advanced main to `bdab415` after the reviewed
+  `0368296` release preflight. The expected-main guard stopped before any push.
+- Prepared a local merge preserving the reviewed research repair and all PR #96
+  Room 116 completion tracking changes. Only this changelog required conflict
+  resolution; both entries are retained. Publication of the new integration SHA
+  requires separate review. No paid activation, request or ledger change.
+- Corrected PR #96's stale hallway test comparison to its pre-faculty snapshot:
+  retain the current Reagan assertions, normalize only approved presentation
+  fields, then check the historical geometry. All completion assertions remain.
+  The preservation audit permits only this exact test before/after blob pair.
+
 ### Complete automatic research reliability audit and local repair
 - Confirmed production remains the known verification-only rollback. Started
   from `95664cb`, then fast-forwarded new teammate PR #95 at `b7b93f0`, preserving
@@ -21,6 +33,10 @@ Newest entry first. This records what changed and when — for schedule and gate
   fake verifier that accepts supported claims and rejects unsupported/misattributed
   claims, plus native SQLite acceptance/rejection checks. These do not prove
   real-model acceptance. See [GUIDE_RESEARCH_RELIABILITY.md](docs/GUIDE_RESEARCH_RELIABILITY.md).
+
+### Room 116 completion tracking
+- Counted the explicit exits in the two detailed project dialogues. The four one-node placeholder conversations now count only when their Close button is selected, not on immediate dismissal.
+- Preserved unavailable-NPC safeguards, Tour Progress persistence, guidance and universal CORE Guide access.
 
 ## 2026-11-30
 

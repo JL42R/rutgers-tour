@@ -248,11 +248,15 @@ export class Dialogue {
       addButton('Continue', () => this.showNode(node.next));
     } else {
       this.completionEligible = node.completion !== false;
+      const closeEnding = () => {
+        if (node.completionOnClose === true) this.completionEligible = true;
+        this.close();
+      };
       if (this.activeQuestionProvider) {
         addButton(`1. ${this.activeQuestionProvider.questionButtonLabel ?? 'Ask a development question'}`, () => this.showAIQuestionForm());
-        addButton('2. Close', () => this.close());
+        addButton('2. Close', closeEnding);
       } else {
-        addButton('Close', () => this.close());
+        addButton('Close', closeEnding);
       }
     }
     // Offer chat immediately on a normal Guide interaction, preserving the welcome
