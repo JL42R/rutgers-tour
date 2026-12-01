@@ -9,9 +9,11 @@ const CATEGORIES = new Set([
   'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe',
   'plan_shape_invalid', 'plan_evidence_invalid', 'plan_local_invalid', 'plan_research_invalid',
   'plan_outcome_invalid', 'policy_rejected', 'source_unavailable', 'evidence_rejected', 'search_evidence_unverified',
-  'output_limit_reached', 'content_filtered'
+  'output_limit_reached', 'content_filtered', 'answer_too_long', 'prohibited_content', 'equipment_attribution', 'invalid_characters', 'empty_answer'
 ]);
-const DETAILS = new Set(['answer_text', 'policy', 'query_type', 'query_empty', 'query_length', 'query_unsafe']);
+const DETAILS = new Set(['answer_text', 'policy', 'query_type', 'query_empty', 'query_length', 'query_unsafe',
+  'raw_length', 'visible_length', 'control_character', 'html_markup', 'formatting', 'prompt_injection',
+  'credentials', 'unreviewed_approval', 'unit_reference', 'unsafe_instructions', 'directions']);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
 export function createProviderDiagnosticReporter(callback) {

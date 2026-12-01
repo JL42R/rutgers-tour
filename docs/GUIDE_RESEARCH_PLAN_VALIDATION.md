@@ -1,5 +1,10 @@
 # Confirmed research-plan validation failure: local repair
 
+For the subsequent confirmed **web_search / search_output_unsafe** incident,
+the current repair and guarded release procedure are in
+[GUIDE_SEARCH_OUTPUT_VALIDATION.md](GUIDE_SEARCH_OUTPUT_VALIDATION.md).
+This document records the earlier planner incident; its seals are historical.
+
 November 30, 2026. Professor demonstration December 1, 2 PM Eastern.
 Integrated main `672f8eab83cd50a1902321427c031964d165e4e0` by fast-forward from
 `c1031ae`; no merge conflict, overwrite, teammate-branch edit or PR. This repair

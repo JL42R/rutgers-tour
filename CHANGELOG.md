@@ -4,6 +4,24 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Search-output validation repair prepared locally
+- Independently confirmed the known verification-only rollback at 100% traffic,
+  paid AI/search off. No deployment, paid call or ledger change was performed.
+- Reproduced legitimate engineering prose rejected by the old grouped filter:
+  coordinate-system labels, machine-learning training terminology, background
+  processing, conceptual algorithm steps and mathematical comparisons. The
+  exact historical provider output remains unavailable; its individual failing
+  condition is not proven.
+- Separate generated-answer checks from visitor operating-intent checks. Keep
+  explicit injection, unsafe equipment instructions, unit attribution, approved
+  domains and citation validation. Add safe condition-specific diagnostics.
+- Bound displayed prose to the same 1,600 characters after citation-presentation
+  cleanup, never truncation. Validate annotations against original text; send
+  original and displayed text to the independent evidence verifier. No extra
+  provider call, larger token allowance or budget change. Preserve all PR #94
+  frontend/assets, all 116 facts and both event policies.
+  See [GUIDE_SEARCH_OUTPUT_VALIDATION.md](docs/GUIDE_SEARCH_OUTPUT_VALIDATION.md).
+
 ### Outcome-specific research contract and PR #94 integration prepared locally
 - Fast-forwarded the integration branch to main `672f8ea`, preserving PR #94 in
   full: all-12-NPC Guide access, Randy A. Reagan guide/portrait, adaptive welcome,
