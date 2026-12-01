@@ -17,6 +17,7 @@ import browserRelease from '../src/guide-browser-release.json' with { type: 'jso
 import { NPCManager } from '../src/npc.js';
 import { InteractionTracker, TOUR_PROGRESS_STORAGE_KEY } from '../src/interaction-tracker.js';
 import { RoomNavigation } from '../src/room-navigation.js';
+import { TourCompletion, TOUR_COMPLETION_ACK_KEY } from '../src/tour-completion.js';
 import { npcGuidance } from '../src/npc-guidance.js';
 import { room116NpcApproaches } from '../test-support/room116-npc-approaches.js';
 import { installRoom116NPCEditor } from '../src/room116-npc-editor.js';
@@ -35,6 +36,28 @@ const lookAt = (point, position) => {
   const dx = position[0] - point.x, dz = position[2] - point.z;
   return [Math.atan2(-dx, -dz), Math.atan2(position[1] - (point.y ?? 1.65), Math.hypot(dx, dz))];
 };
+
+test('tour completion waits for the last dialogue, handles natural and explicit endings, and resets', async t => {
+  const { dialogue, doc, storage } = setup(t);
+  const config = { zones: [{ id: 'room', npcs: [{ id: 'one' }, { id: 'two' }, { id: 'future', availability: 'coming-soon' }] }] };
+  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  const dialog = doc.createElement('dialog'), button = doc.createElement('button'); dialog.open = false;
+  doc.body.appendChild(dialog); dialog.appendChild(button);
+  const controls = { enabled: true, keys: new Set(), unlock() {} }; const roomNavigation = { isOpen: false };
+  const screen = new TourCompletion({ tracker, controls, dialogue, roomNavigation, dialog, button, storage: window.localStorage });
+  dialogue.onComplete = id => tracker.complete(id); tracker.onReset = () => { dialogue.completedNpcIds.clear(); screen.reset(); };
+  const npc = { id: 'one', dialogueFile: '/completion-test' };
+  dialogue.cache.set(npc.dialogueFile, { nodes: { start: { text: 'Hello', choices: [{ label: 'Finish', next: 'done' }, { label: 'Keep exploring', next: 'bye' }] },
+    done: { text: 'Finished', completion: true }, bye: { text: 'Goodbye', completion: true } } });
+  await dialogue.start(npc); dialogue.choicesEl.children[0].click(); screen.update(); assert.equal(dialog.open, false);
+  dialogue.choicesEl.firstElementChild.click(); screen.update(); assert.equal(dialog.open, false); assert.equal(tracker.completedNpcIds.size, 1);
+  const second = { ...npc, id: 'two' }; await dialogue.start(second); dialogue.choicesEl.children[1].click();
+  screen.update(); assert.equal(dialog.open, false); dialogue.choicesEl.firstElementChild.click();
+  assert.equal(dialogue.isOpen, false); assert.equal(tracker.isComplete, true); screen.update(); assert.equal(dialog.open, true);
+  assert.equal(controls.enabled, false); button.click(); assert.equal(controls.enabled, true); assert.equal(storage.get(TOUR_COMPLETION_ACK_KEY), '1');
+  screen.update(); assert.equal(dialog.open, false); tracker.reset(); assert.equal(storage.has(TOUR_COMPLETION_ACK_KEY), false);
+  assert.equal(tracker.isComplete, false);
+});
 
 test('printing-room exit choices record progress once; premature closure does not', async t => {
   const { dialogue, doc, storage } = setup(t);

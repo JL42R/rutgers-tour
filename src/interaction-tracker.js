@@ -80,6 +80,10 @@ export class InteractionTracker {
     }
   }
 
+  get isComplete() {
+    return this.npcIds.size > 0 && [...this.npcIds].every(id => this.completedNpcIds.has(id));
+  }
+
   getNextUnfinishedNpcInZone(zoneId) {
     return firstUnfinishedNPCInZone(this.zones, zoneId, id => this.completedNpcIds.has(id));
   }
@@ -147,7 +151,7 @@ export class InteractionTracker {
       this.npcIds.has(npcId)
     ).length;
     const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-    const tourComplete = total > 0 && completed === total;
+    const tourComplete = this.isComplete;
 
     const summary = `${completed} of ${total} NPC conversations completed`;
     this.summaryEl.textContent = summary;

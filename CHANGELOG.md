@@ -4,6 +4,12 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Tour completion screen
+- Added an accessible completion modal based on existing required NPC progress, with saved acknowledgement and reset support.
+- Start and clean up a visible reduced-motion-aware confetti burst each time the modal opens.
+- Restored exploration after dismissal and cleared stale completed-NPC guidance.
+
+
 ### Release integration preserves new teammate PR #96
 - The final publication fetch advanced main to `bdab415` after the reviewed
   `0368296` release preflight. The expected-main guard stopped before any push.
