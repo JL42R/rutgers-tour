@@ -4,6 +4,10 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Room 116 collaborative robotics guide
+- Added the approved Dr. Farzad Yousefian dialogue at P6, preserving the existing portrait, placement, radius, and tour behavior.
+
+
 ### Room 116 MEshape guide
 - Added the approved Yulin Li scanner dialogue at P5, preserving the existing portrait, placement, radius, and tour functionality.
 

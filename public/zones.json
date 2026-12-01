@@ -285,8 +285,9 @@
         },
         {
           "id": "room116-project-6",
-          "name": "Room 116 Project 6",
-          "trackerLabel": "Project 6",
+          "name": "Dr. Farzad Yousefian",
+          "promptName": "Dr. Yousefian",
+          "trackerLabel": "Collaborative Robotics",
           "markerLabel": "P6",
           "portrait": "./portraits/room116/vishan.jpeg",
           "markerImage": "./portraits/room116/vishan.jpeg",

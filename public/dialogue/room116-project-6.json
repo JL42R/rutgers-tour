@@ -1,11 +1,439 @@
 {
   "npc": "room116-project-6",
-  "name": "Room 116 Project 6",
+  "name": "Dr. Farzad Yousefian",
   "nodes": {
     "start": {
-      "text": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!",
-      "completion": false,
-      "completionOnClose": true
+      "text": "Hello! I'm Dr. Farzad Yousefian, an Associate Professor in the Department of Industrial and Systems Engineering here at Rutgers. My research involves optimization, decision-making, and machine learning. Have you had a chance to look at these robotic arms?",
+      "choices": [
+        {
+          "label": "It's nice to meet you! What do the robots do?",
+          "next": "introduction"
+        },
+        {
+          "label": "What does optimization involve?",
+          "next": "optimization"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "introduction": {
+      "text": "Robotic arms are designed to perform controlled movements and automate different tasks. You will find similar systems in manufacturing facilities across many industries, from automotive production to electronics assembly.",
+      "choices": [
+        {
+          "label": "What kinds of tasks can they perform?",
+          "next": "applications"
+        },
+        {
+          "label": "What makes them different from other robots?",
+          "next": "collaboration"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "optimization": {
+      "text": "Optimization is about finding the best possible solution to a problem while considering the limitations of the system. For example, how would you organize a manufacturing process to produce more products without increasing its operating costs?",
+      "choices": [
+        {
+          "label": "Could robots help solve that problem?",
+          "next": "automation"
+        },
+        {
+          "label": "How do engineers find the best solution?",
+          "next": "objectives"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "applications": {
+      "text": "Depending on their design and the tools attached to them, robotic arms can move materials, assemble components, sort products, or perform repetitive operations that require precision.",
+      "choices": [
+        {
+          "label": "How does a robot know where to move?",
+          "next": "movement"
+        },
+        {
+          "label": "Why automate those tasks?",
+          "next": "benefits"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "collaboration": {
+      "text": "Unlike mobile robots, which primarily move through an environment, robotic arms manipulate objects within a working area. Collaborative robotics also explores how robots and people can work together within a shared process.",
+      "choices": [
+        {
+          "label": "Can people work safely alongside robots?",
+          "next": "safety"
+        },
+        {
+          "label": "How is that useful in manufacturing?",
+          "next": "workspace"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "automation": {
+      "text": "Certainly, but introducing a robot does not automatically improve a process. Before automating anything, we need to understand where the problems are and what we are actually trying to improve.",
+      "choices": [
+        {
+          "label": "Can you give me an example?",
+          "next": "bottleneck_example"
+        },
+        {
+          "label": "How would engineers measure improvement?",
+          "next": "metrics"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "objectives": {
+      "text": "We begin by defining an objective and identifying our constraints. In robotics, we might want to minimize the time required to complete a task while considering movement limitations, safety requirements, and energy consumption.",
+      "choices": [
+        {
+          "label": "How would you optimize a robot's movements?",
+          "next": "path"
+        },
+        {
+          "label": "What if there is more than one robot?",
+          "next": "coordination"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "movement": {
+      "text": "A robotic arm has joints that allow it to move in different directions. A control system coordinates those movements so the robot can reach a desired position or follow a specified path.",
+      "choices": [
+        {
+          "label": "How does it choose the best path?",
+          "next": "path"
+        },
+        {
+          "label": "How does it know if it reached the correct position?",
+          "next": "feedback"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "benefits": {
+      "text": "Automation can improve consistency and reduce the amount of repetitive work people perform. However, we also have to consider whether the investment is worthwhile and whether the robot can adapt when the process changes.",
+      "choices": [
+        {
+          "label": "Should every repetitive task be automated?",
+          "next": "human_role"
+        },
+        {
+          "label": "How would you determine whether it's worthwhile?",
+          "next": "metrics"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "safety": {
+      "text": "Collaborative robots are designed with features that can support human-robot interaction. But safety depends on the entire application, including the robot's speed, its tooling, the objects being handled, and the surrounding workspace.",
+      "choices": [
+        {
+          "label": "What role do humans have in an automated system?",
+          "next": "human_role"
+        },
+        {
+          "label": "How would engineers design that workspace?",
+          "next": "workspace"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "workspace": {
+      "text": "Imagine a production station where a robot handles repetitive material movements while a person performs inspections or more complex assembly tasks. The goal is to coordinate their work so neither is unnecessarily waiting for the other.",
+      "choices": [
+        {
+          "label": "How could engineers reduce that waiting time?",
+          "next": "bottleneck_example"
+        },
+        {
+          "label": "What happens when multiple robots work together?",
+          "next": "coordination"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck_example": {
+      "text": "Suppose a robot completes its operation in five seconds, but the next workstation needs twenty seconds. Would making the robot even faster necessarily increase the output of the entire production line?",
+      "choices": [
+        {
+          "label": "No, the next workstation would still limit production.",
+          "next": "bottleneck"
+        },
+        {
+          "label": "How could we improve the entire production line?",
+          "next": "bottleneck"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "metrics": {
+      "text": "We could measure cycle time, throughput, operating costs, quality, and equipment utilization. The important thing is to evaluate the performance of the entire process, not just how quickly one robot moves.",
+      "choices": [
+        {
+          "label": "How do those measurements relate to optimization?",
+          "next": "objectives"
+        },
+        {
+          "label": "What does this have to do with ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "path": {
+      "text": "There may be several possible paths between two positions. Engineers can evaluate those paths based on travel time, energy consumption, obstacles, and other constraints. The shortest path is not necessarily the best one.",
+      "choices": [
+        {
+          "label": "Could artificial intelligence help with that?",
+          "next": "machine_learning"
+        },
+        {
+          "label": "What if several robots need to move at once?",
+          "next": "coordination"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "coordination": {
+      "text": "When multiple robots operate within the same system, they need to coordinate their tasks and movements. Otherwise, they may interfere with one another or create unnecessary delays. This is where optimization across multiple systems becomes particularly interesting.",
+      "choices": [
+        {
+          "label": "How would you decide which robot performs each task?",
+          "next": "scheduling"
+        },
+        {
+          "label": "Is that connected to your research?",
+          "next": "research"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "feedback": {
+      "text": "Robotic systems can use feedback from sensors to monitor their position and adjust their movements. This helps improve consistency, but engineers still need to test whether the system performs as intended.",
+      "choices": [
+        {
+          "label": "How would engineers evaluate its performance?",
+          "next": "metrics"
+        },
+        {
+          "label": "Could machine learning improve its performance?",
+          "next": "machine_learning"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "human_role": {
+      "text": "Not necessarily. People are often better at tasks requiring judgment, flexibility, and adaptation. Robots can be particularly useful for repetitive, predictable operations. A well-designed system takes advantage of both.",
+      "choices": [
+        {
+          "label": "How would you divide the work between them?",
+          "next": "scheduling"
+        },
+        {
+          "label": "How does this connect to industrial engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck": {
+      "text": "Exactly. That slower workstation is a bottleneck. Improving an individual machine without considering the rest of the system may accomplish very little. Sometimes the best improvement is somewhere other than the machine you initially intended to optimize.",
+      "choices": [
+        {
+          "label": "Is that what industrial engineers do?",
+          "next": "ise"
+        },
+        {
+          "label": "How would you measure the improvement?",
+          "next": "metrics"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "machine_learning": {
+      "text": "Machine learning can help robotic systems recognize patterns, interpret sensor information, or adapt to changing conditions. However, engineers still need to define the objective and evaluate whether the resulting decisions are reliable and effective.",
+      "choices": [
+        {
+          "label": "How does machine learning relate to your research?",
+          "next": "research"
+        },
+        {
+          "label": "Could this help robots coordinate their tasks?",
+          "next": "scheduling"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "scheduling": {
+      "text": "We could consider how long each task takes, which robot is available, and what other operations depend on that task. Assigning tasks efficiently becomes a scheduling and resource allocation problem.",
+      "choices": [
+        {
+          "label": "How does that relate to ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "Is this something you research?",
+          "next": "research"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "Industrial and Systems Engineering brings together automation, optimization, manufacturing, and human decision-making. Our responsibility is not simply to make a robot work, but to determine how it can improve the system in which it operates.",
+      "choices": [
+        {
+          "label": "What can students learn from these projects?",
+          "next": "student_learning"
+        },
+        {
+          "label": "What does your own research focus on?",
+          "next": "research"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "research": {
+      "text": "My research includes distributed optimization, machine learning, and decision-making across multiple agents. These methods can help us understand how different components of a complex system can work together to achieve a common objective.",
+      "choices": [
+        {
+          "label": "Could those ideas be applied outside robotics?",
+          "next": "other_industries"
+        },
+        {
+          "label": "How can students explore these concepts?",
+          "next": "student_learning"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "student_learning": {
+      "text": "Projects like these give students opportunities to explore programming, automation, process design, and optimization. More importantly, they learn to recognize how decisions made in one part of a system can affect everything else.",
+      "choices": [
+        {
+          "label": "What's the most important thing to remember?",
+          "next": "takeaway"
+        },
+        {
+          "label": "Could we revisit how the robotic arms work?",
+          "next": "applications"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "other_industries": {
+      "text": "Absolutely. Similar optimization problems arise in transportation networks, supply chains, production facilities, and many other industries. The equipment may be different, but the mathematical principles can often be applied in similar ways.",
+      "choices": [
+        {
+          "label": "That's interesting! What's the biggest takeaway?",
+          "next": "takeaway"
+        },
+        {
+          "label": "Can we revisit how optimization works?",
+          "next": "objectives"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "takeaway": {
+      "text": "When you encounter an engineering problem, try not to focus exclusively on the individual component. Consider the entire system, define what you want to accomplish, and then determine how each component can contribute to that objective.",
+      "choices": [
+        {
+          "label": "Thank you, Professor!",
+          "next": "end"
+        },
+        {
+          "label": "I'd like to learn more about optimization.",
+          "next": "optimization"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "text": "Of course! As you explore the other projects, consider how optimization could be applied to each of them. You might find some interesting connections.",
+      "completion": true
+    },
+    "end": {
+      "text": "You're very welcome. I hope these projects encourage you to explore the many different applications of Industrial and Systems Engineering. Enjoy the rest of your tour!",
+      "completion": true
     }
   }
 }
