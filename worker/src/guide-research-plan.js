@@ -20,6 +20,31 @@ function approvedAnchor(knowledge, topicId, requestId, schemaVersion) {
   return response;
 }
 
+export function automaticResearchPlan(knowledge, input, decision) {
+  const question = input.question;
+  const lexical = knowledge.retrieve(question);
+  const topicId = decision.topicId;
+  let anchor = approvedAnchor(knowledge, topicId, input.requestId, input.schemaVersion);
+  if (!anchor && topicId && decision.factIds.length) {
+    const text = knowledge.createEvidenceBoundAnswer(decision.factIds);
+    if (text && text.length <= 800) anchor = { schemaVersion: input.schemaVersion, requestId: input.requestId,
+      outcome: 'answered', answerText: text, factReferences: knowledge.createFactReferences(decision.factIds), topicId,
+      specialistNpcId: null, destinationZoneId: null, canonicalDirections: null, knowledgeVersion: knowledge.knowledgeVersion,
+      error: null, ...(input.schemaVersion !== '1.0' ? { specialistName: null, destinationZoneName: null } : {}) };
+  }
+  const actualUnit = /\b(?:room\s*116|this (?:machine|printer|unit)|our (?:machine|printer|unit)|installed)\b/i.test(question);
+  const identity = /\b(?:manufacturer|serial|what model|which model|model number|voltage|power rating|build date|operating permission)\b/i.test(question);
+  const blocked = unsafeGuideResearchIntent(question) || unsafeGuideResearchIntent(decision.researchQuestion) ||
+    lexical.outcome === 'conflict' || /evidence_excluded|reviewed_ambiguous_terminology/.test(lexical.reason ?? '') ||
+    (actualUnit && (!anchor || identity)) || (/\broom\s*116\b/i.test(question) &&
+      !/^(?:continuous-sheet-folding|script-room116-project-2)$/.test(anchor?.topicId ?? ''));
+  const policy = researchQuestionPolicy(question) === RUTGERS_RESEARCH_POLICY ? RUTGERS_RESEARCH_POLICY : decision.researchPolicy;
+  return { policy, localOutcome: 'unsupported', eligible: !blocked, blocked, preferTechnical: true,
+    approvedLocal: policy === TECHNICAL_RESEARCH_POLICY ? anchor : null,
+    approvedFacts: anchor ? anchor.factReferences.map(f => ({ id: f.factId, text: knowledge.getFact(f.factId).content })) : [],
+    automatic: true, originalQuestion: question, previousQuestion: input.previousQuestion ?? null };
+}
+
 export function guideResearchPlan(knowledge, input) {
   const question = typeof input.question === 'string' ? input.question : '', retrieval = knowledge.retrieve(question);
   let localOutcome = retrieval?.outcome;

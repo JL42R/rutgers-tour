@@ -106,6 +106,10 @@
       border-color: var(--scarlet); outline: 2px solid #fff; outline-offset: 2px;
     }
     .dlg-ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dlg-ai-privacy { color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .dlg-ai-privacy summary { cursor: pointer; padding: 6px 0; }
+    .dlg-ai-privacy summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
+    .dlg-ai-privacy p { margin: 6px 0 0; }
     #dlg-narration:hover, #dlg-narration:focus-visible { background: var(--scarlet); }
     button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
@@ -268,7 +272,7 @@
       max-width: var(--touch-width);
     }
     body[data-touch-navigation] :is(.room-button, #room-options button, #room-explore,
-      #tour-progress button, #dialogue button, #dlg-ai-question) { min-height: 44px; }
+      #tour-progress button, #dialogue button, #dlg-ai-question, .dlg-ai-privacy summary) { min-height: 44px; }
     body[data-touch-navigation] :is(#dialogue, #room-selector) {
       max-height: calc(100vh - var(--touch-top) - var(--touch-bottom));
       max-height: calc(100dvh - var(--touch-top) - var(--touch-bottom));

@@ -6,7 +6,7 @@ import { createGuideRuntime } from '../worker/src/guide-runtime.js';
 import { createGuideHandler } from '../worker/src/guide-handler.js';
 import { createStaticApprovedKnowledgeLoader } from '../worker/src/approved-knowledge.js';
 import { createOpenAIGuideModel } from '../worker/src/openai-guide-model.js';
-import { createProviderDiagnosticReporter } from '../worker/src/guide-provider-diagnostics.js';
+import { createProviderDiagnosticReporter, applyGuideDiagnosticHeaders } from '../worker/src/guide-provider-diagnostics.js';
 import { createLocalGuideServer, localOpenAIConfiguration, LOCAL_TOUR_ORIGIN } from '../dev/guide-local-server.js';
 
 const privateMarker = 'private-test-marker-not-an-actual-secret';
@@ -139,6 +139,16 @@ test('diagnostic sink sanitizes fields and sink exceptions cannot change visitor
   assert.deepEqual(records, [{ event: 'guide_provider_failure', operation: 'invocation', category: 'unknown_failure', upstreamStatus: null }]);
   const s = setup(async () => new Response(privateMarker, { status: 401 }), { onProviderDiagnostic() { throw new Error(privateMarker); } });
   assertGeneric(await outcome(s.runtime));
+});
+
+test('public failure headers sanitize every field and never serialize provider or visitor content', () => {
+  const r = new Response('{}');
+  applyGuideDiagnosticHeaders(r, { operation: privateMarker, category: privateMarker, upstreamStatus: privateMarker,
+    question: privateMarker, body: privateMarker, headers: privateMarker });
+  assert.equal(r.headers.get('X-Guide-Failure-Stage'), 'local_generation');
+  assert.equal(r.headers.get('X-Guide-Failure-Reason'), 'unknown_failure');
+  assert.equal(r.headers.get('X-Guide-Upstream-Status'), null);
+  assert.ok(!JSON.stringify([...r.headers]).includes(privateMarker));
 });
 
 test('exact selected snapshot and strict Responses format succeed unchanged with fake HTTP; success is silent', async () => {

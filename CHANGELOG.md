@@ -2,6 +2,180 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-11-30
+
+### Research-planner contract repair and safe failure diagnostics prepared locally
+- Confirmed the latest paid upload matches the reviewed bundle and production is
+  rolled back to verification-only. Retained logs, Logpush and tail consumers were
+  disabled; the original failing provider status/output cannot be recovered.
+- Reproduced a schema-admissible research-topic/empty-facts decision causing a
+  one-call `503 guide_unavailable`. Replaced independent topic/fact fields on the
+  planner wire with nullable atomic approved evidence: catalog topic plus 1-4
+  same-topic facts, or null for external research. No question/synonym special case.
+- Added allowlisted failure-stage/reason/provider-status headers for planning,
+  research-policy rejection, search, source fetching and verification. Provider
+  HTTP/incomplete/JSON failures are distinct from completed-but-invalid plans.
+  No visitor text, raw provider response, secret or token enters diagnostics.
+- All 116 facts, current frontend/teammate code, models, security and event budgets
+  remain unchanged. Exact live cause remains unproven pending an authorized real
+  request; local fixtures and tests are not real semantic-quality acceptance.
+  See [GUIDE_PLANNER_INCIDENT.md](docs/GUIDE_PLANNER_INCIDENT.md).
+
+### Compact CORE Guide privacy disclosure prepared locally
+- The automatic-research question form now leads with the question prompt and
+  keeps its existing explanation inside a collapsed native "Privacy & AI information"
+  disclosure. The control is included in keyboard focus trapping, has visible
+  focus styling and a 44-pixel touch target. Ask/Cancel, Turnstile, submission
+  authorization and all AI/backend behavior remain unchanged. Not published.
+
+### Model-directed answers and disclosed automatic research prepared locally
+- Replaced the hosted search checkbox with a visible submission disclosure.
+  The client sends the original question, one prior successful visitor question,
+  approved context IDs and the versioned research authorization. PR #93's input
+  validity correction stays intact; offline preview remains network-free.
+- Full GPT-5.4 interprets every disclosed submission using all 116 approved facts,
+  drafting a grounded local answer or selecting bounded research. Lexical failure
+  no longer vetoes normal questions. A successful local turn uses two full calls;
+  automatic research uses full planning, mini search and full evidence verification.
+  Failure cannot masquerade as canonical generated success; directions stay separate.
+- Official Rutgers and engineering source policies, unit-identity safeguards,
+  Turnstile and unchanged professor $9/$9/80 / expo $90/$90/600 profiles remain.
+  A failed cited page can be replaced by a readable cited alternative only if the
+  entire remaining answer passes independent evidence verification. No extra retry.
+- Added automatic-flow protocol, budget/failure, context, isolated Chrome and native
+  Worker regressions and an automatic mode for the 58-question mocked evaluation.
+  All model transports in these checks are fake; live quality/latency are pending.
+  Read-only inspection confirmed production still verification-only. No push,
+  deployment, paid request, project-budget change or production ledger write.
+- New rollout, latency/reservation and three-question acceptance details:
+  [GUIDE_AUTOMATIC_RESEARCH.md](docs/GUIDE_AUTOMATIC_RESEARCH.md).
+
+### Natural-language quality repair prepared after real operate/work failure
+- Reproduced both exact questions offline. BM25 ranks continuous sheet folding
+  first at 25.852180 for both; `operate` has zero specific-term evidence coverage,
+  so A returns unsupported before GPT. `work` is present in reviewed answerability
+  terms and passes. Legacy B calls generation once, skips verification for its
+  canonical route and can silently fall back; its real provider success cannot
+  be recovered from the displayed answer. Added a reproducible local trace tool.
+- Added a bounded full-model evidence selector for ordinary lexical failures,
+  with all 33 approved topics/116 facts, validated same-topic IDs and at most four
+  selected facts. No synonym patch or retrieval-threshold relaxation. A lexical
+  match supplies bounded same-topic evidence to generation so an accidentally
+  winning passage is not the only fact the model can see. Protected ambiguity,
+  exclusion, conflict and safety decisions cannot be overridden.
+- Professor/expo local answers now require successful generation and independent
+  verification, including routed answers. Canonical directions stay immutable.
+  Failed/rejected generation/verification returns unavailable rather than a
+  plausible canonical success. Server-owned response headers expose resolution,
+  generation, verification, pinned local model and actual HTTP dispatch count.
+- Added source-policy-only spelling tolerance for technical/institutional research;
+  preserved original questions, consent, source registry, citations, public-source
+  evidence verification and all safety/identity boundaries. Educational machine
+  principles remain distinct from visitor operating procedures or settings.
+- Caps/rates/ledger remain unchanged: professor $9/$9/80, expo $90/$90/600.
+  Local two-call answers reserve at most $0.192080; semantic three-call answers
+  $0.288120; an unsupported semantic selection $0.096040. No retry/refund. Semantic
+  timing is bounded to 6s selection + 12s generation + 12s verification; ordinary
+  local stages remain 15s each. Documented 20-call/IP implications and 12s pacing.
+- Read-only history shows the known verification-only rollback active. This agent
+  did not roll back or deploy. Corrected inspection to use active-version bindings
+  instead of newest-upload settings after rollback, with an immutable version/ETag
+  guard for the reviewed paid-off code. No secrets or provider bodies are exposed.
+- Validation: 1,121/1,121 full tests, 55/55 Room 116, 58/58 diverse language contract
+  cases, 144/144 original offline expo, 52/52 release and 64/64 draft evaluations;
+  native semantic/replay/restart/budget/technical evidence checks, confined mocked
+  Chrome consent/validation/citation checks, both frontend builds, preservation and
+  credential/runtime dependency audits. The 58 cases use explicit mocked semantic
+  selections: real language understanding/latency remains pending paid acceptance.
+- Six profile dry-runs and exact sealed professor upload dry-run share SHA-256
+  `b86de4a40082f78b9be4ff095da6524940c65b96ce5695a30b7c2d020d726c85`.
+  Eight actual public rejection probes pass in confirmed verification-only mode.
+  Facts, all three scenes/12 NPCs, PR #93, knowledge, navigation and budget storage
+  are untouched. Reviewed changes committed locally only; no push, deployment,
+  ledger reset or additional paid test. See `docs/GUIDE_LANGUAGE_REVIEW.md` for
+  exact guarded rollout, rollback, cost and real-provider-success evidence.
+
+### Latest-main professor release integrated and reverified without paid traffic
+- Fast-forwarded the local release branch to main `5a4636261cf35fb3f353e2681cbf573b9dd901da`.
+  Preserved PR #93 (`74fd8c32`) byte-for-byte in `src/dialogue.js` and its tests;
+  no teammate branch, PR or public frontend change. All previous AI preparation stays.
+- Recorded owner-verified $9.98 credit/project limit, reload off, both pinned
+  models permitted, full 5,000 RPM/1M TPM and mini 5,000 RPM/2M TPM. No account
+  setting, secret, provider call or production flag was changed.
+- Extended confined mocked Chrome checks to native stale-validation correction
+  on the same form/proof with consent retained until submission, follow-ups,
+  unusual grammar and misspelled verified engineering research under the professor
+  policy. Teammate source/tests are untouched; only the test harness was extended.
+- Found and fixed a false-positive release-test condition: Windows could reject
+  the script at execution-policy level before testing guards. Tests now use a
+  process-only RemoteSigned policy, reject SecurityError explicitly, mock all node
+  calls, and verify positive $9.98 professor selection and backend-first shutdown.
+  No machine/user policy change or real deployment occurs in these tests.
+- Production reinspection confirms the same verification-only `c3dec7ab` version,
+  both paid flags off, original namespace, three secret names and 116 facts.
+  Eight real public rejection checks pass: missing/invalid proof, forbidden origin,
+  GET, query, wrong content type, oversized body and invalid preflight. Real-token
+  replay/unused-token expiry remain manual Chrome gates with exact private steps.
+- Reviewed supported ledger access: production stores its ledger through the DO
+  KV API, has no reader, and installed Wrangler has no remote storage-read command.
+  Documented Data Studio SQL-only limitation and safe conditional headroom review.
+  Exact production reservations/attempts remain unknown; never seed, reset, refund
+  or substitute invoice credit for reservation counters. Smoke plus ten worst-case
+  local questions needs $3.013700/26 attempts beyond all prior history.
+- Validation: 1,108/1,108 full tests, 55/55 Room 116, 144/144 offline expo,
+  52/52 release and 64/64 draft evaluations, both frontend builds; native public
+  security/replay/persistence/technical tests and professor/expo budget checks;
+  confined Chrome validation/research flow; source/credential/preservation and
+  runtime dependency audits. NIST/Inria GETs readable; Prusa still fails closed.
+- Six profile dry-runs and two exact sealed-upload dry-runs pass, preserving
+  Worker SHA-256 `d95970f931d9cfc5bab7e13d7bc960fa5d83e067ace6edb18a401fbc7173f230`.
+  Professor $9/$9/80 and original expo $90/$90/600 remain separate, inactive local
+  proposals. Safe preparation is committed locally only; no push, deployment,
+  paid request, budget change or ledger reservation change.
+
+### Guarded professor-demo profile prepared; production remains verification-only
+- Added a separately selected `core-professor-2026-v1` policy: $9 cumulative,
+  required daily $9, 80 cumulative/day provider attempts. Original reviewed
+  $90/$90/600 expo profile and quality-first pinned full/mini model pair remain
+  unchanged. Partial/mixed profiles, lower prices and model aliases fail closed.
+- Preserved the global production namespace/object/migration and all historical
+  reservations/attempts. Native SQLite checks create actual local reservations,
+  then verify restart, shutdown, professor exhaustion and expo promotion without
+  seeding/refunding history. Production balances remain unknown, never assumed zero.
+- Added guarded PowerShell release/shutdown/promotion commands using the identical
+  sealed bundle with `--no-bundle`. Backend-first emergency rollback pins the
+  inspected verification-only version and never rolls back durable spending.
+- Reconfirmed main `3204659`, production verification-only version `c3dec7ab`,
+  paid flags off, three secret names, original namespace and all 116 facts. Actual
+  public missing/invalid proofs returned 403 `challenge_required`; native checks
+  cover expiry, concurrent reuse and replay after restart. Real-token replay and
+  expiry remain explicit manual Chrome gates; no Computer Use is required.
+- Prepared a three-question smoke (Room 116 folding, follow-up, misspelled
+  Gaussian-splatting technical research with citations), at most $1.092900 and
+  six attempts. The $9.06778 full paid acceptance is explicitly excluded from
+  the small funded window. Real pinned-model access/quality/latency and posted
+  funding remain unverified; no paid request was made.
+- Analyzed the unchanged 20-call/IP/minute, six-lease and 45-second browser bounds.
+  Ten two-call questions use the entire IP minute allowance; one-chat pacing and
+  fresh proofs are documented. Corrected browser-test assumptions about the
+  published frontend and supplied hosted-off fixtures only for offline tests.
+- Updated event schedule/runbook: December 1, 2 PM Eastern professor demonstration;
+  December 2 expo; expected additional funding after 5 PM December 1 is not credit.
+- Validation: 1,104/1,104 tests; 55/55 Room 116 checks; 144/144 offline expo,
+  52/52 release and 64/64 draft evaluations; both frontend builds; native public,
+  verification-only, professor/expo burst, persistence and technical checks;
+  technical/disabled/combined-tour/offline-touch headless Chromium modes;
+  preservation/credential and runtime dependency audits. All 92 protected working
+  files compare unchanged after checkout CRLF normalization; 116 released facts
+  and protected source/geometry are untouched. Registry audits: four high-severity
+  dev-tool findings, zero production-only and zero Worker-tooling vulnerabilities.
+- Six profile dry-runs plus four sealed-upload dry-runs agree on SHA-256
+  `d95970f931d9cfc5bab7e13d7bc960fa5d83e067ace6edb18a401fbc7173f230`;
+  current source/config/bundle seals pass. Public GET probes still read NIST/Inria,
+  but Prusa fails bounded retrieval; no citation-verification bypass is added.
+  No push, commit, deployment, paid activation/test, secret change or spending
+  setting change occurred. All release actions still require separate approval.
+
 ## 2026-11-29
 
 ### Source-aware engineering research prepared locally

@@ -7,18 +7,30 @@ import { build } from 'esbuild';
 import { resolve, sep } from 'node:path';
 import release from '../worker/knowledge/approved.v1.json' with { type: 'json' };
 import { fakeTechnicalGuideFetch } from '../test-support/guide-technical-fixtures.js';
-import { prepareGuideExpoProposal } from './guide-expo-proposal.js';
-import { readGuideBaseline } from './guide-activation.js';
+import { fakeAutomaticGuideFetch } from '../test-support/guide-automatic-fixtures.js';
+import { prepareGuideProfessorProposal } from './guide-professor-proposal.js';
+import { readGuideBaseline, setHostedGuideActivation } from './guide-activation.js';
 
 // Real Chromium CORS and actual NPC dialogue; ALL network/provider/challenge I/O mocked.
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical'].includes(process.argv[2]))) throw new Error('Use no argument, --disabled, --tour, --offline, --offline-touch or --technical.');
-const technical = process.argv[2] === '--technical';
-const technicalTransport = fakeTechnicalGuideFetch();
+if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical', '--automatic'].includes(process.argv[2]))) throw new Error('Unknown browser regression mode.');
+const automatic = process.argv[2] === '--automatic';
+const technical = process.argv[2] === '--technical' || automatic;
+const technicalTransport = automatic ? fakeAutomaticGuideFetch() : fakeTechnicalGuideFetch();
 const disabled = process.argv[2] === '--disabled';
 const offline = ['--offline', '--offline-touch'].includes(process.argv[2]);
 const touch = process.argv[2] === '--offline-touch';
 const tour = process.argv[2] === '--tour' || offline;
+// Offline preview intentionally requires the hosted switch off. Supply that
+// development fixture only to these in-memory bundles; never edit tracked config.
+const fixturePlugins = [{ name: 'hosted-config-test-fixture', setup(builder) {
+  builder.onLoad({ filter: /[\\/]guide-hosted-config\.js$/ }, async args => {
+    let contents = await readFile(args.path, 'utf8');
+    if (!automatic) contents = contents.replace('automaticResearch: true', 'automaticResearch: false');
+    if (offline) contents = setHostedGuideActivation(contents, false);
+    return { contents, loader: 'js' };
+  });
+} }];
 const browserOrigin = offline ? 'http://127.0.0.1:5173' : 'https://jl42r.github.io';
 const require = createRequire(new URL('../worker/package.json', import.meta.url));
 const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
@@ -35,7 +47,7 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'pub
     OPENAI_API_KEY: 'fake-browser-provider-key', GUIDE_CLIENT_HASH_SECRET: 'fake-browser-hmac-at-least-thirty-two-characters',
     GUIDE_TURNSTILE_SECRET_KEY: 'fake-browser-turnstile-secret', GUIDE_DAILY_BUDGET_MICRO_USD: '1000000', GUIDE_LIFETIME_BUDGET_MICRO_USD: '2000000',
     GUIDE_MAX_PROVIDER_LIFETIME_REQUESTS: '20', GUIDE_INPUT_RATE_MICRO_USD_PER_MILLION: '750000', GUIDE_OUTPUT_RATE_MICRO_USD_PER_MILLION: '4500000',
-    ...(technical ? prepareGuideExpoProposal(readGuideBaseline()).profiles.live.vars : {}) },
+    ...(technical ? prepareGuideProfessorProposal(readGuideBaseline()).profiles.live.vars : {}) },
   outboundService: async request => {
     if (request.url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
       counts.siteverify++;
@@ -91,7 +103,7 @@ window.browserCheck = (async () => {
     for(let i=0;i<500;i++){const t=window.__tourIntegrationCheck;if(t?.zones.current&&t.dialogue.isOpen)break;
       if(i===499)throw new Error('Combined tour did not load');await new Promise(r=>setTimeout(r,100));}
     const t=window.__tourIntegrationCheck;
-    if(HOSTED_GUIDE_CONFIG.enabled!==false||!t.dialogue.tourQuestionProvider)throw new Error('Expected one paid-off tour Guide');
+    if(!t.dialogue.tourQuestionProvider||(${offline}&&HOSTED_GUIDE_CONFIG.enabled!==false))throw new Error('Guide registration or offline fixture changed');
     if(t.zones.current.id!=='hallway')throw new Error('Wrong initial zone');
     await new Promise(r=>setTimeout(r,800));
     const renderCalls=t.renderer.info.render.calls;t.renderer.setAnimationLoop(null);
@@ -119,9 +131,9 @@ window.browserCheck = (async () => {
     }
     if(scripts.length!==12)throw new Error('Active NPC inventory changed');
     tourResult={webglDrawCalls:renderCalls,activeSplats:t.spark.activeSplats,zone:t.zones.current.id,loadedZones,realSplatLoaded:true,npcIds:scripts,scriptedNodes:nodes,welcomeNodes,
-      originalAiSwitchDisabled:true,roomSelectorPassed:true,softwareWebgl:true};
+      publishedAiSwitchEnabled:HOSTED_GUIDE_CONFIG.enabled,roomSelectorPassed:true,softwareWebgl:true};
     window.searchReady=true;window.tourScreenshotReady=true;await new Promise(resolve=>window.resumeTourChecks=resolve);
-    // AI is injected only into this test session after scripted behavior is verified.
+    // All enabled requests/challenges remain intercepted by the fake transports.
     t.dialogue.completedNpcIds.delete('hallway-guide');
     // Enter through the real NPCManager, not a manually registered provider.
     const npc=t.zones.current.npcs.find(n=>n.id==='hallway-guide');
@@ -162,10 +174,20 @@ window.browserCheck = (async () => {
       return {origin:location.origin,offline:true,touch:${touch},results,closed:true,navigationResumed:true,tour:tourResult};
     }
     const form=t.dialogue.choicesEl.firstElementChild;
-    form.querySelector('input').value='What is the folding machine?';form.requestSubmit();
-    for(let i=0;t.dialogue.aiSubmitting;i++){if(i>100)throw new Error('Disabled message missing');await new Promise(r=>setTimeout(r,20));}
-    if(!t.dialogue.textEl.textContent.includes('intentionally disabled'))throw new Error('Paid-off chat did not explain state');
-    t.dialogue.close();tourResult.registeredChatDisabledStatePassed=true;
+    if(HOSTED_GUIDE_CONFIG.enabled){
+      const ask=form.querySelector('button[type=submit]');
+      if(!ask.disabled)throw new Error('Actual public entry skipped challenge');
+      await new Promise(r=>setTimeout(r,20));
+      [...form.querySelectorAll('button')].find(b=>b.textContent==='Verify test visitor').click();
+      if(ask.disabled)throw new Error('Actual public entry failed fresh challenge');
+      tourResult.registeredChatChallengeStatePassed=true;
+    }else{
+      form.querySelector('input').value='What is the folding machine?';form.requestSubmit();
+      for(let i=0;t.dialogue.aiSubmitting;i++){if(i>100)throw new Error('Disabled message missing');await new Promise(r=>setTimeout(r,20));}
+      if(!t.dialogue.textEl.textContent.includes('intentionally disabled'))throw new Error('Paid-off chat did not explain state');
+      tourResult.registeredChatDisabledStatePassed=true;
+    }
+    t.dialogue.close();
   }
   const d=${tour}?window.__tourIntegrationCheck.dialogue:new Dialogue(); window.checkDialogue=d;
   d.registerQuestionProvider('hallway-guide',createHostedHallwayQuestionProvider({...HOSTED_GUIDE_CONFIG,enabled:true,release}));
@@ -175,22 +197,42 @@ window.browserCheck = (async () => {
     if(!button.disabled)throw new Error('Challenge did not gate Ask');
     await new Promise(r=>setTimeout(r,20));if(!d.getFocusableControls().includes(form.querySelector('iframe')))throw new Error('Challenge frame is unreachable by keyboard');
     [...form.querySelectorAll('button')].find(b=>b.textContent==='Verify test visitor').click();
-    if(button.disabled)throw new Error('Challenge did not enable Ask');input.value=question;const consent=form.querySelector('input[type=checkbox]');consent.checked=web;
-    await d.submitAIQuestion(input,button,cancel,consent);return {text:d.textEl.textContent,narration:d.currentText,
+    if(button.disabled)throw new Error('Challenge did not enable Ask');const consent=form.querySelector('input[type=checkbox]');
+    if(${automatic}){
+      const privacy=form.querySelector('details.dlg-ai-privacy'),summary=privacy?.querySelector('summary');
+      if(consent||!privacy||privacy.open||d.textEl.textContent.includes('By asking, you send your question')||
+        !privacy.textContent.includes('By asking, you send your question'))throw new Error('Automatic research privacy disclosure failed');
+      if(summary.textContent!=='Privacy & AI information'||!d.getFocusableControls().includes(summary))throw new Error('Privacy disclosure is unreachable by keyboard');
+      summary.click();if(!privacy.open||!privacy.querySelector('p').getClientRects().length)throw new Error('Privacy explanation did not expand');
+      summary.click();if(privacy.open)throw new Error('Privacy explanation did not collapse');
+    }
+    else consent.checked=web;
+    // Native HTML constraint validation: reject whitespace, then exercise PR #93
+    // through an input event and requestSubmit, with the SAME form/proof/consent.
+    input.value='   ';form.requestSubmit();
+    if(!input.validity.customError||d.aiSubmitting)throw new Error('Whitespace was not rejected before transport');
+    if(consent&&consent.checked!==web)throw new Error('Rejected input consumed consent');
+    input.value=question;input.dispatchEvent(new Event('input',{bubbles:true}));
+    if(!input.checkValidity())throw new Error('PR #93 failed to clear native stale validation');
+    if(consent&&consent.checked!==web)throw new Error('Editing input changed research consent');
+    form.requestSubmit();
+    for(let i=0;d.aiSubmitting;i++){if(i>200)throw new Error('Corrected question did not finish');await new Promise(r=>setTimeout(r,20));}
+    if(consent?.checked)throw new Error('Submission did not consume per-question consent');
+    return {validationCorrected:true,automaticDisclosure:${automatic},webConsent:web,text:d.textEl.textContent,narration:d.currentText,
       links:[...d.textEl.querySelectorAll('a')].map(a=>({url:a.href,rel:a.rel})),topic:question};}
   const search=await ask('Where can I find the Rutgers Spring 2027 academic calendar, and when does the semester begin?',true);
   window.searchReady=true; await new Promise(resolve=>window.resumeChecks=resolve);
   const local=await ask('What is the folding machine?',false);const follow=await ask('Tell me more',false);
   let technicalAnswers=null;
-  if (${technical}) technicalAnswers=[await ask('Explain how the Room 116 folding machine works using external sources.',true),await ask('Explain Gaussian splatting.',true)];
+  if (${technical}) technicalAnswers=[await ask('Explain how the Room 116 folding machine works using external sources.',true),await ask('Gaussian splatting algorithims, how work? Primary sources please.',true)];
   const completed=d.completedNpcIds.has('hallway-guide');d.close();
   return {origin:location.origin,search,local,follow,technicalAnswers,completed,closed:!d.isOpen,tour:tourResult};
 })();
 window.browserCheck.catch(error=>{window.browserCheckFailed=true;window.browserCheckFailure=String(error?.message).slice(0,200);});`;
-const browserBundle = await build({ stdin: { contents: browserCode, resolveDir: root, sourcefile: 'public-browser-check.js' }, bundle: true, format: 'iife', platform: 'browser', write: false });
+const browserBundle = await build({ stdin: { contents: browserCode, resolveDir: root, sourcefile: 'public-browser-check.js' }, bundle: true, format: 'iife', platform: 'browser', write: false, plugins: fixturePlugins });
 const tourBundle = tour ? await build({ stdin: { contents: (await readFile(root+'/src/main.js','utf8')) +
   '\nimport {SplatMesh as IntegrationSplatMesh} from "@sparkjsdev/spark";\nwindow.__tourIntegrationCheck={dialogue,controls,zones,tracker,npcs,roomNavigation,camera,renderer,spark,scene,switchZone,hasSplatMesh:()=>zones.currentGroup.children.some(o=>o instanceof IntegrationSplatMesh)};',
-  resolveDir: root+'/src', sourcefile:'main.js' },bundle:true,format:'iife',platform:'browser',write:false,define:{'import.meta.env.DEV':offline?'true':'false'} }) : null;
+  resolveDir: root+'/src', sourcefile:'main.js' },bundle:true,format:'iife',platform:'browser',write:false,plugins:fixturePlugins,define:{'import.meta.env.DEV':offline?'true':'false'} }) : null;
 let html = await readFile(root + '/index.html', 'utf8');
 html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', (tour?'<script src="/tour-main.js"></script>':'')+'<script src="/browser-check.js"></script></body>');
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run',
@@ -275,11 +317,11 @@ try {
     assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);
   }else{
     assert.equal(report.search.links.length,1);assert.match(report.search.text,technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
-    assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
+    assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,automatic?/feeds a sheet/:/flat sheet/);assert.match(report.follow.text,automatic?/feeds a sheet/:/flat sheet/);
     assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
   if(technical) {
-    assert.equal(report.technicalAnswers.length,2); assert.equal(counts.source,2);
+    assert.equal(report.technicalAnswers.length,2); assert.equal(counts.source,automatic?3:2);
     assert.match(report.technicalAnswers[0].text,/Approved local tour knowledge/);
     assert.match(report.technicalAnswers[0].text,/Room 116/);
     for(const answer of report.technicalAnswers) {
@@ -292,7 +334,7 @@ try {
   denyCors=true;
   const denied=await send('Runtime.evaluate',{expression:`fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',headers:{'Content-Type':'application/json','X-Guide-Turnstile':'fake-denied-proof'},body:'{}'}).then(()=>false,()=>true)`,awaitPromise:true,returnByValue:true});
   assert.equal(denied.result.value,true);}
-  const mode=offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':technical?'real_chromium_technical_all_transport_mocked':'real_chromium_all_transport_mocked';
+  const mode=automatic?'real_chromium_automatic_research_all_transport_mocked':offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':technical?'real_chromium_technical_all_transport_mocked':'real_chromium_all_transport_mocked';
   await writeFile(output+'/report.json',JSON.stringify({passed:true,mode,corsDenied:offline?'not_applicable_offline':true,paidCalls:0,counts,...report},null,2));
   console.log(JSON.stringify({passed:true,mode,counts,artifact:output,paidCalls:0}));
 }finally{if(socket){try{await Promise.race([send('Browser.close',{},null),delay(1000)]);}catch{}socket.close();}chrome.kill();await runtime.dispose();}

@@ -9,6 +9,10 @@ Closing Guide chat restores the exact scripted node. Closing the NPC dialogue
 restores navigation. The welcome uses the active input mode for both its
 displayed text and optional device narration.
 
+The hosted client retains the current disclosed automatic research flow and
+the keyboard-accessible **Privacy & AI information** control. Clients using
+the explicit-consent flow still ask for a separate choice per question.
+
 Stop labels stay in the browser. The request contract's `temporaryContext`
 remains reserved for validated follow-up IDs from previous answers. Automatic
 ranking by the current NPC or room needs a separately reviewed contract and
