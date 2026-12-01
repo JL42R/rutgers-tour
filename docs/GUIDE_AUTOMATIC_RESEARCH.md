@@ -1,5 +1,10 @@
 # Disclosed automatic research: professor release review
 
+**Latest repair and PR #94 integration:**
+[GUIDE_RESEARCH_PLAN_VALIDATION.md](GUIDE_RESEARCH_PLAN_VALIDATION.md) records the
+confirmed research-field rejection, outcome-specific schema, complete teammate
+preservation and current guarded rollout. Its schema/seals supersede older ones.
+
 **Planner incident follow-up:** [GUIDE_PLANNER_INCIDENT.md](GUIDE_PLANNER_INCIDENT.md)
 records the later one-call production failure, atomic evidence contract repair,
 safe diagnostics, current uncertainty and guarded backend-only rollout. This

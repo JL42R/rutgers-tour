@@ -34,9 +34,21 @@ export function fakeAutomaticGuideFetch(calls = [], sources = [], { planFor, ver
       }
       // Tests may choose flat internal decisions; the actual provider wire shape
       // represents absent approved evidence with one null, never a topic label.
-      if (!Object.hasOwn(plan, 'evidence')) {
+      if (!Object.hasOwn(plan, 'decision') && !Object.hasOwn(plan, 'evidence')) {
         const { topicId, factIds, ...decision } = plan;
         plan = { ...decision, evidence: topicId === null && factIds?.length === 0 ? null : { topicId, factIds } };
+      }
+      if (!Object.hasOwn(plan, 'decision')) {
+        const decision = { ...plan };
+        if (decision.outcome === 'research' && decision.answerText === null) delete decision.answerText;
+        if (decision.outcome === 'matched' && decision.researchPolicy === null && decision.researchQuestion === null) {
+          delete decision.researchPolicy; delete decision.researchQuestion;
+        }
+        if (['clarify', 'unsupported'].includes(decision.outcome) && decision.evidence === null &&
+            decision.answerText === null && decision.researchPolicy === null && decision.researchQuestion === null) {
+          delete decision.evidence; delete decision.answerText; delete decision.researchPolicy; delete decision.researchQuestion;
+        }
+        plan = { decision };
       }
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: JSON.stringify(plan) }] }] });
     }

@@ -1,5 +1,11 @@
 # One-call automatic-research failure: evidence and local repair
 
+**Subsequent confirmed research-field failure:**
+[GUIDE_RESEARCH_PLAN_VALIDATION.md](GUIDE_RESEARCH_PLAN_VALIDATION.md) supersedes
+this report's five-field private planner schema and seal. The new evidence proves
+the later call reached research validation; it is distinct from the earlier
+unclassified one-call incident preserved below.
+
 November 30, 2026; prepared from `2a803cbbb1e689e46ae17d4acc1e04472f19b271`.
 Professor demonstration: December 1, 2 PM Eastern. No paid request, push, deployment,
 project-budget change, secret write or production ledger mutation in this repair.

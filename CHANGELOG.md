@@ -4,8 +4,45 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Search-output validation repair prepared locally
+- Independently confirmed the known verification-only rollback at 100% traffic,
+  paid AI/search off. No deployment, paid call or ledger change was performed.
+- Reproduced legitimate engineering prose rejected by the old grouped filter:
+  coordinate-system labels, machine-learning training terminology, background
+  processing, conceptual algorithm steps and mathematical comparisons. The
+  exact historical provider output remains unavailable; its individual failing
+  condition is not proven.
+- Separate generated-answer checks from visitor operating-intent checks. Keep
+  explicit injection, unsafe equipment instructions, unit attribution, approved
+  domains and citation validation. Add safe condition-specific diagnostics.
+- Bound displayed prose to the same 1,600 characters after citation-presentation
+  cleanup, never truncation. Validate annotations against original text; send
+  original and displayed text to the independent evidence verifier. No extra
+  provider call, larger token allowance or budget change. Preserve all PR #94
+  frontend/assets, all 116 facts and both event policies.
+  See [GUIDE_SEARCH_OUTPUT_VALIDATION.md](docs/GUIDE_SEARCH_OUTPUT_VALIDATION.md).
+
+### Outcome-specific research contract and PR #94 integration prepared locally
+- Fast-forwarded the integration branch to main `672f8ea`, preserving PR #94 in
+  full: all-12-NPC Guide access, Randy A. Reagan guide/portrait, adaptive welcome,
+  navigation and exact dialogue restoration. No teammate frontend/asset changes
+  in this repair.
+- New live `plan_research_invalid` evidence proves completed planner JSON reached
+  research-field validation. Reproduced old-schema-valid empty/draft answers,
+  null policy and null/empty/overlong queries failing before search. Exact original
+  field value remains unknown; the earlier evidence-pair repair was insufficient.
+- Replaced shared nullable fields with nested outcome-specific schema branches.
+  Research forbids answerText and requires an explicit policy and bounded query;
+  local answers and refusals have their own fields. Runtime validates the same
+  relationships and only normalizes query whitespace. Unsafe queries, invented
+  evidence and unknown equipment remain rejected.
+- Added allowlisted field-detail diagnostics, focused contract tests and maximum
+  escaped-input/context checks without changing API call counts, prices, budgets,
+  Turnstile or independent source verification. No push, deployment or paid calls.
+  See [GUIDE_RESEARCH_PLAN_VALIDATION.md](docs/GUIDE_RESEARCH_PLAN_VALIDATION.md).
+
 ### Hallway welcome update
-- Replaced the hallway script with Dr. Randy Reagan?s mostly linear orientation with an optional ISE explanation; retained the separate CORE Guide AI option and saved progress.
+- Replaced the hallway script with Dr. Randy Reagan's mostly linear orientation with an optional ISE explanation; retained the separate CORE Guide AI option and saved progress.
 - The existing room-direction indicator selects the first unfinished connected room after completing the welcome and displays distance to its doorway.
 - Added the authorized Dr. Reagan portrait to the dialogue and circular hallway marker, framed on his face.
 

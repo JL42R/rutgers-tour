@@ -34,7 +34,7 @@ for (const [status, category] of [[400, 'request_rejected'], [401, 'authenticati
 for (const [name, change, category] of [
   ['missing trace', v => { v.output.shift(); }, 'search_trace_invalid'],
   ['missing citations', v => { v.output[1].content[0].annotations = []; }, 'search_citation_invalid'],
-  ['unsafe text', v => { v.output[1].content[0].text = '<script>' + privateMarker + '</script>'; }, 'search_output_unsafe']
+  ['unsafe text', v => { v.output[1].content[0].text = '<script>' + privateMarker + '</script>'; }, 'invalid_characters']
 ]) test('search distinguishes ' + name + ' without weakening validation', async () => {
   const fake = fakeAssistantFetch();
   const s = runtime(async (url, init) => { const v = await (await fake(url, init)).json(); change(v); return new Response(JSON.stringify(v)); });

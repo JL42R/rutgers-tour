@@ -9,22 +9,26 @@ const CATEGORIES = new Set([
   'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe',
   'plan_shape_invalid', 'plan_evidence_invalid', 'plan_local_invalid', 'plan_research_invalid',
   'plan_outcome_invalid', 'policy_rejected', 'source_unavailable', 'evidence_rejected', 'search_evidence_unverified',
-  'output_limit_reached', 'content_filtered'
+  'output_limit_reached', 'content_filtered', 'answer_too_long', 'prohibited_content', 'equipment_attribution', 'invalid_characters', 'empty_answer'
 ]);
+const DETAILS = new Set(['answer_text', 'policy', 'query_type', 'query_empty', 'query_length', 'query_unsafe',
+  'raw_length', 'visible_length', 'control_character', 'html_markup', 'formatting', 'prompt_injection',
+  'credentials', 'unreviewed_approval', 'unit_reference', 'unsafe_instructions', 'directions']);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
 export function createProviderDiagnosticReporter(callback) {
   if (callback !== undefined && typeof callback !== 'function') {
     throw new TypeError('Guide diagnostic configuration is invalid.');
   }
-  return ({ operation, category, upstreamStatus = null }) => {
+  return ({ operation, category, upstreamStatus = null, detail }) => {
     if (!callback) return;
     const record = Object.freeze({
       event: 'guide_provider_failure',
       operation: OPERATIONS.has(operation) ? operation : 'invocation',
       category: CATEGORIES.has(category) ? category : 'unknown_failure',
       upstreamStatus: Number.isInteger(upstreamStatus) && upstreamStatus >= 100 && upstreamStatus <= 599
-        ? upstreamStatus : null
+        ? upstreamStatus : null,
+      ...(DETAILS.has(detail) ? { detail } : {})
     });
     try { callback(record); } catch { /* Diagnostics must not affect visitor behavior. */ }
   };
@@ -39,6 +43,7 @@ export function applyGuideDiagnosticHeaders(response, diagnostic) {
       generation: 'local_generation', invocation: 'local_generation', verification: 'local_verification' };
     response.headers.set('X-Guide-Failure-Stage', stages[record.operation]);
     response.headers.set('X-Guide-Failure-Reason', record.category);
+    if (record.detail) response.headers.set('X-Guide-Failure-Detail', record.detail);
     if (record.upstreamStatus !== null) response.headers.set('X-Guide-Upstream-Status', String(record.upstreamStatus));
   })(diagnostic);
   return response;
