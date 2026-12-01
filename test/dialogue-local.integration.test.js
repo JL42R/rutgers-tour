@@ -292,7 +292,7 @@ test('Project 2 collector branches and completion preserve early exits', async t
   assert.equal(script.npc, npc.id);
   assert.equal(script.name, 'Max Powers');
   assert.equal(script.nodes.end.completion, true);
-  assert.equal(script.nodes.bye.completion, false);
+  assert.equal(script.nodes.bye.completion, true);
   for (const [id, node] of Object.entries(script.nodes)) {
     if (node.choices?.length) assert(node.choices.some(choice => choice.next === 'bye'), `${id} needs an exit`);
     for (const choice of node.choices ?? []) assert(script.nodes[choice.next], `${id}: missing ${choice.next}`);
@@ -315,14 +315,14 @@ test('Project 2 collector branches and completion preserve early exits', async t
   await dialogue.start(npc);
   dialogue.showNode('bye');
   dialogue.choicesEl.firstElementChild.click();
-  assert.deepEqual(completed, []);
+  assert.deepEqual(completed, [npc.id]);
   await dialogue.start(npc);
   dialogue.showNode('end');
   dialogue.choicesEl.firstElementChild.click();
   assert.deepEqual(completed, [npc.id]);
 });
 
-test('Project 3 graph supports exits and only its final ending grants completion', async t => {
+test('Project 3 graph supports completion through exits and final ending', async t => {
   const { dialogue, doc } = setup(t);
   const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-3.json', import.meta.url)));
   const npc = { id: 'room116-project-3', dialogueFile: '/p3.json' };
@@ -332,7 +332,7 @@ test('Project 3 graph supports exits and only its final ending grants completion
   assert.equal(script.npc, npc.id);
   assert.equal(script.name, 'Dr. Elsayed');
   assert.equal(script.nodes.end.completion, true);
-  assert.equal(script.nodes.bye.completion, false);
+  assert.equal(script.nodes.bye.completion, true);
   for (const [id, node] of Object.entries(script.nodes)) {
     if (node.choices?.length) assert(node.choices.some(choice => choice.next === 'bye'), `${id} needs an exit`);
     for (const choice of node.choices ?? []) assert(script.nodes[choice.next], `${id}: missing ${choice.next}`);
@@ -344,13 +344,13 @@ test('Project 3 graph supports exits and only its final ending grants completion
   dialogue.showNode('bye');
   assert.match(dialogue.choicesEl.firstElementChild.textContent, /Close/);
   dialogue.choicesEl.firstElementChild.click();
-  assert.deepEqual(completed, []);
+  assert.deepEqual(completed, [npc.id]);
   await dialogue.start(npc);
   dialogue.showNode('end');
   assert.match(dialogue.choicesEl.firstElementChild.textContent, /Close/);
-  dialogue.showNode('bye'); // A previous eligible terminal must not carry over.
+  dialogue.showNode('bye');
   doc.emitKey({ key: 'Escape', code: 'Escape' });
-  assert.deepEqual(completed, []);
+  assert.deepEqual(completed, [npc.id]);
   await dialogue.start(npc);
   dialogue.showNode('end');
   dialogue.choicesEl.firstElementChild.click();
@@ -400,7 +400,7 @@ test('Room 116 projects share terminal completion, ordered guidance, persistence
     assert.equal(dialogue.textEl.textContent, [ 'room116-project-2', 'room116-project-3' ].includes(npc.id) ? script.nodes.start.text : expectedText);
     assert.equal(dialogue.isOpen, true);
     if ([ 'room116-project-2', 'room116-project-3' ].includes(npc.id)) dialogue.showNode('end');
-    if (i % 2) doc.emitKey({ key: 'Escape', code: 'Escape' });
+    if (i % 2 && !script.nodes.start.completionOnClose) doc.emitKey({ key: 'Escape', code: 'Escape' });
     else dialogue.choicesEl.firstElementChild.click();
     assert.equal(dialogue.isOpen, false);
     assert.equal(dialogue.completedNpcIds.has(npc.id), true);
@@ -481,16 +481,66 @@ test('Room 116 out-of-order completion survives room changes and refresh; early 
   assert.deepEqual([...tracker.completedNpcIds], [third.id]);
   assert.deepEqual(JSON.parse(storage.get(TOUR_PROGRESS_STORAGE_KEY)), [third.id]);
   manager.update(distant); assert.equal(manager.directionTargetId, studio.npcs[0].id);
-  // The shipped one-node scripts are already terminal. Use a nonterminal fixture
-  // for the same NPC ID to verify dismissal before an ending cannot count.
+  // Use the shipped one-node script to verify immediate dismissal earns no credit.
   const first = studio.npcs[0];
-  dialogue.cache.set(first.dialogueFile, { nodes: {
-    start: { text: 'Nonterminal test fixture', next: 'done' }, done: { text: 'Ending' },
-  } });
+  dialogue.cache.set(first.dialogueFile, JSON.parse(readFileSync(new URL('../public/' + first.dialogueFile.slice(2), import.meta.url))));
   await dialogue.start(first);
   doc.emitKey({ key: 'Escape', code: 'Escape' });
   assert.equal(tracker.completedNpcIds.has(first.id), false);
   assert.equal(tracker.completedNpcIds.size, 1);
+});
+
+test('all Room 116 NPCs require an explicit ending or exit, including with universal AI', async t => {
+  const { dialogue, doc } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const studio = config.zones.find(zone => zone.id === 'project-studio');
+  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  const reports = []; dialogue.onComplete = id => { reports.push(id); tracker.complete(id); };
+  tracker.onReset = () => dialogue.completedNpcIds.clear();
+  const shared = { ...provider(), offerFromStart: true, questionButtonLabel: 'Ask the CORE Guide' };
+  dialogue.registerTourQuestionProvider(shared, config.zones);
+  for (const [index, npc] of studio.npcs.entries()) {
+    const script = JSON.parse(readFileSync(new URL('../public/' + npc.dialogueFile.slice(2), import.meta.url)));
+    dialogue.cache.set(npc.dialogueFile, script);
+    await dialogue.start(npc);
+    doc.emitKey({ key: 'Escape', code: 'Escape' });
+    assert.equal(tracker.completedNpcIds.has(npc.id), false, npc.id);
+    await dialogue.start(npc);
+    const ai = dialogue.choicesEl.children.find(button => button.textContent.includes('Ask the CORE Guide'));
+    assert.ok(ai, npc.id); ai.click();
+    doc.emitKey({ key: 'Escape', code: 'Escape' });
+    assert.equal(dialogue.aiMode, false); dialogue.close();
+    assert.equal(tracker.completedNpcIds.has(npc.id), false, npc.id);
+    await dialogue.start(npc);
+    if (script.nodes.bye) {
+      const exit = dialogue.choicesEl.children.find(button => /keep exploring/i.test(button.textContent));
+      assert.ok(exit, npc.id); exit.click();
+      dialogue.choicesEl.children.find(button => /Close/.test(button.textContent)).click();
+    } else {
+      dialogue.choicesEl.children.find(button => /Close/.test(button.textContent)).click();
+    }
+    assert.equal(tracker.completedNpcIds.has(npc.id), true, npc.id);
+    assert.equal(tracker.completedNpcIds.size, index + 1);
+    assert.equal(tracker.getNextUnfinishedNpcInZone(studio.id)?.npcId, studio.npcs[index + 1]?.id);
+    await dialogue.start(npc); dialogue.close();
+    assert.equal(reports.length, index + 1);
+  }
+  const restored = new InteractionTracker(); restored.setConfig(config);
+  assert.equal(restored.completedNpcIds.size, 6);
+  tracker.reset(); assert.equal(dialogue.completedNpcIds.size, 0);
+  assert.equal(tracker.getNextUnfinishedNpcInZone(studio.id).npcId, studio.npcs[0].id);
+});
+
+test('coming-soon NPCs remain unavailable to tracker completion', async t => {
+  const { dialogue } = setup(t);
+  const config = { zones: [{ id: 'project-studio', npcs: [{ id: 'future', availability: 'coming-soon' }] }] };
+  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  const npc = { ...config.zones[0].npcs[0], dialogueFile: '/future.json' };
+  dialogue.cache.set(npc.dialogueFile, { nodes: { start: { text: 'Coming soon', completion: false, completionOnClose: true } } });
+  dialogue.onComplete = id => tracker.complete(id);
+  await dialogue.start(npc); dialogue.choicesEl.firstElementChild.click();
+  assert.equal(tracker.npcIds.has(npc.id), false); assert.equal(tracker.completedNpcIds.has(npc.id), false);
+  assert.equal(tracker.getNextUnfinishedNpcInZone('project-studio'), null);
 });
 
 test('Project 6 stays unplaced until measured and shares completion, persistence, reset and final guidance', async t => {

@@ -509,7 +509,7 @@
     },
     "bye": {
       "text": "No problem! Enjoy exploring Room 116, and come back if you'd like to know more.",
-      "completion": false
+      "completion": true
     }
   }
 }

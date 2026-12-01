@@ -2,6 +2,12 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-12-01
+
+### Room 116 completion tracking
+- Counted the explicit exits in the two detailed project dialogues. The four one-node placeholder conversations now count only when their Close button is selected, not on immediate dismissal.
+- Preserved unavailable-NPC safeguards, Tour Progress persistence, guidance and universal CORE Guide access.
+
 ## 2026-11-30
 
 ### Search-output validation repair prepared locally
