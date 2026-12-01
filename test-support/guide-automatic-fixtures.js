@@ -14,7 +14,8 @@ export function fakeAutomaticGuideFetch(calls = [], sources = [], { planFor, ver
     const body = JSON.parse(init.body); calls.push(body);
     if (body.text?.format?.name === 'guide_grounding_choice' && !verifyLocal) {
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
-        text: JSON.stringify({ selection: 'neither', rejection: 'unsupported_claim', usedFactIds: [] }) }] }] });
+        text: JSON.stringify({ selection: 'neither', rejection: 'unsupported_claim', generatedGrounded: false, generatedComplete: false,
+          extractGrounded: false, extractComplete: false, usedFactIds: [] }) }] }] });
     }
     if (body.text?.format?.name === 'guide_grounding_check' && !verifyLocal) {
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed',
@@ -30,7 +31,10 @@ export function fakeAutomaticGuideFetch(calls = [], sources = [], { planFor, ver
         const topicId = /folding|machine|Tell me more/i.test(combined) ? 'continuous-sheet-folding' : null;
         const fact = data.catalog.flatMap(t => t.facts).find(f => f.id === 'fact-script-room116-project-3-process');
         plan = research ? { outcome: 'research', topicId: /folding/i.test(combined) ? topicId : null,
-          factIds: /folding/i.test(combined) ? [fact.id] : [], answerText: null,
+          // Automatic research now preserves SELECTED facts, so this simulated
+          // planner must select its location evidence instead of relying on the
+          // old server substitution of a topic's first two records.
+          factIds: /folding/i.test(combined) ? ['fact-folding-room116-location', fact.id] : [], answerText: null,
           researchPolicy: /calendar/i.test(combined) ? 'rutgers-official-v1' : 'engineering-references-v1',
           researchQuestion: /Tell me more/i.test(data.question) ? combined : data.question }
           : topicId ? { outcome: 'matched', topicId, factIds: [fact.id], answerText: fact.text, researchPolicy: null, researchQuestion: null }

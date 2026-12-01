@@ -10,6 +10,7 @@ import { invalidSearchCharacters, normalizeSearchAnswer, searchAnswerProblem, MA
 
 const FRESH = /\b(today|current|currently|latest|upcoming|this week|this month|this year|now|recent|deadline|open house|calendar|chair|faculty|admissions?|requirements?|courses?|catalog|url|website|link)\b/i;
 const result = (status, answerText) => Object.freeze({ kind: 'live_web', status, answerText, citations: [], retrievedAt: null });
+const UNVERIFIED_RESEARCH = 'I could not verify a complete answer to every part of that question from the available sources. Please check authoritative sources or use the scripted guides.';
 
 // A historical golf-course demonstration is not a request for academic courses.
 export const isFreshPublicQuestion = question => typeof question === 'string' && FRESH.test(question.replace(/golf[- ]courses?/gi, 'golf grounds'));
@@ -113,7 +114,7 @@ export function createGuideWebSearch(options) {
             validationOperation = 'research_generation'; validationCategory = 'draft_rejected';
             const draft = await options.writeResearch({ question: plan.originalQuestion ?? question, previousQuestion: plan.previousQuestion ?? null,
               policy, approvedFacts: plan.approvedFacts ?? [], externalEvidence, sources: unique }, invocation);
-            if (!draft) return result('unavailable', 'Live information could not be verified. Please check authoritative sources or use the scripted guides.');
+            if (!draft) return result('unavailable', UNVERIFIED_RESEARCH);
             answerText = draft.answerText; citationText = answerText; finalCitations = draft.citations;
             unique = uniqueGuideCitations(finalCitations, policy);
             if (guideAnswerText(answerText, unique, policy) !== answerText) throw new Error();
@@ -123,7 +124,7 @@ export function createGuideWebSearch(options) {
             policy, answerText, citationText, approvedFacts: plan?.approvedFacts ?? [], externalEvidence, citations: finalCitations }, invocation);
           // The verifier reports its allowlisted reason. Do not overwrite it with
           // a second generic diagnostic, or treat an arbitrary truthy value as success.
-          if (check === false) return result('unavailable', 'Live information could not be verified. Please check authoritative sources or use the scripted guides.');
+          if (check === false) return result('unavailable', UNVERIFIED_RESEARCH);
           if (check?.verified !== true || !Array.isArray(check.evidenceIds) || !check.evidenceIds.length ||
               new Set(check.evidenceIds).size !== check.evidenceIds.length ||
               check.evidenceIds.some(id => !externalEvidence.some(e => e.id === id))) throw new Error();
@@ -140,7 +141,7 @@ export function createGuideWebSearch(options) {
       } catch (error) {
         if (error instanceof GuideEvidenceFetchError) validationDetail = error.detail;
         if (!(error instanceof OpenAIResponseClientError)) diagnose({ operation: validationOperation, category: validationCategory, upstreamStatus: 200, detail: validationDetail });
-        return result('unavailable', 'Live information could not be verified. Please check authoritative sources or use the scripted guides.');
+        return result('unavailable', UNVERIFIED_RESEARCH);
       }
     }
   });

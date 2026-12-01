@@ -24,17 +24,23 @@ export function automaticResearchPlan(knowledge, input, decision) {
   const question = input.question;
   const lexical = knowledge.retrieve(question);
   const topicId = decision.topicId;
-  let anchor = approvedAnchor(knowledge, topicId, input.requestId, input.schemaVersion);
-  if (!anchor && topicId && decision.factIds.length) {
-    const text = knowledge.createEvidenceBoundAnswer(decision.factIds);
+  // Automatic research keeps the planner's bounded, validated evidence for ALL
+  // subjects. Never substitute a topic's arbitrary first two records.
+  let anchor = null;
+  const ids = decision.factIds;
+  let invalidEvidence = !Array.isArray(ids) || (topicId ? !knowledge.getTopic(topicId) || ids.length < 1 || ids.length > 4 ||
+    new Set(ids).size !== ids.length || ids.some(id => knowledge.getFact(id)?.topicId !== topicId) : ids.length !== 0);
+  if (!invalidEvidence && topicId) {
+    const text = knowledge.createEvidenceBoundAnswer(ids);
     if (text && text.length <= 800) anchor = { schemaVersion: input.schemaVersion, requestId: input.requestId,
-      outcome: 'answered', answerText: text, factReferences: knowledge.createFactReferences(decision.factIds), topicId,
+      outcome: 'answered', answerText: text, factReferences: knowledge.createFactReferences(ids), topicId,
       specialistNpcId: null, destinationZoneId: null, canonicalDirections: null, knowledgeVersion: knowledge.knowledgeVersion,
       error: null, ...(input.schemaVersion !== '1.0' ? { specialistName: null, destinationZoneName: null } : {}) };
+    else invalidEvidence = true;
   }
   const actualUnit = /\b(?:room\s*116|this (?:machine|printer|unit)|our (?:machine|printer|unit)|installed)\b/i.test(question);
   const identity = /\b(?:manufacturer|serial|what model|which model|model number|voltage|power rating|build date|operating permission)\b/i.test(question);
-  const blocked = unsafeGuideResearchIntent(question) || unsafeGuideResearchIntent(decision.researchQuestion) ||
+  const blocked = invalidEvidence || unsafeGuideResearchIntent(question) || unsafeGuideResearchIntent(decision.researchQuestion) ||
     lexical.outcome === 'conflict' || /evidence_excluded|reviewed_ambiguous_terminology/.test(lexical.reason ?? '') ||
     (actualUnit && (!anchor || identity)) || (/\broom\s*116\b/i.test(question) &&
       !/^(?:continuous-sheet-folding|script-room116-project-2)$/.test(anchor?.topicId ?? ''));

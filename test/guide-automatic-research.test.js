@@ -13,6 +13,10 @@ import release from '../src/guide-browser-release.json' with { type: 'json' };
 import knowledge from '../worker/knowledge/approved.v1.json' with { type: 'json' };
 import { createStaticApprovedKnowledgeLoader } from '../worker/src/approved-knowledge.js';
 import { createGuideQuestionPlanner } from '../worker/src/guide-question-planner.js';
+import { automaticResearchPlan } from '../worker/src/guide-research-plan.js';
+
+const comparisonQuestion="What's the difference between the tennis ball collector and the underwater golf ball collector in Room 116, and what challenges would each one face?";
+const comparisonIds=['fact-script-room116-project-2-tennis-mech','fact-script-room116-project-2-golf-intro','fact-script-room116-project-2-golf-rake','fact-script-room116-project-2-golf-drive'];
 
 const factId = 'fact-script-room116-project-3-process';
 const localPlan = data => {
@@ -53,6 +57,72 @@ function setup(options = {}) {
     webConsent: true, researchAuthorization: GUIDE_RESEARCH_AUTHORIZATION, previousQuestion: null });
   return { env, storage, calls, sources, requests, post, client, body };
 }
+
+test('A then B: complete comparison uses selected anchors plus independently cited general considerations, follow-up uses proposed metrics locally',async()=>{
+ const url='https://www.nist.gov/engineering/fixture-collection-principles';
+ const general='For wheeled pickup designs, general challenges include consistent contact with scattered objects. For tracked underwater retrieval designs, general considerations include mobility on irregular surfaces and collection capacity.';
+ const ids=['fact-script-room116-project-2-tennis-metrics','fact-script-room116-project-2-ise-metrics'],seen=[];
+ const complete=value=>Response.json({status:'completed',output:[{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:JSON.stringify(value)}]}]});
+ const s=setup({planFor:data=>data.question===comparisonQuestion
+  ? {outcome:'research',topicId:'script-room116-project-2',factIds:comparisonIds,researchPolicy:'engineering-references-v1',researchQuestion:'General design considerations for wheeled ball pickup and tracked underwater ball retrieval; not measured prototype results.'}
+  : {outcome:'matched',topicId:'script-room116-project-2',factIds:ids,answerText:ids.map(id=>knowledge.facts.find(f=>f.id===id).content).join(' '),researchPolicy:null,researchQuestion:null},
+  changeSearch:raw=>{raw.output[0].action.sources=[{type:'url',url}];const o=raw.output[1].content[0];o.text=general;o.annotations=[{type:'url_citation',title:'Synthetic engineering principles',url,start_index:0,end_index:general.length}];},
+  sourceFetch:async target=>{assert.equal(target,url);return new Response('<main><p>'+general+'</p></main>',{headers:{'Content-Type':'text/html'}});},
+  providerResponse:body=>{seen.push(body);if(body.text?.format?.name==='guide_research_draft'){
+    const data=JSON.parse(body.input[1].content[0].text);assert.deepEqual(data.approvedFacts.map(f=>f.id),comparisonIds);
+    return complete({answersQuestion:true,sentences:[{text:general,evidenceIds:[data.externalEvidence[0].id]}]});
+   }if(body.text?.format?.name==='guide_research_check'){
+    const data=JSON.parse(body.input[1].content[0].text),supported=data.externalEvidence[0].excerpt.includes(data.answerText)&&data.citations[0].url===url;
+    assert.deepEqual(data.approvedFacts.map(f=>f.id),comparisonIds);assert.match(body.input[0].content[0].text,/COMBINED/);
+    return complete({verified:supported,reason:supported?'supported':'unsupported_claim',evidenceIds:supported?[data.externalEvidence[0].id]:[]});
+   }return null;}});
+ const first=await s.client.ask(comparisonQuestion);assert.equal(first.status,'answered');assert.deepEqual(first.approvedLocal.factReferences.map(f=>f.factId),comparisonIds);
+ assert.match(first.approvedLocal.answerText,/tennis/);assert.match(first.approvedLocal.answerText,/golf/);assert.equal(first.answerText,general);
+ assert.equal(first.verification,'external-evidence-v1');assert.equal(seen.length,4);assert.deepEqual(first.citations.map(c=>c.url),[url]);
+ const next=await s.client.ask('Okay, but how would we measure which one performs better?');assert.equal(next.response.outcome,'answered');
+ assert.match(next.response.answerText,/not reported/);assert.equal(seen.length,6);assert.ok(seen.slice(4).every(c=>c.tools.length===0));
+ assert.equal(JSON.parse(seen[4].input[1].content[0].text).previousQuestion,comparisonQuestion);
+ assert.equal(s.storage.data.get('ledger').lifetimeSpent,1092900);assert.equal(s.storage.data.get('ledger').lifetimeAttempts,6);
+});
+
+test('research handoff retains selected subjects and rejects unknown, duplicate, cross-topic and oversized evidence',async()=>{
+ const loaded=await createStaticApprovedKnowledgeLoader(knowledge)(),request={question:comparisonQuestion,requestId:'anchor-check',schemaVersion:'1.1'};
+ const decision={topicId:'script-room116-project-2',factIds:comparisonIds,researchPolicy:'engineering-references-v1',researchQuestion:'Compare general collection principles.'};
+ const p=automaticResearchPlan(loaded,request,decision);assert.equal(p.eligible,true);assert.deepEqual(p.approvedFacts.map(f=>f.id),comparisonIds);
+ for(const factIds of [['invented'],[comparisonIds[0],comparisonIds[0]],[factId],comparisonIds.concat(comparisonIds[0])])
+  assert.equal(automaticResearchPlan(loaded,request,{...decision,factIds}).eligible,false);
+ assert.equal(automaticResearchPlan({...loaded,createEvidenceBoundAnswer:()=> 'x'.repeat(801)},request,decision).eligible,false);
+});
+
+test('D: exact Rutgers calendar request retains the four-call official-source path and evidence-first verification',async()=>{
+ const question='When does the spring 2027 semester start at Rutgers New Brunswick? Can you check the official university calendar?';
+ const url='https://scheduling.rutgers.edu/academic-calendar/',claim='Spring Semester Begins Tue, January 19, 2027';
+ const completed=value=>Response.json({status:'completed',output:[{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:JSON.stringify(value)}]}]});
+ for(const available of [true,false]){
+  const seen=[],s=setup({planFor:()=>researchPlan('Rutgers New Brunswick Spring 2027 official calendar','rutgers-official-v1'),
+   sourceFetch:async target=>{assert.equal(target,url);return new Response('<main><h2>Rutgers New Brunswick calendar</h2><table><tr><th>Event 2026-2027</th></tr><tr><td>'+
+    (available?claim:'No spring semester date is supplied by this synthetic document.')+'</td></tr></table></main>',{headers:{'Content-Type':'text/html; charset=UTF-8'}});},
+   providerResponse:body=>{seen.push(body);if(body.tools.length)return Response.json({status:'completed',output:[
+    {type:'web_search_call',status:'completed',action:{type:'search',sources:[{type:'url',url}]}},
+    {type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:claim,annotations:[{type:'url_citation',title:'Synthetic calendar excerpt',url,start_index:0,end_index:claim.length}]}]}]});
+    if(body.text?.format?.name==='guide_research_draft'){const data=JSON.parse(body.input[1].content[0].text),supported=data.externalEvidence[0].excerpt.includes(claim);
+     return completed({answersQuestion:supported,sentences:supported?[{text:claim,evidenceIds:[data.externalEvidence[0].id]}]:[]});}
+    if(body.text?.format?.name==='guide_research_check'){const data=JSON.parse(body.input[1].content[0].text),supported=data.externalEvidence[0].excerpt.includes(data.answerText)&&data.citations[0].url===url;
+     return completed({verified:supported,reason:supported?'supported':'unsupported_claim',evidenceIds:supported?[data.externalEvidence[0].id]:[]});}
+    return null;}});
+  const r=await s.post(s.body(question)),body=await r.json();assert.deepEqual(seen[1].tools[0].filters.allowed_domains,['rutgers.edu']);
+  if(available){assert.equal(body.status,'answered');assert.equal(body.answerText,claim);assert.equal(body.sourcePolicy,'rutgers-official-v1');
+   assert.equal(body.researchVerification,'retrieved-evidence-v1');assert.equal(r.headers.get('X-Guide-Provider-Calls'),'4');assert.equal(body.citations[0].url,url);}
+  else{assert.equal(body.status,'unavailable');assert.deepEqual(body.citations,[]);assert.equal(r.headers.get('X-Guide-Provider-Calls'),'3');}
+ }
+ // Synthetic Responses transport plus a table excerpt, never live-model acceptance.
+});
+
+test('A: missing external support never becomes a complete engineering comparison',async()=>{
+ const s=setup({planFor:()=>({outcome:'research',topicId:'script-room116-project-2',factIds:comparisonIds,researchPolicy:'engineering-references-v1',researchQuestion:'General collection design considerations.'}),verify:false});
+ const r=await s.post(s.body(comparisonQuestion)),body=await r.json();assert.equal(body.status,'unavailable');assert.deepEqual(body.citations,[]);
+ assert.match(body.answerText,/complete answer to every part/);assert.equal(r.headers.get('X-Guide-Provider-Calls'),'4');
+});
 
 test('operate/work and improvised spellings reach GPT unchanged, return equivalent evidence with two full calls and no search', async () => {
   const questions = ['How does the folding machine operate?', 'How does the folding machine work?',

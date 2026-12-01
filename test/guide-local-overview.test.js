@@ -27,6 +27,8 @@ const overview = 'fact-room116-confirmed-projects', tennis = 'fact-script-room11
 const location = 'fact-folding-room116-location', process = 'fact-script-room116-project-3-concept';
 const fact = id => knowledge.facts.find(f => f.id === id);
 const completed = value => Response.json({ status:'completed',output:[{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:JSON.stringify(value)}]}] });
+const collectorQuestion="What's the difference between the tennis ball collector and the underwater golf ball collector in Room 116, and what challenges would each one face?";
+const collectorIds=['fact-script-room116-project-2-tennis-mech','fact-script-room116-project-2-golf-intro','fact-script-room116-project-2-golf-rake','fact-script-room116-project-2-golf-drive'];
 function setup({ answer = fact(overview).content, ids = [overview,tennis,location], primary = 'room116-project-overview', verdict, required = [overview] } = {}) {
   const calls=[], requests=[], responses=[], storage=new GuideMemoryStorage();
   const vars=prepareGuideProfessorProposal(readGuideBaseline()).profiles.live.vars;
@@ -42,9 +44,13 @@ function setup({ answer = fact(overview).content, ids = [overview,tennis,locatio
       // claim must occur in ACTUAL supplied immutable facts, or the verdict rejects.
       const supported=required.every(id=>data.evidence.some(e=>e.id===id&&data.answerText.includes(e.text)));
       const extractSupported = data.approvedExtract && required.every(id=>data.evidence.some(e=>e.id===id&&data.approvedExtract.answerText.includes(e.text)));
-      return completed(verdict??(data.approvedExtract
+      let result=verdict??(data.approvedExtract
         ? {selection:supported?'generated':extractSupported?'approved_extract':'neither',rejection:supported?'none':'unsupported_claim',usedFactIds:supported||extractSupported?required:[]}
-        : {grounded:supported,answersQuestion:supported,usedFactIds:supported?required:[]}));
+        : {grounded:supported,answersQuestion:supported,usedFactIds:supported?required:[]});
+      if(data.approvedExtract&&result?.selection&&!Object.hasOwn(result,'generatedGrounded')) result={
+        generatedGrounded:result.rejection!=='unsupported_claim',generatedComplete:result.selection==='generated',
+        extractGrounded:result.selection==='approved_extract',extractComplete:result.selection==='approved_extract',...result};
+      return completed(result);
     }});
   let nonce=0;
   const client=createHostedGuideClient({enabled:true,automaticResearch:true,publicAccess:true,expoProfile:'core-expo-2026-v1',timeoutMs:45000,
@@ -52,6 +58,35 @@ function setup({ answer = fact(overview).content, ids = [overview,tennis,locatio
     fetchImpl:async(url,init)=>{requests.push(JSON.parse(init.body));const r=await handler(new Request(url,{...init,headers:{...init.headers,Origin:'https://jl42r.github.io','CF-Connecting-IP':'192.0.2.8'}}),env);responses.push(r.clone());return r;}});
   return {calls,requests,responses,storage,client};
 }
+for(const selection of ['generated','approved_extract','neither'])test('grounded descriptions cannot complete the collector comparison/challenges question: '+selection,async()=>{
+ const s=setup({answer:'Both collectors gather balls using different pickup and mobility designs.',ids:collectorIds,primary:'script-room116-project-2',
+  verdict:{selection,rejection:selection==='generated'?'none':'question_not_answered',generatedGrounded:true,generatedComplete:false,
+   extractGrounded:true,extractComplete:false,usedFactIds:selection==='neither'?[]:collectorIds}});
+ await s.client.ask(collectorQuestion);assert.equal(s.responses[0].status,503);assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),'question_not_answered');
+ assert.equal(s.calls.length,2);assert.equal(s.responses[0].headers.get('X-Guide-Verification'),'rejected');
+ assert.equal(s.responses[0].headers.get('X-Guide-Answer-Source'),null);assert.equal(s.storage.data.get('ledger').lifetimeSpent,192080);
+ const data=JSON.parse(s.calls[1].input[1].content[0].text);assert.equal(data.approvedExtract.answerText,collectorIds.map(id=>fact(id).content).join(' '));
+ assert.equal(data.approvedExtract.answerText.length,527);assert.equal(s.calls[1].max_output_tokens,200);
+});
+test('natural collector measurement follow-up uses supported proposed metrics, never invented test results',async()=>{
+ const ids=['fact-script-room116-project-2-tennis-metrics','fact-script-room116-project-2-ise-metrics'];
+ const s=setup({answer:ids.map(id=>fact(id).content).join(' '),ids,primary:'script-room116-project-2',required:ids});
+ const first='What collector performance measures are documented?';assert.equal((await s.client.ask(first)).response.outcome,'answered');
+ const r=await s.client.ask('Okay, but how would we measure which one performs better?');assert.equal(r.response.outcome,'answered');
+ assert.match(r.response.answerText,/not reported/);assert.match(r.response.answerText,/pickup rate/);assert.equal(s.calls.length,4);
+ assert.equal(JSON.parse(s.calls[2].input[1].content[0].text).previousQuestion,first);
+});
+test('grounding and completeness are independent; complete but fabricated content cannot be selected',async()=>{
+ const s=setup({answer:'P1 has a laser cutter and verified 99 percent efficiency.',verdict:{selection:'generated',rejection:'none',generatedGrounded:false,generatedComplete:true,
+ extractGrounded:false,extractComplete:false,usedFactIds:[overview]}});await s.client.ask('What projects and measured results are in the room?');
+ assert.equal(s.responses[0].status,503);assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),'unsupported_claim');
+});
+for(const change of [{generatedGrounded:undefined},{extractComplete:'true'},{generatedComplete:null}])
+test('missing or nonboolean completeness judgments fail closed: '+JSON.stringify(change),async()=>{
+ const s=setup({answer:'A draft about the documented projects.',verdict:{selection:'approved_extract',rejection:'unsupported_claim',
+  generatedGrounded:false,generatedComplete:false,extractGrounded:true,extractComplete:true,usedFactIds:[overview],...change}});
+ await s.client.ask("Can you tell me what's in Room 116?");assert.equal(s.responses[0].status,503);assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),'verifier_shape');
+});
 for(const question of ["Can you tell me what's in Room 116?",'What projects are in Room 116?','Room 116 whats there pls','116 room projects — could you give me an overview?','Who can tell me about the machines there?'])
 test('natural overview uses approved evidence, accepts a sufficient subset and never searches: '+question,async()=>{
   const s=setup(),r=await s.client.ask(question);assert.equal(r.response.outcome,'answered');assert.equal(r.response.answerText,fact(overview).content);

@@ -65,7 +65,8 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'pub
       if (automatic && text && JSON.parse(text).text?.format?.name === 'guide_grounding_choice') {
         const data = JSON.parse(JSON.parse(text).input[1].content[0].text);
         return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
-          text: JSON.stringify({ selection: 'approved_extract', rejection: 'unsupported_claim', usedFactIds: data.approvedExtract.factIds }) }] }] });
+          text: JSON.stringify({ selection: 'approved_extract', rejection: 'unsupported_claim', generatedGrounded: false, generatedComplete: false,
+            extractGrounded: true, extractComplete: true, usedFactIds: data.approvedExtract.factIds }) }] }] });
       }
       return technicalTransport(request.url, { method: request.method, redirect: 'manual', credentials: 'omit',
         headers: Object.fromEntries(request.headers), ...(text !== null ? { body: text } : {}) });

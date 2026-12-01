@@ -4,6 +4,19 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Explicit answer completeness and selected research evidence prepared locally
+- Integrated PR #100 at `f25a98f`, retaining its exact `DESIGN.md` and PR #99
+  instructions. Calendar/source repair `d249d0c` remains included unchanged.
+- Local verification now reports grounding and completeness separately for each
+  candidate; a selected incomplete answer is rejected server-side. Complete
+  approved extracts keep their explicit rejected-draft label. No retry added.
+- Automatic research preserves the bounded validated facts selected for every
+  subject instead of substituting a topic's first two facts. Mixed answers check
+  completeness across the displayed approved facts and cited general explanation.
+- Full suite: 1,316 passed; real-model acceptance is still required. No push,
+  deployment, paid request, profile change or durable-ledger mutation. See
+  `docs/GUIDE_ANSWER_COMPLETENESS.md` for release guards and remaining limits.
+
 ### Official source decoding and table extraction repaired locally
 - Confirmed verification-only production and unchanged main `1f015c0`. Read-only
   GETs reproduced the Registrar calendar's valid legacy HTML failing the UTF-8-only
