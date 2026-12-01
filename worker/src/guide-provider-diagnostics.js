@@ -16,7 +16,9 @@ const DETAILS = new Set(['answer_text', 'policy', 'query_type', 'query_empty', '
   'raw_length', 'visible_length', 'control_character', 'html_markup', 'formatting', 'prompt_injection',
   'credentials', 'unreviewed_approval', 'unit_reference', 'unsafe_instructions', 'directions',
   'verifier_input', 'verifier_json', 'verifier_shape', 'verifier_ids', 'unsupported_claim',
-  'citation_mismatch', 'irrelevant_evidence', 'unsafe_content', 'equipment_attribution', 'normalization_changed', 'out_of_scope', 'question_not_answered']);
+  'citation_mismatch', 'irrelevant_evidence', 'unsafe_content', 'equipment_attribution', 'normalization_changed', 'out_of_scope', 'question_not_answered',
+  'source_url', 'source_http_status', 'source_redirect', 'source_content_type', 'source_encoding', 'source_text_short',
+  'source_timeout', 'source_cancelled', 'source_network', 'source_all_failed']);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
 export function createProviderDiagnosticReporter(callback) {

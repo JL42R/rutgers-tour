@@ -14,6 +14,19 @@ import { researchExcerpt } from '../worker/src/guide-evidence-text.js';
 
 const a = 'https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/', b = 'https://www.nist.gov/engineering/reference', c = 'https://www.mit.edu/reference';
 const gaussian = 'Gaussian elements represent a captured scene reconstructed from photographs.', rendering = 'The elements are projected into a new view to render the captured scene.';
+test('institutional legacy calendar passes the complete four-call pipeline with exact source associations',async()=>{
+ const url='https://registrar.rutgers.edu/fixture/calendar',text='Spring semester begins on January 17, 2034.';
+ const html=Uint8Array.from(Buffer.from('<main><h2>Public calendar\u00a0</h2><table><tr><td>'+text+'</td></tr></table><p>Dates remain subject to official updates.</p></main>','latin1'));
+ const s=setup({policy:'rutgers-official-v1',query:'When does the Spring 2034 semester begin?',claims:[{text,url}],documents:[{url,html}]});
+ const r=await accepted(s,'When does Rutgers Spring 2034 semester begin?');assert.deepEqual(r.citations.map(c=>c.url),[url]);
+ assert.equal(s.checks[0].externalEvidence[0].url,url);assert.ok(s.checks[0].externalEvidence[0].excerpt.includes(text));
+});
+test('explicit corrupt UTF-8 fails before writer/verifier with a safe source detail and no citations',async()=>{
+ const url='https://registrar.rutgers.edu/fixture/calendar',text='Spring semester begins on January 17, 2034.';
+ const s=setup({policy:'rutgers-official-v1',query:'When does Spring 2034 begin?',claims:[{text,url}],documents:[{url,type:'text/html; charset=UTF-8',html:Uint8Array.from([160])}]});
+ const result=await s.browser.ask('When does Rutgers Spring 2034 begin?');assert.equal(result.status,'unavailable');assert.deepEqual(result.citations,[]);
+ assert.equal(s.calls.length,2);assert.equal(s.responses[0].headers.get('X-Guide-Failure-Stage'),'source_fetch');assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),'source_encoding');
+});
 const basic = () => ({ claims: [{ text: gaussian, url: a }], documents: [{ url: a, html: '<main><p>' + gaussian + '</p></main>' }] });
 function setup(scenario) {
   const calls = [], sources = [], checks = [], responses = [], storage = new GuideMemoryStorage();

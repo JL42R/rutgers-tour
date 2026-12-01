@@ -20,7 +20,7 @@ export function researchDocumentText(html, { paragraphs = false } = {}) {
       // Find main only while parsing visible tags, never inside a comment/script.
       if (/^\s*main\b/.test(name) && !mainSeen) { output = ''; mainSeen = true; }
       if (/^\s*\/main\b/.test(name) && mainSeen) break;
-      output += /^\s*\/?(?:p|div|section|article|main|h[1-6]|li|br)\b/.test(lower.slice(i + 1, end)) ? '\n' : ' ';
+      output += /^\s*\/?(?:p|div|section|article|main|h[1-6]|li|br|table|tr)\b/.test(lower.slice(i + 1, end)) ? '\n' : ' ';
       i = end + 1;
     }
   }
@@ -56,7 +56,9 @@ export function researchExcerpt(text, { question = '', answerText = '' } = {}) {
   for (const passage of passages.sort((a,b) => b.score - a.score || a.index - b.index)) {
     const size = encoder.encode(passage.text).length + (selected.length ? 7 : 0);
     if (bytes + size > 2000) continue;
-    selected.push(passage); bytes += size; if (selected.length === 3) break;
+    // A table row may be only a few words. Fill the SAME byte budget with whole
+    // passages rather than arbitrarily stopping after three headings/rows.
+    selected.push(passage); bytes += size;
   }
   return selected.sort((a,b) => a.index - b.index).map(p => p.text).join('\n[...]\n');
 }

@@ -3,7 +3,7 @@ import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.j
 import { uniqueGuideCitations, guideAnswerText } from '../../src/guide-web-result.js';
 import { guideResearchUrl, researchDomains, researchQuestionPolicy, unsafeGuideResearchIntent,
   RUTGERS_RESEARCH_POLICY, TECHNICAL_RESEARCH_POLICY } from '../../src/guide-research-policy.js';
-import { fetchResearchEvidence } from './guide-research-evidence.js';
+import { fetchResearchEvidence, GuideEvidenceFetchError } from './guide-research-evidence.js';
 import { readBoundedJson } from './http-bounds.js';
 import { SEARCH_MODEL } from './guide-search-profile.js';
 import { invalidSearchCharacters, normalizeSearchAnswer, searchAnswerProblem, MAX_SEARCH_CITATION_TEXT_CHARACTERS } from './guide-search-output.js';
@@ -138,6 +138,7 @@ export function createGuideWebSearch(options) {
           // Internal spans refer to citationText, not the normalized public prose.
           citations: Object.freeze(unique.map(({ title, url }) => ({ title, url }))), retrievedAt: new Date().toISOString() });
       } catch (error) {
+        if (error instanceof GuideEvidenceFetchError) validationDetail = error.detail;
         if (!(error instanceof OpenAIResponseClientError)) diagnose({ operation: validationOperation, category: validationCategory, upstreamStatus: 200, detail: validationDetail });
         return result('unavailable', 'Live information could not be verified. Please check authoritative sources or use the scripted guides.');
       }

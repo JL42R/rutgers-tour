@@ -6,9 +6,35 @@ export { researchDocumentText } from './guide-evidence-text.js';
 import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.js';
 
 // Linear bounded text extraction, never HTML execution or rendering. Only a
-// document prefix is read; unreadable, PDF-only and truncated evidence fails closed.
+// document prefix is read; unreadable and PDF-only evidence fails closed.
+export class GuideEvidenceFetchError extends Error {
+  constructor(detail) { super('Research source could not be read.'); this.detail = detail; }
+}
+const sourceError = detail => new GuideEvidenceFetchError(detail);
+
+function decodeDocument(bytes, contentType, truncated) {
+  const html = /^(?:text\/html|application\/xhtml\+xml)(?:;|$)/i.test(contentType);
+  // Header wins. Only inspect passive ASCII metadata at the document start;
+  // nothing is rendered. Explicit UTF-8 must NEVER fall back after corruption.
+  const prefix = new TextDecoder('windows-1252').decode(bytes.subarray(0, 1024));
+  const metadata = prefix.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, '');
+  const label = contentType.match(/;\s*charset\s*=\s*["']?([^\s;"']+)/i)?.[1] ??
+    (html ? metadata.match(/<meta\b[^>]*\bcharset\s*=\s*["']?([a-z0-9_-]+)/i)?.[1] : null);
+  let encoding = 'utf-8';
+  if (label) {
+    try { encoding = new TextDecoder(label).encoding; } catch { throw sourceError('source_encoding'); }
+    if (!['utf-8', 'windows-1252'].includes(encoding)) throw sourceError('source_encoding');
+  }
+  try { return new TextDecoder(encoding, { fatal: true }).decode(bytes, { stream: truncated }); }
+  catch {
+    // Legacy HTML without a charset uses the Western HTML fallback. Keep UTF-8
+    // for valid undeclared pages; plain text/explicit encodings stay strict.
+    if (label || !html) throw sourceError('source_encoding');
+    return new TextDecoder('windows-1252', { fatal: true }).decode(bytes);
+  }
+}
 async function documentPrefix(response, maximum = 131072) {
-  const reader = response.body?.getReader(); if (!reader) throw new Error();
+  const reader = response.body?.getReader(); if (!reader) throw sourceError('source_text_short');
   const chunks = []; let count = 0;
   try {
     while (count < maximum) {
@@ -19,41 +45,47 @@ async function documentPrefix(response, maximum = 131072) {
   } finally { reader.releaseLock(); }
   const bytes = new Uint8Array(count); let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
-  // A byte cap may bisect the final UTF-8 character. Discard only that incomplete
-  // trailing character at the cap; malformed interior bytes still fail closed.
-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes, { stream: count >= maximum });
+  // A byte cap may bisect the final UTF-8 character. The UTF-8 decoder discards
+  // only that incomplete trailing character; declared UTF-8 corruption rejects.
+  return decodeDocument(bytes, response.headers.get('content-type') ?? '', count >= maximum);
 }
 
 export async function fetchResearchEvidence(citations, fetchImpl, signal, { allowPartial = false, policy = TECHNICAL_RESEARCH_POLICY, question = '', answerText = '' } = {}) {
   const urls = [...new Set(citations.map(c => guideResearchUrl(c.url, policy)))];
-  if (urls.includes(null) || urls.length < 1 || urls.length > 3) throw new Error('Unbounded research evidence.');
+  if (urls.includes(null) || urls.length < 1 || urls.length > 3) throw sourceError('source_url');
   const tasks = urls.map(async (url, i) => {
     const controller = new AbortController(); let response;
     const cancel = () => controller.abort(); signal?.addEventListener('abort', cancel, { once: true });
     let timer;
     try {
-      if (signal?.aborted) throw new Error();
+      if (signal?.aborted) throw sourceError('source_cancelled');
       return await Promise.race([new Promise((resolve, reject) => {
-        timer = setTimeout(() => { controller.abort(); void response?.body?.cancel().catch(() => {}); reject(new Error('Evidence timeout.')); }, 5000);
-        controller.signal.addEventListener('abort', () => reject(new Error('Evidence cancelled.')), { once: true });
+        timer = setTimeout(() => { reject(sourceError('source_timeout')); controller.abort(); void response?.body?.cancel().catch(() => {}); }, 5000);
+        controller.signal.addEventListener('abort', () => reject(sourceError('source_cancelled')), { once: true });
       }), (async () => {
         response = await fetchImpl(url, { method: 'GET', redirect: 'manual', credentials: 'omit',
           headers: { Accept: 'text/html, text/plain, application/xhtml+xml' }, signal: controller.signal });
         if (response.status !== 200 || !/^(?:text\/(?:html|plain)|application\/xhtml\+xml)(?:;|$)/i.test(response.headers.get('content-type') ?? '')) {
-          void response.body?.cancel().catch(() => {}); throw new Error('Unreadable evidence.');
+          void response.body?.cancel().catch(() => {});
+          throw sourceError(response.status >= 300 && response.status < 400 ? 'source_redirect' : response.status !== 200 ? 'source_http_status' : 'source_content_type');
         }
         const raw = await documentPrefix(response);
         const text = /^text\/plain(?:;|$)/i.test(response.headers.get('content-type')) ? raw : researchDocumentText(raw, { paragraphs: true });
         const excerpt = researchExcerpt(text, { question, answerText });
-        if (excerpt.length < 60) throw new Error('Insufficient source text.');
+        if (excerpt.length < 60) throw sourceError('source_text_short');
         return { id: 'external-' + i, url, excerpt };
       })()]);
+    } catch (error) {
+      throw error instanceof GuideEvidenceFetchError ? error : sourceError(controller.signal.aborted ? 'source_cancelled' : 'source_network');
     } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); }
   });
   if (!allowPartial) return Promise.all(tasks);
   const results = await Promise.allSettled(tasks);
   const readable = results.filter(r => r.status === 'fulfilled').map(r => r.value);
-  if (!readable.length) throw new Error('No readable cited source.');
+  if (!readable.length) {
+    const details = new Set(results.map(r => r.reason?.detail));
+    throw sourceError(details.size === 1 ? results[0].reason.detail : 'source_all_failed');
+  }
   return readable;
 }
 

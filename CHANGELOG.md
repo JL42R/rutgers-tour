@@ -4,6 +4,19 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Official source decoding and table extraction repaired locally
+- Confirmed verification-only production and unchanged main `1f015c0`. Read-only
+  GETs reproduced the Registrar calendar's valid legacy HTML failing the UTF-8-only
+  decoder; Scheduling already passed. The historical failed request's cited URLs
+  are unknown, so its exact cause remains unproven.
+- Added bounded legacy-HTML decoding with strict explicit encodings, preserved
+  table-row boundaries and filled the existing 2,000-byte excerpt budget with
+  whole passages. Both supplied real pages now retain their class-start date.
+- Preserved HTTPS/domain/manual-redirect guards, four-call independent research
+  verification, all knowledge, tour features and budgets. Added safe source-failure
+  detail enums. Full suite: 1,304 passed. Local preparation only, no paid calls,
+  push or deployment. See `docs/GUIDE_OFFICIAL_SOURCE_RETRIEVAL.md`.
+
 ### PR #99 integration for local reliability publication
 - Integrated `bf77047` without changing its updated `AGENTS.md`. Retained the
   reviewed `71743b7` runtime and both changelog entries. PRs #94–#99, all 116
