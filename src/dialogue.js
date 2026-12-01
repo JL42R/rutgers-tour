@@ -275,7 +275,7 @@ export class Dialogue {
     actions.append(askButton, cancelButton);
     form.append(input, actions);
     let searchConsent;
-    if (provider?.supportsWebSearch === true) {
+    if (provider?.supportsWebSearch === true && provider?.automaticResearch !== true) {
       const label = document.createElement('label');
       searchConsent = document.createElement('input');
       searchConsent.type = 'checkbox';
@@ -324,7 +324,7 @@ export class Dialogue {
       this.activeQuestionProvider === provider && this.aiRequestVersion === requestVersion;
     this.showQuestionProviderResponse(provider.pendingMessage, true);
     try {
-      const webConsent = searchConsent?.checked === true;
+      const webConsent = provider.automaticResearch === true || searchConsent?.checked === true;
       if (searchConsent) searchConsent.checked = false;
       const outcome = await provider.ask(question, { webConsent });
       if (!acceptsResult() || outcome?.stale) return;

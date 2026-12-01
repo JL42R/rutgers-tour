@@ -445,7 +445,7 @@ export function createGuideHandler(options = {}) {
     modelTimeoutMs: positiveInteger(options.modelTimeoutMs, DEFAULT_MODEL_TIMEOUT_MS)
   });
 
-  return async function handleGuideRequest(request) {
+  return async function handleGuideRequest(request, internalDecision = null) {
     if (!request || !request.headers || typeof request.method !== 'string') {
       return httpError('invalid_request', 'Expected a Request object.', 400, null);
     }
@@ -540,7 +540,7 @@ export function createGuideHandler(options = {}) {
       );
     }
 
-    const quality = { resolution: 'lexical', generation: 'not_called', verification: 'not_run' };
+    const quality = { resolution: internalDecision ? 'model-directed' : 'lexical', generation: 'not_called', verification: 'not_run' };
     const withQuality = response => {
       response.headers.set('X-Guide-Resolution', quality.resolution);
       response.headers.set('X-Guide-Generation', quality.generation);
@@ -572,7 +572,7 @@ export function createGuideHandler(options = {}) {
       return matchQuestion(question, topics, matcherOptions);
     };
     let retrievalQuestion = parsed.value.question;
-    if (settings.answerMode === 'grounded') {
+    if (settings.answerMode === 'grounded' && !internalDecision) {
       if (!context.lastTopicId && /\bone approved record\b.*\banother\b/i.test(retrievalQuestion)) {
         return validatedGuideResponse(baseEnvelope(requestId, knowledge.knowledgeVersion, {
           outcome: 'clarify', answerText: 'Which project and source records should I compare?'
@@ -586,12 +586,16 @@ export function createGuideHandler(options = {}) {
         retrievalQuestion = previous.label;
       } else retrievalQuestion = conversationalRetrievalQuestion(retrievalQuestion);
     }
-    let resolution = resolveWorkerQuestion(
+    let resolution = internalDecision ? { result: matchedRetrievalResult(internalDecision.retrieval, knowledge), state: context } : resolveWorkerQuestion(
       retrievalQuestion,
       knowledge,
       context,
       approvedRetrievalMatcher
     );
+    if (internalDecision) {
+      retrieval = internalDecision.retrieval;
+      if (!resolution.result || !['answer', 'route'].includes(resolution.result.type)) return httpError('invalid_request', 'Invalid internal plan.', 503, origin.origin, true);
+    }
     if (settings.resolveEvidence && ['fallback', 'clarify'].includes(resolution.result.type) &&
         canResolveGuideEvidence(retrieval, parsed.value.question)) {
       quality.resolution = 'semantic';
@@ -649,7 +653,7 @@ export function createGuideHandler(options = {}) {
     let modelOutput;
     let generated = true;
     try {
-      modelOutput = await invokeModel(
+      modelOutput = internalDecision ? internalDecision.modelOutput : await invokeModel(
         settings.model,
         modelRequest,
         request.signal,
@@ -732,6 +736,7 @@ export function createGuideHandler(options = {}) {
         const verified = await invokeModel({ generateResponse: (data, invocation) =>
           settings.answerVerifier.verifyAnswer(data, invocation) }, {
           question: parsed.value.question, answerText: modelValidation.value.answerText,
+          previousQuestion: internalDecision?.previousQuestion ?? null,
           facts: modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }))
         }, request.signal, quality.resolution === 'semantic' ? Math.min(12000, settings.modelTimeoutMs) : settings.modelTimeoutMs, settings.diagnose);
         quality.verification = verified === true ? 'passed' : 'rejected';

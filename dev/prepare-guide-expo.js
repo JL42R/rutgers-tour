@@ -10,10 +10,10 @@ import { prepareGuideProfessorProposal, professorCapacity, requirePreviousGuideV
 // Local profile generation / read-only inspection only; no deploy, push or paid I/O.
 const digest = value => createHash('sha256').update(value).digest('hex');
 const sourcePaths = () => execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--',
-  'worker/src', 'worker/knowledge', 'src/guide-*.js', 'src/guide-*.json',
+  'worker/src', 'worker/knowledge', 'src/guide-*.js', 'src/guide-*.json', 'src/dialogue.js',
   'dev/guide-expo-proposal.js', 'dev/guide-professor-proposal.js', 'dev/prepare-guide-expo.js', 'dev/deploy-guide-event.ps1',
   'dev/guide-cloudflare-admin.js', 'dev/guide-activation.js', 'dev/guide-production-route.js', 'worker/wrangler.jsonc'],
-  { encoding: 'utf8' }).trim().split(/\r?\n/).filter(p => p && p !== 'src/guide-hosted-config.js').sort();
+  { encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean).sort();
 const sourceHash = () => digest(sourcePaths().map(p => p + '\n' + digest(readFileSync(p))).join('\n'));
 try {
   const mode = process.argv[2], professor = process.argv[3] === '--professor';

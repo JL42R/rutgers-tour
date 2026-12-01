@@ -26,6 +26,7 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
   retrievalProfile = knowledge === releasedKnowledge ? releasedProfile : undefined, fetchImpl = globalThis.fetch,
   publicAccess = false, challengeFetchImpl = globalThis.fetch, sourceFetchImpl = fetchImpl } = {}) {
   return async function fetchGuide(request, env) {
+    const requestStarted = performance.now();
     const origin = request.headers.get('origin');
     const allowed = origin === PRODUCTION_TOUR_ORIGIN;
     const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Origin',
@@ -121,6 +122,7 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
       const response = await (url.pathname === '/guide-assist' ? runtime.handleAssistantRequest : runtime.handleRequest)(request);
       response.headers.set('X-Guide-Provider-Calls', String(providerCalls));
       response.headers.set('X-Guide-Local-Model', env.GUIDE_OPENAI_MODEL);
+      response.headers.set('X-Guide-Elapsed-Ms', String(Math.round(performance.now() - requestStarted)));
       if (env.GUIDE_STAGING_TEST_MODE && providerDiagnostic) {
         return new Response(JSON.stringify({ ...await response.json(), diagnostic: providerDiagnostic }), { status: response.status, headers: response.headers });
       }

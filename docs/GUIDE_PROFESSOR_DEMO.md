@@ -1,5 +1,10 @@
 # December 1 professor demonstration and December 2 expo
 
+**Latest authorized preparation:** [GUIDE_AUTOMATIC_RESEARCH.md](GUIDE_AUTOMATIC_RESEARCH.md)
+supersedes this document's checkbox, retrieval, call-count, capacity and latency
+assumptions. Publishing the new frontend is required for disclosed automatic
+research; the guarded professor/expo budgets and emergency rollback are unchanged.
+
 Prepared November 30, 2026. Professor demonstration: **December 1 at 2:00 PM
 Eastern**. Expo: **December 2**. Additional $100 is expected December 1 **after
 5 PM**, too late to fund the professor demonstration. The owner verified **$9.98

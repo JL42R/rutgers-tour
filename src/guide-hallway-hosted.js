@@ -2,6 +2,7 @@ import { createHostedGuideClient, renderApprovedGuideResult, GUIDE_DISABLED_MESS
 import { renderGuideWebResult, guideAnswerText } from './guide-web-result.js';
 import { createGuideTurnstile } from './guide-turnstile.js';
 import { TECHNICAL_RESEARCH_POLICY } from './guide-research-policy.js';
+import { GUIDE_RESEARCH_DISCLOSURE } from './guide-research-authorization.js';
 
 /** Adapts the validated hosted client to the existing hallway-only provider UI. */
 export function createHostedHallwayQuestionProvider(config) {
@@ -16,7 +17,8 @@ export function createHostedHallwayQuestionProvider(config) {
   const errorMessage = 'The CORE Guide is unavailable. Please try again later or use the scripted guides.';
   return Object.freeze({
     npcId: 'hallway-guide', questionButtonLabel: 'Ask the CORE Guide', offerFromStart: true, supportsWebSearch: enabled,
-    disclosure: enabled ? 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.' : inactiveMessage,
+    automaticResearch: enabled && config.automaticResearch === true,
+    disclosure: enabled ? (config.automaticResearch ? GUIDE_RESEARCH_DISCLOSURE : 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.') : inactiveMessage,
     prompt: 'What would you like to know about Rutgers ISE, this tour or the engineering behind the equipment?',
     inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about the tour, equipment or engineering',
     validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Checking the CORE Guide…', errorMessage,
@@ -32,7 +34,7 @@ export function createHostedHallwayQuestionProvider(config) {
         response = `${result.response.outcome === 'answered' ? 'Approved local tour knowledge. ' : ''}${guideAnswerText(result.response.answerText, [])}` +
           (result.response.canonicalDirections ? ` Directions: ${result.response.canonicalDirections}` : '') +
           (sources.length ? ` Sources: ${sources.join('; ')}.` : '') +
-          (result.webSearchAvailable ? ' You can enable live web research for an additional sourced explanation.' : '');
+          (result.webSearchAvailable && !config.automaticResearch ? ' You can enable live web research for an additional sourced explanation.' : '');
       } else if (result.kind === 'live_web' && result.status === 'answered') {
         const label = result.sourcePolicy === TECHNICAL_RESEARCH_POLICY
           ? 'Externally researched general engineering, separate from approved tour facts.'
@@ -47,7 +49,7 @@ export function createHostedHallwayQuestionProvider(config) {
       if (result?.kind === 'approved_local') {
         container.textContent = '';
         renderApprovedGuideResult(container, result.response, config.release);
-        if (result.webSearchAvailable) {
+        if (result.webSearchAvailable && !config.automaticResearch) {
           const hint = document.createElement('p');
           hint.textContent = 'You can enable live web research for an additional sourced explanation.';
           container.appendChild(hint);

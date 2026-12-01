@@ -7,25 +7,30 @@ import { build } from 'esbuild';
 import { resolve, sep } from 'node:path';
 import release from '../worker/knowledge/approved.v1.json' with { type: 'json' };
 import { fakeTechnicalGuideFetch } from '../test-support/guide-technical-fixtures.js';
+import { fakeAutomaticGuideFetch } from '../test-support/guide-automatic-fixtures.js';
 import { prepareGuideProfessorProposal } from './guide-professor-proposal.js';
 import { readGuideBaseline, setHostedGuideActivation } from './guide-activation.js';
 
 // Real Chromium CORS and actual NPC dialogue; ALL network/provider/challenge I/O mocked.
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical'].includes(process.argv[2]))) throw new Error('Use no argument, --disabled, --tour, --offline, --offline-touch or --technical.');
-const technical = process.argv[2] === '--technical';
-const technicalTransport = fakeTechnicalGuideFetch();
+if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical', '--automatic'].includes(process.argv[2]))) throw new Error('Unknown browser regression mode.');
+const automatic = process.argv[2] === '--automatic';
+const technical = process.argv[2] === '--technical' || automatic;
+const technicalTransport = automatic ? fakeAutomaticGuideFetch() : fakeTechnicalGuideFetch();
 const disabled = process.argv[2] === '--disabled';
 const offline = ['--offline', '--offline-touch'].includes(process.argv[2]);
 const touch = process.argv[2] === '--offline-touch';
 const tour = process.argv[2] === '--tour' || offline;
 // Offline preview intentionally requires the hosted switch off. Supply that
 // development fixture only to these in-memory bundles; never edit tracked config.
-const fixturePlugins = offline ? [{ name: 'offline-hosted-config-fixture', setup(builder) {
-  builder.onLoad({ filter: /[\\/]guide-hosted-config\.js$/ }, async args => ({
-    contents: setHostedGuideActivation(await readFile(args.path, 'utf8'), false), loader: 'js'
-  }));
-} }] : [];
+const fixturePlugins = [{ name: 'hosted-config-test-fixture', setup(builder) {
+  builder.onLoad({ filter: /[\\/]guide-hosted-config\.js$/ }, async args => {
+    let contents = await readFile(args.path, 'utf8');
+    if (!automatic) contents = contents.replace('automaticResearch: true', 'automaticResearch: false');
+    if (offline) contents = setHostedGuideActivation(contents, false);
+    return { contents, loader: 'js' };
+  });
+} }];
 const browserOrigin = offline ? 'http://127.0.0.1:5173' : 'https://jl42r.github.io';
 const require = createRequire(new URL('../worker/package.json', import.meta.url));
 const { Miniflare, convertV4MiniflareOptions } = require('miniflare');
@@ -192,19 +197,21 @@ window.browserCheck = (async () => {
     if(!button.disabled)throw new Error('Challenge did not gate Ask');
     await new Promise(r=>setTimeout(r,20));if(!d.getFocusableControls().includes(form.querySelector('iframe')))throw new Error('Challenge frame is unreachable by keyboard');
     [...form.querySelectorAll('button')].find(b=>b.textContent==='Verify test visitor').click();
-    if(button.disabled)throw new Error('Challenge did not enable Ask');const consent=form.querySelector('input[type=checkbox]');consent.checked=web;
+    if(button.disabled)throw new Error('Challenge did not enable Ask');const consent=form.querySelector('input[type=checkbox]');
+    if(${automatic}){if(consent||!d.textEl.textContent.includes('By asking, you send your question'))throw new Error('Automatic research disclosure/checkbox failed');}
+    else consent.checked=web;
     // Native HTML constraint validation: reject whitespace, then exercise PR #93
     // through an input event and requestSubmit, with the SAME form/proof/consent.
     input.value='   ';form.requestSubmit();
     if(!input.validity.customError||d.aiSubmitting)throw new Error('Whitespace was not rejected before transport');
-    if(consent.checked!==web)throw new Error('Rejected input consumed consent');
+    if(consent&&consent.checked!==web)throw new Error('Rejected input consumed consent');
     input.value=question;input.dispatchEvent(new Event('input',{bubbles:true}));
     if(!input.checkValidity())throw new Error('PR #93 failed to clear native stale validation');
-    if(consent.checked!==web)throw new Error('Editing input changed research consent');
+    if(consent&&consent.checked!==web)throw new Error('Editing input changed research consent');
     form.requestSubmit();
     for(let i=0;d.aiSubmitting;i++){if(i>200)throw new Error('Corrected question did not finish');await new Promise(r=>setTimeout(r,20));}
-    if(consent.checked)throw new Error('Submission did not consume per-question consent');
-    return {validationCorrected:true,webConsent:web,text:d.textEl.textContent,narration:d.currentText,
+    if(consent?.checked)throw new Error('Submission did not consume per-question consent');
+    return {validationCorrected:true,automaticDisclosure:${automatic},webConsent:web,text:d.textEl.textContent,narration:d.currentText,
       links:[...d.textEl.querySelectorAll('a')].map(a=>({url:a.href,rel:a.rel})),topic:question};}
   const search=await ask('Where can I find the Rutgers Spring 2027 academic calendar, and when does the semester begin?',true);
   window.searchReady=true; await new Promise(resolve=>window.resumeChecks=resolve);
@@ -303,11 +310,11 @@ try {
     assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);
   }else{
     assert.equal(report.search.links.length,1);assert.match(report.search.text,technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
-    assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,/flat sheet/);assert.match(report.follow.text,/flat sheet/);
+    assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,automatic?/feeds a sheet/:/flat sheet/);assert.match(report.follow.text,automatic?/feeds a sheet/:/flat sheet/);
     assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
   if(technical) {
-    assert.equal(report.technicalAnswers.length,2); assert.equal(counts.source,2);
+    assert.equal(report.technicalAnswers.length,2); assert.equal(counts.source,automatic?3:2);
     assert.match(report.technicalAnswers[0].text,/Approved local tour knowledge/);
     assert.match(report.technicalAnswers[0].text,/Room 116/);
     for(const answer of report.technicalAnswers) {
@@ -320,7 +327,7 @@ try {
   denyCors=true;
   const denied=await send('Runtime.evaluate',{expression:`fetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist',{method:'POST',headers:{'Content-Type':'application/json','X-Guide-Turnstile':'fake-denied-proof'},body:'{}'}).then(()=>false,()=>true)`,awaitPromise:true,returnByValue:true});
   assert.equal(denied.result.value,true);}
-  const mode=offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':technical?'real_chromium_technical_all_transport_mocked':'real_chromium_all_transport_mocked';
+  const mode=automatic?'real_chromium_automatic_research_all_transport_mocked':offline?(touch?'real_chromium_offline_touch_actual_registration':'real_chromium_offline_actual_registration'):disabled?'real_chromium_disabled_all_transport_mocked':tour?'real_chromium_combined_tour_all_transport_mocked':technical?'real_chromium_technical_all_transport_mocked':'real_chromium_all_transport_mocked';
   await writeFile(output+'/report.json',JSON.stringify({passed:true,mode,corsDenied:offline?'not_applicable_offline':true,paidCalls:0,counts,...report},null,2));
   console.log(JSON.stringify({passed:true,mode,counts,artifact:output,paidCalls:0}));
 }finally{if(socket){try{await Promise.race([send('Browser.close',{},null),delay(1000)]);}catch{}socket.close();}chrome.kill();await runtime.dispose();}

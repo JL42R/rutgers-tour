@@ -1,5 +1,11 @@
 # Natural-language quality repair: local review
 
+**Superseded flow:** [GUIDE_AUTOMATIC_RESEARCH.md](GUIDE_AUTOMATIC_RESEARCH.md)
+records the owner's subsequent automatic-research requirement. Its model-directed
+two-call local / three-call research flow, disclosure, frontend-publication gate
+and latency/capacity figures replace the rollout assumptions below. This document
+retains the original measured operate/work root cause and repair history.
+
 Prepared from `41cadcb`, after the owner's real paid A/B test. No deployment,
 push, ledger change or additional paid request is included. The real question A
 failed; B displayed approved wording. Neither output alone proves model success.

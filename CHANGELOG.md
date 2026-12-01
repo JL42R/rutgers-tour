@@ -4,6 +4,28 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Model-directed answers and disclosed automatic research prepared locally
+- Replaced the hosted search checkbox with a visible submission disclosure.
+  The client sends the original question, one prior successful visitor question,
+  approved context IDs and the versioned research authorization. PR #93's input
+  validity correction stays intact; offline preview remains network-free.
+- Full GPT-5.4 interprets every disclosed submission using all 116 approved facts,
+  drafting a grounded local answer or selecting bounded research. Lexical failure
+  no longer vetoes normal questions. A successful local turn uses two full calls;
+  automatic research uses full planning, mini search and full evidence verification.
+  Failure cannot masquerade as canonical generated success; directions stay separate.
+- Official Rutgers and engineering source policies, unit-identity safeguards,
+  Turnstile and unchanged professor $9/$9/80 / expo $90/$90/600 profiles remain.
+  A failed cited page can be replaced by a readable cited alternative only if the
+  entire remaining answer passes independent evidence verification. No extra retry.
+- Added automatic-flow protocol, budget/failure, context, isolated Chrome and native
+  Worker regressions and an automatic mode for the 58-question mocked evaluation.
+  All model transports in these checks are fake; live quality/latency are pending.
+  Read-only inspection confirmed production still verification-only. No push,
+  deployment, paid request, project-budget change or production ledger write.
+- New rollout, latency/reservation and three-question acceptance details:
+  [GUIDE_AUTOMATIC_RESEARCH.md](docs/GUIDE_AUTOMATIC_RESEARCH.md).
+
 ### Natural-language quality repair prepared after real operate/work failure
 - Reproduced both exact questions offline. BM25 ranks continuous sheet folding
   first at 25.852180 for both; `operate` has zero specific-term evidence coverage,

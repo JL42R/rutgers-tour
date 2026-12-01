@@ -20,7 +20,9 @@ const expectedAiDifferences = new Set(['src/guide-hosted-config.js', 'test/guide
   // Reviewed source-aware research and citation transport; no knowledge/geometry exceptions.
   'worker/src/guide-web-search.js', 'worker/src/guide-assistant.js', 'src/guide-web-result.js',
   // Reviewed semantic evidence selection, verified route answers and active-version inspection.
-  'worker/src/guide-handler.js', 'worker/src/openai-guide-model.js', 'dev/guide-cloudflare-admin.js']);
+  'worker/src/guide-handler.js', 'worker/src/openai-guide-model.js', 'dev/guide-cloudflare-admin.js',
+  // Reviewed disclosed automatic research and follow-up-aware independent verification.
+  'worker/src/grounded-guide-answer.js', 'src/guide-hallway-offline.js']);
 const aiOwned = path => path.startsWith('worker/') || path.startsWith('knowledge/') || path.startsWith('dev/') ||
   path.startsWith('src/guide-') || path.startsWith('test/guide-') || path === 'test/openai-guide-model.test.js';
 for (const [path, sha] of ai) if (aiOwned(path) && !expectedAiDifferences.has(path) && integrated.get(path) !== sha) {

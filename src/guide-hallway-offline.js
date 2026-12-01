@@ -37,6 +37,7 @@ export function createOfflineHallwayQuestionProvider(options) {
   const handleAssistantRequest = createGuideAssistantHandler({ loadKnowledge,
     handleRequest: request => handleRequest(inMemoryRequest(request)), allowedOrigins: [origin] });
   const provider = createHostedHallwayQuestionProvider({ ...HOSTED_GUIDE_CONFIG, enabled: true,
+    automaticResearch: false,
     publicAccess: false, development: true, pageOrigin: origin, endpoint,
     fetchImpl: (url, init) => {
       if (url !== endpoint) throw new TypeError('Invalid in-memory preview endpoint.');

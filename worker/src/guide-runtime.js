@@ -9,6 +9,7 @@ import { createProviderDiagnosticReporter, GuideProviderTransportError } from '.
 import { guideResearchPlan } from './guide-research-plan.js';
 import { createGuideResearchVerifier } from './guide-research-evidence.js';
 import { createGuideSemanticResolver } from './guide-semantic-resolution.js';
+import { createGuideQuestionPlanner } from './guide-question-planner.js';
 
 const OPTION_FIELDS = new Set([
   'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'searchModel', 'fetchImpl', 'sourceFetchImpl',
@@ -161,7 +162,12 @@ export function createGuideRuntime(options = {}) {
   const model = createOpenAIGuideModel(providerOptions);
   const webSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, model: options.searchModel ?? options.model,
     sourceFetchImpl: options.sourceFetchImpl ?? options.fetchImpl, verifyResearch: createGuideResearchVerifier(providerOptions) }) : null;
+  const automaticSearch = options.enableWebSearch === true ? createGuideWebSearch({ ...providerOptions, requestTimeoutMs: Math.min(10000, requestTimeoutMs), model: options.searchModel ?? options.model,
+    sourceFetchImpl: options.sourceFetchImpl ?? options.fetchImpl,
+    verifyResearch: createGuideResearchVerifier({ ...providerOptions, requestTimeoutMs: Math.min(10000, requestTimeoutMs) }) }) : null;
   const searchPublicInformation = webSearch ? async (input, invocation = {}) => {
+    if (input?.automaticPlan) return automaticSearch.search({ question: input.question, consent: input.consent,
+      localOutcome: input.automaticPlan.localOutcome, plan: input.automaticPlan }, invocation);
     const knowledge = await loadKnowledge();
     const plan = guideResearchPlan(knowledge, { question: input?.question, temporaryContext: input?.temporaryContext,
       schemaVersion: input?.schemaVersion ?? '1.1', requestId: input?.requestId ?? 'research' });
@@ -181,6 +187,7 @@ export function createGuideRuntime(options = {}) {
   return Object.freeze({
     ...(searchPublicInformation ? { searchPublicInformation } : {}),
     handleRequest,
-    handleAssistantRequest: createGuideAssistantHandler({ loadKnowledge, handleRequest, searchPublicInformation, allowedOrigins })
+    handleAssistantRequest: createGuideAssistantHandler({ loadKnowledge, handleRequest, searchPublicInformation, allowedOrigins,
+      ...(options.semanticResolution ? { planQuestion: createGuideQuestionPlanner(providerOptions) } : {}) })
   });
 }

@@ -1,5 +1,10 @@
 # Source-aware engineering research preparation
 
+**Latest requirement:** [GUIDE_AUTOMATIC_RESEARCH.md](GUIDE_AUTOMATIC_RESEARCH.md)
+replaces per-question checkbox consent with disclosed submission and adds full-model
+planning/verification for automatic research. The vetted source registry and
+approved-equipment/general-explanation separation below remain in force.
+
 **November 30 update:** main includes this research and the frontend is published. Production remains verification-only, paid AI/search off. The same models, source policy and price bounds apply to the separate $9 professor and preserved $90 expo profiles. See [current gates and commands](GUIDE_PROFESSOR_DEMO.md).
 
 2026-11-29. Local preparation only: no public activation, paid call, push, budget
