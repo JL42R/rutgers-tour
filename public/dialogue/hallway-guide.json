@@ -4,11 +4,12 @@
   "nodes": {
     "start": {
       "text": "Hi! I'm Dr. Randy Reagan, the Undergraduate Program Director for Industrial and Systems Engineering here at Rutgers. Welcome to our virtual tour of the CoRE Building!",
+      "touchText": "Welcome to the Rutgers CORE Virtual Tour! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Use the joystick to move and swipe to look around. Explore the hallway, 3D Printing Room, and Room 116. Approach a guide and tap Talk. You can ask the CORE Guide AI assistant during any guide conversation.",
       "next": "controls"
     },
     "controls": {
       "text": "Use WASD or your arrow keys to move, your mouse to look around, and E to speak with NPCs. Press ESC to release your mouse.",
-      "touchText": "Use the joystick to move and drag the scene to look around. Face an NPC and tap Talk to start a conversation.",
+      "touchText": "Use the joystick to move and drag the scene to look around. Get close to a guide, face their marker, and tap Talk. Tour Progress shows which guides you've met.",
       "next": "progress"
     },
     "progress": {

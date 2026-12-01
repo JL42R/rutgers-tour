@@ -12,13 +12,24 @@ const preserve = path => path.startsWith('public/') || path.startsWith('.github/
   /^(?:index\.html|package(?:-lock)?\.json|vite\.config\.js)$/.test(path) ||
   (path.startsWith('src/') && !path.startsWith('src/guide-') && !['src/main.js', 'src/dialogue.js'].includes(path)) ||
   path.startsWith('tests/') || path.startsWith('test/touch-') || path === 'test/npc-discoverability.test.js';
-for (const [path, sha] of main) if (preserve(path) && integrated.get(path) !== sha) mismatches.push({ category: 'teammate_preservation', path });
+// Owner-requested privacy styling only: allow this exact before/after HTML pair.
+// Any other HTML change, including a newer teammate version, still needs review.
+const reviewedPrivacyStyles = (path, before, after) => path === 'index.html' &&
+  before === 'e32ad3e6aca0d04b20b673c36fc9c5d6c79c76f9' && after === 'f8073867f91cc6e03adc38f85bd0cd53629ef6da';
+for (const [path, sha] of main) if (preserve(path) && integrated.get(path) !== sha &&
+    !reviewedPrivacyStyles(path, sha, integrated.get(path))) mismatches.push({ category: 'teammate_preservation', path });
 const expectedAiDifferences = new Set(['src/guide-hosted-config.js', 'test/guide-knowledge-release.test.js', 'test/guide-hallway-local.test.js',
   'test/dialogue-local.integration.test.js', 'src/guide-hosted-client.js', 'src/guide-hallway-hosted.js', 'test/guide-hosted-client.test.js',
   // Reviewed inactive expo support. Facts, profiles, defaults and deployment files stay fixed.
   'worker/src/guide-budget.js', 'worker/src/guide-runtime.js', 'worker/src/production-guide.js',
   // Reviewed source-aware research and citation transport; no knowledge/geometry exceptions.
-  'worker/src/guide-web-search.js', 'worker/src/guide-assistant.js', 'src/guide-web-result.js']);
+  'worker/src/guide-web-search.js', 'worker/src/guide-assistant.js', 'src/guide-web-result.js',
+  // Reviewed semantic evidence selection, verified route answers and active-version inspection.
+  'worker/src/guide-handler.js', 'worker/src/openai-guide-model.js', 'dev/guide-cloudflare-admin.js',
+  // Reviewed disclosed automatic research and follow-up-aware independent verification.
+  'worker/src/grounded-guide-answer.js', 'src/guide-hallway-offline.js',
+  // Reviewed planner/provider failure classification; exact files, no fact/asset exception.
+  'worker/src/guide-provider-diagnostics.js', 'worker/src/openai-response-client.js', 'test/guide-provider-diagnostics.test.js']);
 const aiOwned = path => path.startsWith('worker/') || path.startsWith('knowledge/') || path.startsWith('dev/') ||
   path.startsWith('src/guide-') || path.startsWith('test/guide-') || path === 'test/openai-guide-model.test.js';
 for (const [path, sha] of ai) if (aiOwned(path) && !expectedAiDifferences.has(path) && integrated.get(path) !== sha) {

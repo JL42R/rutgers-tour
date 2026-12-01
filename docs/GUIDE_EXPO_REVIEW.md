@@ -1,5 +1,7 @@
 ﻿# Expo AI model, capacity and release review
 
+**November 30 update:** use [the professor/expo runbook](GUIDE_PROFESSOR_DEMO.md) for current state, the separate guarded $9/$9/80 professor profile and exact commands. Demo: December 1 at 2 PM Eastern. Expo: December 2. The $90 profile below remains unchanged for verified later funding. Both pinned models remain untested in paid production. The large acceptance below is unsuitable for the professor balance.
+
 2026-11-29 preparation only. The latest requirements are one expo day, approximately
 50–100 visitors with follow-ups, $100 prepaid credit, $90 cumulative reservations
 and a $10 intended buffer. They supersede the earlier $50 / multi-day proposal.

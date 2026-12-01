@@ -110,12 +110,23 @@ test('printing markers preserve main configuration outside NPC labels and portra
       else delete npc[field];
     }
   }
-  // The hallway welcome identity is deliberately updated.
-  baseline.zones.find(z => z.id === 'hallway').npcs = structuredClone(config.zones.find(z => z.id === 'hallway').npcs);
   // Room 116 may add guides independently; all existing room data stays locked.
   const withoutStudioNPCs = structuredClone(config);
   withoutStudioNPCs.zones.find(z => z.id === 'project-studio').npcs =
     baseline.zones.find(z => z.id === 'project-studio').npcs;
+  // The faculty display name and portrait change on the existing hallway NPC only.
+  const hallwayGuide = withoutStudioNPCs.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
+  const baselineGuide = baseline.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
+  assert.equal(hallwayGuide.name, 'Dr. Randy Reagan');
+  assert.equal(hallwayGuide.promptName, 'Dr. Reagan.');
+  assert.equal(hallwayGuide.portrait, './portraits/reagan.jpg');
+  assert.equal(hallwayGuide.markerImage, hallwayGuide.portrait);
+  assert.deepEqual(hallwayGuide.markerFrame, [0, 0, 676]);
+  hallwayGuide.name = baselineGuide.name;
+  delete hallwayGuide.promptName;
+  delete hallwayGuide.portrait;
+  delete hallwayGuide.markerImage;
+  delete hallwayGuide.markerFrame;
   assert.deepEqual(withoutStudioNPCs, baseline);
   const { manager, handlers, dialogue } = setup(t, { failImages: true });
   manager.setNPCs(printing.npcs, printing.id);

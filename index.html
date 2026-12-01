@@ -107,6 +107,10 @@
       border-color: var(--scarlet); outline: 2px solid #fff; outline-offset: 2px;
     }
     .dlg-ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dlg-ai-privacy { color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .dlg-ai-privacy summary { cursor: pointer; padding: 6px 0; }
+    .dlg-ai-privacy summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
+    .dlg-ai-privacy p { margin: 6px 0 0; }
     #dlg-narration:hover, #dlg-narration:focus-visible { background: var(--scarlet); }
     button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
@@ -269,7 +273,7 @@
       max-width: var(--touch-width);
     }
     body[data-touch-navigation] :is(.room-button, #room-options button, #room-explore,
-      #tour-progress button, #dialogue button, #dlg-ai-question) { min-height: 44px; }
+      #tour-progress button, #dialogue button, #dlg-ai-question, .dlg-ai-privacy summary) { min-height: 44px; }
     body[data-touch-navigation] :is(#dialogue, #room-selector) {
       max-height: calc(100vh - var(--touch-top) - var(--touch-bottom));
       max-height: calc(100dvh - var(--touch-top) - var(--touch-bottom));
@@ -285,6 +289,9 @@
     body[data-touch-navigation] #dlg-audio-controls { flex-wrap: wrap; }
     body[data-touch-navigation] #dlg-touch-close { display: inline-block; }
     body[data-touch-navigation] #dlg-ai-question { font-size: 16px; }
+    body #dialogue.open.guide-chat { grid-template-columns: minmax(0, 1fr); }
+    #dialogue.guide-chat #dlg-portrait { display: none; }
+    #dlg-guide-context { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
 
     /* Loading overlay */
     #loading {
@@ -367,6 +374,7 @@
           <button id="dlg-touch-close" class="room-button" type="button">Close dialogue</button>
         </div>
       </div>
+      <p id="dlg-guide-context" hidden></p>
       <div id="dlg-text" aria-live="polite" aria-atomic="true"></div>
       <div id="dlg-choices"></div>
     </div>

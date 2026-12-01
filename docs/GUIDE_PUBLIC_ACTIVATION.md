@@ -1,5 +1,7 @@
 ﻿# Public CORE Guide activation — one-day expo proposal
 
+**November 30 update:** professor demonstration is December 1, 2026 at 2 PM Eastern; expo December 2. Published frontend and real public Siteverify now work; production remains verification-only. Use the guarded **$9/$9/80** [professor runbook](GUIDE_PROFESSOR_DEMO.md) for the small funded window and exact commands. The original $90/$90/600 expo proposal below is preserved. Do not run its $9.06778 acceptance on the professor balance.
+
 Updated 2026-11-29. Readiness target: December 2, 2026; the expo itself is one day.
 The actual expo date has not been specified. This supersedes the earlier two-day
 $1/day, $2-lifetime development pilot. See [the detailed review](GUIDE_EXPO_REVIEW.md)

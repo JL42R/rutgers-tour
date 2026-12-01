@@ -56,6 +56,12 @@ export function createOpenAIResponseClient({ fetchImpl, getApiKey, model, reques
           let value;
           try { value = response instanceof Response ? await readBoundedJson(response, 65536) : await response.json(); }
           catch { throw new OpenAIResponseClientError('invalid_json', upstreamStatus); }
+          if (value?.status === 'incomplete' && value.incomplete_details?.reason === 'max_output_tokens') {
+            throw new OpenAIResponseClientError('output_limit_reached', upstreamStatus);
+          }
+          if (value?.status === 'incomplete' && value.incomplete_details?.reason === 'content_filter') {
+            throw new OpenAIResponseClientError('content_filtered', upstreamStatus);
+          }
           if (controller.signal.aborted || value?.status !== 'completed' || value.error != null ||
               value.incomplete_details != null || !Array.isArray(value.output)) throw new OpenAIResponseClientError('incomplete_response', upstreamStatus);
           return value;

@@ -1,6 +1,7 @@
 import { GUIDE_API_SCHEMA_VERSION, validateGuideResponse } from './guide-api-contract.js';
 import { uniqueGuideCitations, guideAnswerText } from './guide-web-result.js';
 import { guideResearchUrl, guideResearchFollowUp, researchQuestionPolicy, RUTGERS_RESEARCH_POLICY, TECHNICAL_RESEARCH_POLICY } from './guide-research-policy.js';
+import { GUIDE_RESEARCH_AUTHORIZATION } from './guide-research-authorization.js';
 
 const emptyContext = () => ({ topicIds: [], specialistNpcIds: [], destinationZoneIds: [] });
 export const GUIDE_DISABLED_MESSAGE = 'Live AI responses are intentionally disabled. The chat interface is working, but no paid request was made. Please use the scripted tour guides.';
@@ -26,7 +27,7 @@ export function safeGuideSourceUrl(value) {
 /** Trusted build configuration only; UI availability never activates this transport. */
 export function createHostedGuideClient({ enabled = false, endpoint, release, fetchImpl = globalThis.fetch,
   pageOrigin = globalThis.location?.origin, timeoutMs = 25000, development = false,
-  publicAccess = false, getChallengeToken, expoProfile } = {}) {
+  publicAccess = false, getChallengeToken, expoProfile, automaticResearch = false } = {}) {
   let url;
   try { url = new URL(endpoint); } catch { if (enabled) throw new TypeError('Invalid Guide endpoint.'); }
   const allowedTransport = url && ((url.protocol === 'https:' && !url.port && pageOrigin === 'https://jl42r.github.io') ||
@@ -40,7 +41,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
       typeof getChallengeToken !== 'function')) throw new TypeError('Invalid public Guide configuration.');
   if ((expoProfile !== undefined && expoProfile !== 'core-expo-2026-v1') ||
       !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > (expoProfile ? 45000 : 30000) ||
-      typeof fetchImpl !== 'function') throw new TypeError('Invalid Guide transport.');
+      typeof fetchImpl !== 'function' || typeof automaticResearch !== 'boolean') throw new TypeError('Invalid Guide transport.');
   let context = emptyContext();
   let publicQuestion = null;
   let active;
@@ -53,7 +54,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
       cancel();
       if (!enabled) return { kind: 'disabled', code: 'guide_disabled', answerText: GUIDE_DISABLED_MESSAGE };
       if (typeof question !== 'string' || !question.trim() || question.length > 300 || typeof webConsent !== 'boolean') return unavailable();
-      const publicFollowUp = publicQuestion && guideResearchFollowUp(question) &&
+      const publicFollowUp = !automaticResearch && publicQuestion && guideResearchFollowUp(question) &&
         researchQuestionPolicy(question) !== RUTGERS_RESEARCH_POLICY &&
         !/\b(?:gaussian|splatting|cad|additive manufacturing)\b/i.test(question);
       const submittedQuestion = publicFollowUp ? `${publicQuestion} — ${question}` : question;
@@ -70,7 +71,8 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
         }
         const response = await untilAbort(fetchImpl(url.href, { method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
           headers: { 'Content-Type': 'application/json', ...proofHeaders }, signal: controller.signal,
-          body: JSON.stringify({ request: { schemaVersion: GUIDE_API_SCHEMA_VERSION, requestId, question: submittedQuestion, temporaryContext: context }, webConsent }) }), controller.signal);
+          body: JSON.stringify({ request: { schemaVersion: GUIDE_API_SCHEMA_VERSION, requestId, question: submittedQuestion, temporaryContext: context }, webConsent: automaticResearch || webConsent,
+            ...(automaticResearch ? { researchAuthorization: GUIDE_RESEARCH_AUTHORIZATION, previousQuestion: publicQuestion } : {}) }) }), controller.signal);
         // Limit streaming bytes; never trust Content-Length alone.
         const reader = response.body?.getReader();
         if (!reader) throw new Error();
@@ -101,6 +103,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
           if (policy === TECHNICAL_RESEARCH_POLICY && value.status === 'answered' &&
               (value.verification !== 'external-evidence-v1' || (approvedLocal &&
                 !validateGuideResponse(approvedLocal, { catalog: release.catalog, expectedRequestId: requestId }).valid))) throw new Error();
+          if (automaticResearch && value.status === 'answered' && value.researchVerification !== 'retrieved-evidence-v1') throw new Error();
           if (policy !== TECHNICAL_RESEARCH_POLICY && approvedLocal) throw new Error();
           // Live web answers never create approved context IDs or update the catalog.
           if (value.status === 'answered') {
@@ -117,7 +120,7 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
         }
         if (!response.ok) return unavailable();
         const answer = value.response;
-        if (answer.outcome === 'answered') { publicQuestion = null; context = {
+        if (answer.outcome === 'answered') { publicQuestion = automaticResearch ? question : null; context = {
           topicIds: answer.topicId ? [answer.topicId] : [],
           specialistNpcIds: answer.specialistNpcId ? [answer.specialistNpcId] : [],
           destinationZoneIds: answer.destinationZoneId ? [answer.destinationZoneId] : []

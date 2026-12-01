@@ -15,9 +15,9 @@ export class Dialogue {
     this.portraitEl = document.getElementById('dlg-portrait');
     this.narrationButton = document.getElementById('dlg-narration');
     this.narrationStateEl = document.getElementById('dlg-narration-state');
-    document.getElementById('dlg-touch-close')?.addEventListener('click', () => {
-      if (this.isOpen) this.close();
-    });
+    this.guideContextEl = document.getElementById('dlg-guide-context');
+    this.touchCloseButton = document.getElementById('dlg-touch-close');
+    this.touchCloseButton?.addEventListener('click', () => this.dismiss());
     this.narrationSupported = !!window.speechSynthesis &&
       typeof window.SpeechSynthesisUtterance === 'function';
     this.narrationEnabled = false; // opt-in; remembered only until the page reloads
@@ -25,6 +25,7 @@ export class Dialogue {
     this.currentUtterance = null;
     this.cache = new Map(); // dialogue files fetched once, reused after
     this.questionProviders = new Map();
+    this.guideStops = new Map();
     this.activeQuestionProvider = null;
     this.aiRequestVersion = 0;
     this.data = null;
@@ -59,7 +60,7 @@ export class Dialogue {
       if (!this.isOpen) return;
       if (e.code === 'Escape') {
         e.preventDefault();
-        this.close();
+        this.dismiss();
         return;
       }
       if (e.key === 'Tab') {
@@ -130,10 +131,18 @@ export class Dialogue {
     this.questionProviders.set(npcId, provider);
   }
 
+  registerTourQuestionProvider(provider, zones) {
+    this.tourQuestionProvider = provider;
+    this.guideStops = new Map(zones.flatMap(zone => (zone.npcs ?? []).map(npc => [
+      npc.id, { zoneId: zone.id, zoneLabel: zone.label ?? zone.id },
+    ])));
+  }
+
   async start(npc, options = {}) {
     this.resetCompletionState();
     this.resetAIState();
     this.activeQuestionProvider = null;
+    this.activeTourGuideStop = null;
     this.currentNodeId = null;
     const startVersion = this.aiRequestVersion;
     if (!this.cache.has(npc.dialogueFile)) {
@@ -150,12 +159,17 @@ export class Dialogue {
     this.activeNpcComingSoon = isComingSoon(npc);
     this.initialWelcome = options.initialWelcome === true;
     if (options.allowQuestionProvider !== false) {
-      this.activeQuestionProvider = this.questionProviders.get(this.activeNpcId) ?? null;
+      const stop = this.guideStops.get(this.activeNpcId);
+      this.activeQuestionProvider = this.questionProviders.get(this.activeNpcId)
+        ?? (stop ? this.tourQuestionProvider : null);
+      if (this.activeQuestionProvider && this.activeQuestionProvider === this.tourQuestionProvider) {
+        this.activeTourGuideStop = stop;
+      }
       this.activeQuestionProvider?.reset();
     }
 
-    this.scriptedName = this.data.name ?? npc.name ?? 'Guide';
-    this.nameEl.textContent = this.scriptedName;
+    this.scriptedNpcName = this.data.name ?? npc.name ?? 'Guide';
+    this.nameEl.textContent = this.scriptedNpcName;
     this.portraitEl.innerHTML = '';
     if (npc.portrait) {
       const img = document.createElement('img');
@@ -175,6 +189,34 @@ export class Dialogue {
     this.showNode('start');
   }
 
+  scriptedText(node) {
+    return node.touchText && document.body.hasAttribute('data-touch-navigation') ? node.touchText : node.text;
+  }
+
+  refreshControlInstructions() {
+    if (!this.isOpen || this.aiMode) return;
+    const node = this.data?.nodes[this.currentNodeId];
+    if (!node?.touchText) return;
+    const text = this.scriptedText(node);
+    if (text === this.currentText) return;
+    this.textEl.textContent = text;
+    this.currentText = text;
+    this.speakCurrentText();
+  }
+
+  setGuideChatPresentation(active) {
+    this.el.classList.toggle('guide-chat', active);
+    this.nameEl.textContent = active ? 'CORE Guide' : this.scriptedNpcName;
+    if (this.touchCloseButton) {
+      this.touchCloseButton.textContent = active ? 'Close CORE Guide' : 'Close dialogue';
+    }
+    if (this.guideContextEl) {
+      this.guideContextEl.hidden = !active;
+      this.guideContextEl.textContent = active
+        ? `Current stop: ${this.scriptedNpcName} · ${this.activeTourGuideStop.zoneLabel}` : '';
+    }
+  }
+
   showNode(id) {
     const node = this.data.nodes[id];
     if (!node) { console.error(`Dialogue node "${id}" not found`); return this.close(); }
@@ -182,12 +224,11 @@ export class Dialogue {
     this.aiRequestVersion += 1;
     this.activeQuestionProvider?.reset();
     this.currentNodeId = id;
-    this.nameEl.textContent = this.scriptedName;
     this.aiMode = false;
     this.aiSubmitting = false;
     this.choiceShortcutsEnabled = true;
-    this.textEl.textContent = node.touchText && document.body.hasAttribute('data-touch-navigation')
-      ? node.touchText : node.text;
+    this.setGuideChatPresentation(false);
+    this.textEl.textContent = this.scriptedText(node);
     this.currentText = this.textEl.textContent;
     this.choicesEl.innerHTML = '';
 
@@ -237,7 +278,7 @@ export class Dialogue {
   }
 
   showAIQuestionForm() {
-    if (this.activeNpcId === 'hallway-guide') this.nameEl.textContent = 'CORE Guide (AI)';
+    if (this.activeNpcId === 'hallway-guide' && !this.activeTourGuideStop) this.nameEl.textContent = 'CORE Guide (AI)';
     const provider = this.activeQuestionProvider;
     if (this.aiSubmitting) provider?.reset();
     this.aiRequestVersion += 1;
@@ -245,7 +286,9 @@ export class Dialogue {
     this.aiMode = true;
     this.aiSubmitting = false;
     this.choiceShortcutsEnabled = false;
-    this.textEl.textContent = provider ? provider.disclosure + ' ' + provider.prompt
+    if (this.activeTourGuideStop) this.setGuideChatPresentation(true);
+    const expandablePrivacy = provider?.automaticResearch === true;
+    this.textEl.textContent = provider ? (expandablePrivacy ? provider.prompt : provider.disclosure + ' ' + provider.prompt)
       : 'Sure! What would you like to know?';
     this.currentText = this.textEl.textContent;
     this.choicesEl.innerHTML = '';
@@ -261,6 +304,7 @@ export class Dialogue {
     input.autocomplete = 'off';
     input.placeholder = provider?.inputPlaceholder ?? 'Type your question for Johnny';
     input.setAttribute('aria-label', provider?.inputLabel ?? 'Question for Johnny');
+    if (this.activeTourGuideStop && this.guideContextEl) input.setAttribute('aria-describedby', this.guideContextEl.id);
     input.addEventListener('input', () => input.setCustomValidity(''));
 
     const actions = document.createElement('div');
@@ -272,13 +316,25 @@ export class Dialogue {
 
     const cancelButton = document.createElement('button');
     cancelButton.type = 'button';
-    cancelButton.textContent = 'Cancel';
+    cancelButton.textContent = this.activeTourGuideStop ? 'Return to NPC dialogue' : 'Cancel';
     cancelButton.addEventListener('click', () => this.returnToScriptedDialogue());
 
     actions.append(askButton, cancelButton);
     form.append(input, actions);
+    if (expandablePrivacy) {
+      const privacy = document.createElement('details');
+      privacy.className = 'dlg-ai-privacy';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Privacy & AI information';
+      // Include the native disclosure control in the dialog's existing focus trap.
+      summary.setAttribute('tabindex', '0');
+      const explanation = document.createElement('p');
+      explanation.textContent = provider.disclosure;
+      privacy.append(summary, explanation);
+      form.appendChild(privacy);
+    }
     let searchConsent;
-    if (provider?.supportsWebSearch === true) {
+    if (provider?.supportsWebSearch === true && provider?.automaticResearch !== true) {
       const label = document.createElement('label');
       searchConsent = document.createElement('input');
       searchConsent.type = 'checkbox';
@@ -327,7 +383,7 @@ export class Dialogue {
       this.activeQuestionProvider === provider && this.aiRequestVersion === requestVersion;
     this.showQuestionProviderResponse(provider.pendingMessage, true);
     try {
-      const webConsent = searchConsent?.checked === true;
+      const webConsent = provider.automaticResearch === true || searchConsent?.checked === true;
       if (searchConsent) searchConsent.checked = false;
       const outcome = await provider.ask(question, { webConsent });
       if (!acceptsResult() || outcome?.stale) return;
@@ -380,8 +436,11 @@ export class Dialogue {
       this.choicesEl.appendChild(button);
     };
     addButton('1. Ask another question', () => this.showAIQuestionForm());
-    addButton('2. Return to normal dialogue', () => this.returnToScriptedDialogue());
-    if (this.activeQuestionProvider?.offerFromStart === true) addButton('3. Close chat', () => this.close());
+    addButton(this.activeTourGuideStop ? '2. Close CORE Guide and return to dialogue' : '2. Return to normal dialogue',
+      () => this.returnToScriptedDialogue());
+    if (this.activeQuestionProvider?.offerFromStart === true) {
+      addButton(this.activeTourGuideStop ? '3. Close conversation' : '3. Close chat', () => this.close());
+    }
     this.choicesEl.firstElementChild?.focus();
     this.speakCurrentText();
     // Preview responses never grant completion; existing scripted terminal/echo rules do.
@@ -391,6 +450,12 @@ export class Dialogue {
     const returnNodeId = this.aiReturnNodeId ?? 'start';
     this.resetAIState();
     this.showNode(returnNodeId);
+  }
+
+  dismiss() {
+    if (!this.isOpen) return;
+    if (this.activeTourGuideStop && this.aiMode) this.returnToScriptedDialogue();
+    else this.close();
   }
 
   resetAIState() {
@@ -475,6 +540,8 @@ export class Dialogue {
       this.choicesEl.innerHTML = '';
     }
     this.activeQuestionProvider = null;
+    this.activeTourGuideStop = null;
+    this.setGuideChatPresentation(false);
     this.el.classList.remove('open');
     this.onClose?.();
 

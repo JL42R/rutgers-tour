@@ -1,6 +1,29 @@
 export const RUTGERS_RESEARCH_POLICY = 'rutgers-official-v1';
 export const TECHNICAL_RESEARCH_POLICY = 'engineering-references-v1';
 
+// Spelling tolerance selects a SOURCE POLICY only; it never identifies equipment,
+// approves a fact or rewrites the question sent to a model.
+const RESEARCH_TERMS = ['rutgers', 'calendar', 'semester', 'admissions', 'university', 'faculty',
+  'engineering', 'gaussian', 'splatting', 'manufacturing', 'printing', 'printers',
+  'filament', 'materials', 'thermoplastics', 'folding', 'alignment', 'robotics'];
+function editDistance(a, b) {
+  const rows = Array.from({ length: a.length + 1 }, () => []);
+  for (let i = 0; i <= a.length; i++) rows[i][0] = i;
+  for (let j = 0; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    rows[i][j] = Math.min(rows[i-1][j]+1, rows[i][j-1]+1, rows[i-1][j-1]+Number(a[i-1] !== b[j-1]));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) rows[i][j] = Math.min(rows[i][j], rows[i-2][j-2]+1);
+  }
+  return rows[a.length][b.length];
+}
+export function researchSpelling(text) {
+  return typeof text === 'string' ? text.replace(/\b[a-z]{5,24}\b/gi, token => {
+    const word = token.toLowerCase(); if (RESEARCH_TERMS.includes(word)) return word;
+    const ranked = RESEARCH_TERMS.map(term => [term, Math.abs(term.length-word.length) <= 2 ? editDistance(word, term) : 99]).sort((a,b)=>a[1]-b[1]);
+    return ranked[0][1] <= (word.length >= 7 ? 2 : 1) && ranked[0][1] < ranked[1][1] ? ranked[0][0] : token;
+  }) : '';
+}
+
 // Reviewed source classes, not permission to treat a webpage as approved tour data.
 export const TECHNICAL_SOURCE_DOMAINS = Object.freeze([
   'bambulab.com', 'prusa3d.com', 'ultimaker.com', 'stratasys.com', 'formlabs.com',
@@ -48,6 +71,7 @@ export const contextualTechnicalQuestion = text => guideResearchFollowUp(text) |
 
 export function researchQuestionPolicy(question) {
   if (unsafeGuideResearchIntent(question)) return null;
+  question = researchSpelling(question);
   // Institutional facts must never be answered from a manufacturer's website.
   if (/\b(?:rutgers|ise)\b/i.test(question) && /\b(?:research|programs?|department|university|school)\b/i.test(question) &&
       !/\b(?:machines?|printers?|folding|gaussian|cad|filaments?|materials?)\b/i.test(question)) return RUTGERS_RESEARCH_POLICY;

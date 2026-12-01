@@ -5,6 +5,21 @@ This document records the final stack decisions and architecture for the project
 
 ---
 
+## Disclosed automatic research authorization — 2026-11-30
+
+The owner explicitly requested a model-directed question flow and replacement of
+the per-question search checkbox with a visible pre-submission privacy/research
+disclosure. The professor/expo runtime uses pinned full GPT-5.4 to interpret the
+original question plus bounded conversation context and the 116 approved facts.
+It either drafts a local answer for independent evidence verification or selects
+bounded official Rutgers/general engineering research. Researched answers also
+require independent full-model verification against fetched, cited excerpts.
+Actual equipment facts remain separate from general research; canonical directions
+remain server-owned. No new provider, facts, source domains, budget, ledger reset
+or deployment is authorized by this preparation. Legacy clients remain supported
+while the new frontend is published separately. See
+[GUIDE_AUTOMATIC_RESEARCH.md](docs/GUIDE_AUTOMATIC_RESEARCH.md).
+
 ## AI publication preparation authorization — 2026-11-28
 
 The user confirmed prior faculty/department/team content approvals and authorized
