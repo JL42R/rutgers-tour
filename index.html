@@ -202,6 +202,22 @@
     #room-direction[hidden], #room-select-open[hidden], #room-direction-arrow[hidden] { display: none; }
     #room-direction-arrow { font-size: 26px; color: #fff; background: var(--scarlet); border-radius: 50%; padding: 0 6px; }
     #room-direction-instruction { display: block; color: var(--muted); }
+
+    #tour-completion { width: min(480px, calc(100% - 32px)); max-height: min(90vh, 760px); overflow: visible; box-sizing: border-box; border: 1px solid #777; border-radius: 16px; padding: 30px 28px; background: #19191f; color: #fff; text-align: center; }
+    #tour-completion::backdrop { background: rgba(0, 0, 0, .75); }
+    #tour-completion-content { position: relative; z-index: 1; max-height: calc(min(90vh, 760px) - 60px); overflow-y: auto; }
+    #tour-completion h2 { font-size: 28px; margin: 12px 0 6px; }
+    #tour-completion p { line-height: 1.5; }
+    #tour-completion-check { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #CC0033; color: white; font-size: 40px; font-weight: bold; }
+    #tour-completion-summary { margin: 20px 0; padding: 14px; border: 1px solid #555; border-radius: 10px; }
+    #tour-completion-summary strong { display: block; font-size: 22px; }
+    #tour-completion-continue { min-height: 44px; padding: 10px 22px; border: 0; border-radius: 6px; background: #CC0033; color: white; font: inherit; font-weight: bold; cursor: pointer; }
+    #tour-completion-continue:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    #tour-completion-footer { color: #ccc; font-size: 14px; }
+    #tour-completion-confetti { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    #tour-completion-confetti .tour-confetti-piece { position: absolute; top: -18px; left: var(--x); width: 9px; height: 15px; background: var(--color); opacity: 0; animation: completion-confetti 2.5s ease-out both; }
+    @keyframes completion-confetti { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift), 85vh, 0) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) { #tour-completion-confetti { display: none; } #tour-completion-confetti .tour-confetti-piece { animation: none; } }
     #room-selector {
       background: #101014; color: var(--text); border: 1px solid var(--scarlet);
       border-top-width: 3px; border-radius: 12px; padding: 24px;
@@ -340,6 +356,20 @@
   <div id="interact-prompt">Press <kbd>E</kbd> to talk to <span id="interact-prompt-name"></span></div>
   <div id="touch-joystick" aria-hidden="true"><span id="touch-thumb"></span></div>
   <button id="touch-talk" class="room-button" type="button" hidden>Talk</button>
+
+  <dialog id="tour-completion" aria-labelledby="tour-completion-title" aria-describedby="tour-completion-description">
+    <div id="tour-completion-confetti" aria-hidden="true"></div>
+    <div id="tour-completion-content">
+    <span id="tour-completion-check" aria-hidden="true">&#10003;</span>
+    <h2 id="tour-completion-title">Congratulations!</h2>
+    <p><strong>You've completed the Rutgers ISE Virtual Tour.</strong></p>
+    <p id="tour-completion-description">You've explored our facilities, met members of our department, and discovered how Industrial and Systems Engineering comes to life through research, technology, and student projects.</p>
+    <div id="tour-completion-summary"><strong>100% Tour Completed</strong><span>All required NPCs visited</span></div>
+    <p>You're welcome to continue exploring and revisit any of the projects at your own pace.</p>
+    <button id="tour-completion-continue" type="button">Continue Exploring</button>
+    <p id="tour-completion-footer">Thank you for visiting Rutgers ISE!</p>
+    </div>
+  </dialog>
 
   <button id="room-select-open" class="room-button" type="button" hidden>Choose a room</button>
   <dialog id="room-selector" aria-labelledby="room-selector-title" aria-describedby="room-selector-help">
