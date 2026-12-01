@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { createGuideCloudflareAdmin, GUIDE_CF_PRODUCTION_WORKER } from './guide-cloudflare-admin.js';
-import { prepareGuideExpoProposal, requireGuideExpoState } from './guide-expo-proposal.js';
+import { requirePreviousGuideVerificationState } from './guide-professor-proposal.js';
 import { readGuideBaseline } from './guide-activation.js';
 import { GUIDE_PUBLIC_ENDPOINT, GUIDE_PUBLIC_ORIGIN } from './guide-production-route.js';
 
@@ -10,9 +10,7 @@ if (process.argv.length !== 2) throw new Error('No arguments accepted.');
 try {
   const admin = createGuideCloudflareAdmin(GUIDE_CF_PRODUCTION_WORKER);
   const before = await admin.inspect();
-  const proposal = prepareGuideExpoProposal(readGuideBaseline());
-  const reviewedHash = '414400dc697a21b46da20697c6265e49831d50c0a5d06187f53e5a126e5ada83';
-  requireGuideExpoState(before, proposal, 'verification', reviewedHash);
+  requirePreviousGuideVerificationState(before, readGuideBaseline());
   const results = [];
   for (const proof of [null, 'invalid-professor-security-probe']) {
     const r = await fetch(GUIDE_PUBLIC_ENDPOINT, { method: 'POST', redirect: 'manual', credentials: 'omit',
@@ -36,7 +34,7 @@ try {
     if (name === 'forbidden-origin') assert.equal(r.headers.get('Access-Control-Allow-Origin'), null);
     results.push({ check: name, status: r.status, code: value.error.code });
   }
-  const after = await admin.inspect(); requireGuideExpoState(after, proposal, 'verification', reviewedHash);
+  const after = await admin.inspect(); requirePreviousGuideVerificationState(after, readGuideBaseline());
   assert.deepEqual(after.activeVersions, before.activeVersions);
   mkdirSync('tmp', { recursive: true });
   const record = { checkedAt: new Date().toISOString(), passed: true, mode: 'production_verification_only', results,

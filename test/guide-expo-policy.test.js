@@ -135,5 +135,5 @@ test('expo actual handler uses full model for approved answers/verifier and mini
   assert.ok(calls.filter(c => !c.tools?.length).every(c => c.model === env.GUIDE_OPENAI_MODEL));
   assert.ok(calls.some(c => c.text?.format?.name === 'guide_grounding_check'));
   assert.equal(calls.filter(c => c.tools?.length)[0].model, env.GUIDE_SEARCH_OPENAI_MODEL);
-  assert.equal(storage.data.get('ledger').lifetimeSpent, 4 * 96040 + 612700);
+  assert.equal(storage.data.get('ledger').lifetimeSpent, 6 * 96040 + 612700);
 });

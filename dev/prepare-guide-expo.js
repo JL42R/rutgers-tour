@@ -11,7 +11,8 @@ import { prepareGuideProfessorProposal, professorCapacity, requirePreviousGuideV
 const digest = value => createHash('sha256').update(value).digest('hex');
 const sourcePaths = () => execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--',
   'worker/src', 'worker/knowledge', 'src/guide-*.js', 'src/guide-*.json',
-  'dev/guide-expo-proposal.js', 'dev/guide-professor-proposal.js', 'dev/prepare-guide-expo.js', 'dev/deploy-guide-event.ps1'],
+  'dev/guide-expo-proposal.js', 'dev/guide-professor-proposal.js', 'dev/prepare-guide-expo.js', 'dev/deploy-guide-event.ps1',
+  'dev/guide-cloudflare-admin.js', 'dev/guide-activation.js', 'dev/guide-production-route.js', 'worker/wrangler.jsonc'],
   { encoding: 'utf8' }).trim().split(/\r?\n/).filter(p => p && p !== 'src/guide-hosted-config.js').sort();
 const sourceHash = () => digest(sourcePaths().map(p => p + '\n' + digest(readFileSync(p))).join('\n'));
 try {

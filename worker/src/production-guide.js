@@ -80,12 +80,14 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
       }
       if (verificationOnly) return error('guide_verification_only', 503);
       let providerDiagnostic = null;
+      let providerCalls = 0;
       const runtime = createGuideRuntime({
         knowledge, retrievalProfile, allowedOrigins: [PRODUCTION_TOUR_ORIGIN], model: env.GUIDE_OPENAI_MODEL,
         searchModel: policy.searchModel,
         sourceFetchImpl,
         getApiKey: () => env.OPENAI_API_KEY, answerMode: env.GUIDE_ANSWER_MODE ?? 'canonical',
         enableWebSearch: env.GUIDE_ENABLE_WEB_SEARCH === '1',
+        semanticResolution: policy.expo,
         onProviderDiagnostic: record => { providerDiagnostic = record; },
         requestTimeoutMs: policy.requestTimeoutMs, maxOutputTokens: 600,
         async fetchImpl(endpoint, init) {
@@ -103,6 +105,7 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
           catch { throw new GuideProviderTransportError('durable_limit'); }
           try {
             if (init.signal.aborted) throw new Error();
+            providerCalls++;
             const response = await fetchImpl(endpoint, init);
             if (!response.ok) { void response.body?.cancel().catch(() => {}); return new Response(null, { status: response.status }); }
             let bytes;
@@ -116,6 +119,8 @@ export function createProductionGuideHandler({ knowledge = releasedKnowledge,
         }
       });
       const response = await (url.pathname === '/guide-assist' ? runtime.handleAssistantRequest : runtime.handleRequest)(request);
+      response.headers.set('X-Guide-Provider-Calls', String(providerCalls));
+      response.headers.set('X-Guide-Local-Model', env.GUIDE_OPENAI_MODEL);
       if (env.GUIDE_STAGING_TEST_MODE && providerDiagnostic) {
         return new Response(JSON.stringify({ ...await response.json(), diagnostic: providerDiagnostic }), { status: response.status, headers: response.headers });
       }

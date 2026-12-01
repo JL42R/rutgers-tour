@@ -9,6 +9,14 @@ dashboard observations; no API key or paid request was used to verify them here.
 GPT-5.4: 5,000 RPM / 1,000,000 TPM. Mini: 5,000 RPM / 2,000,000 TPM.
 Future expo funding is still unverified and no budget setting was changed.
 
+**Quality-repair update after the first real paid test:** follow
+[GUIDE_LANGUAGE_REVIEW.md](GUIDE_LANGUAGE_REVIEW.md) for the measured operate/work
+failure, bounded semantic evidence selection, mandatory verified local generation,
+updated three-call cost/rate implications, current rollback state and guarded
+rollout. It supersedes the older quality/capacity assumptions below. No further
+paid acceptance or deployment was performed during repair. Manual browser replay
+remains inconclusive, not a passed real-world test.
+
 **NOT READY for an unattended paid demonstration. Local release preparation is
 ready for an explicitly authorized short smoke; real API compatibility, answer
 quality/latency, real-token security checks and exact durable headroom remain

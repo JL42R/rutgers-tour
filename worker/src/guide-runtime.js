@@ -8,10 +8,11 @@ import { createGuideAssistantHandler } from './guide-assistant.js';
 import { createProviderDiagnosticReporter, GuideProviderTransportError } from './guide-provider-diagnostics.js';
 import { guideResearchPlan } from './guide-research-plan.js';
 import { createGuideResearchVerifier } from './guide-research-evidence.js';
+import { createGuideSemanticResolver } from './guide-semantic-resolution.js';
 
 const OPTION_FIELDS = new Set([
   'knowledge', 'retrievalProfile', 'getApiKey', 'model', 'searchModel', 'fetchImpl', 'sourceFetchImpl',
-  'allowedOrigins', 'requestTimeoutMs', 'maxOutputTokens', 'limits', 'answerMode', 'enableWebSearch', 'onProviderDiagnostic'
+  'allowedOrigins', 'requestTimeoutMs', 'maxOutputTokens', 'limits', 'answerMode', 'enableWebSearch', 'onProviderDiagnostic', 'semanticResolution'
 ]);
 const DEFAULT_LIMITS = Object.freeze({
   maxProviderRequests: 20,
@@ -75,6 +76,7 @@ export function createGuideRuntime(options = {}) {
   const answerMode = options.answerMode ?? 'canonical';
   if (!['canonical', 'grounded'].includes(answerMode)) throw invalidConfiguration();
   if (options.enableWebSearch !== undefined && typeof options.enableWebSearch !== 'boolean') throw invalidConfiguration();
+  if (options.semanticResolution !== undefined && typeof options.semanticResolution !== 'boolean') throw invalidConfiguration();
   const requestTimeoutMs = integer(options.requestTimeoutMs, 3000, 30000);
   const maxOutputTokens = integer(options.maxOutputTokens, 300, 1200);
   const suppliedLimits = options.limits === undefined ? {} : options.limits;
@@ -173,7 +175,8 @@ export function createGuideRuntime(options = {}) {
     allowedOrigins,
     allowMissingOrigin: false,
     modelTimeoutMs: requestTimeoutMs,
-    onProviderDiagnostic
+    onProviderDiagnostic,
+    ...(options.semanticResolution ? { resolveEvidence: createGuideSemanticResolver(providerOptions), requireVerifiedAnswers: true } : {})
   });
   return Object.freeze({
     ...(searchPublicInformation ? { searchPublicInformation } : {}),

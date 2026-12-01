@@ -55,9 +55,13 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
       if (local.ok && response.outcome === 'unsupported' && decision === 'search' && searchPublicInformation && input.webConsent) {
         return reply(await research());
       }
-      return reply({ kind: 'approved_local', response,
+      const result = reply({ kind: 'approved_local', response,
         webSearchAvailable: Boolean(local.ok && ['answered', 'unsupported'].includes(response.outcome) &&
           decision === 'search' && searchPublicInformation) }, local.status);
+      for (const header of ['X-Guide-Resolution', 'X-Guide-Generation', 'X-Guide-Verification']) {
+        if (local.headers.has(header)) result.headers.set(header, local.headers.get(header));
+      }
+      return result;
     } catch {
       return reply({ error: { code: 'guide_unavailable', message: 'The Guide is unavailable. Please try again later.' } }, 503);
     }

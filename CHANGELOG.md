@@ -4,6 +4,51 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Natural-language quality repair prepared after real operate/work failure
+- Reproduced both exact questions offline. BM25 ranks continuous sheet folding
+  first at 25.852180 for both; `operate` has zero specific-term evidence coverage,
+  so A returns unsupported before GPT. `work` is present in reviewed answerability
+  terms and passes. Legacy B calls generation once, skips verification for its
+  canonical route and can silently fall back; its real provider success cannot
+  be recovered from the displayed answer. Added a reproducible local trace tool.
+- Added a bounded full-model evidence selector for ordinary lexical failures,
+  with all 33 approved topics/116 facts, validated same-topic IDs and at most four
+  selected facts. No synonym patch or retrieval-threshold relaxation. A lexical
+  match supplies bounded same-topic evidence to generation so an accidentally
+  winning passage is not the only fact the model can see. Protected ambiguity,
+  exclusion, conflict and safety decisions cannot be overridden.
+- Professor/expo local answers now require successful generation and independent
+  verification, including routed answers. Canonical directions stay immutable.
+  Failed/rejected generation/verification returns unavailable rather than a
+  plausible canonical success. Server-owned response headers expose resolution,
+  generation, verification, pinned local model and actual HTTP dispatch count.
+- Added source-policy-only spelling tolerance for technical/institutional research;
+  preserved original questions, consent, source registry, citations, public-source
+  evidence verification and all safety/identity boundaries. Educational machine
+  principles remain distinct from visitor operating procedures or settings.
+- Caps/rates/ledger remain unchanged: professor $9/$9/80, expo $90/$90/600.
+  Local two-call answers reserve at most $0.192080; semantic three-call answers
+  $0.288120; an unsupported semantic selection $0.096040. No retry/refund. Semantic
+  timing is bounded to 6s selection + 12s generation + 12s verification; ordinary
+  local stages remain 15s each. Documented 20-call/IP implications and 12s pacing.
+- Read-only history shows the known verification-only rollback active. This agent
+  did not roll back or deploy. Corrected inspection to use active-version bindings
+  instead of newest-upload settings after rollback, with an immutable version/ETag
+  guard for the reviewed paid-off code. No secrets or provider bodies are exposed.
+- Validation: 1,121/1,121 full tests, 55/55 Room 116, 58/58 diverse language contract
+  cases, 144/144 original offline expo, 52/52 release and 64/64 draft evaluations;
+  native semantic/replay/restart/budget/technical evidence checks, confined mocked
+  Chrome consent/validation/citation checks, both frontend builds, preservation and
+  credential/runtime dependency audits. The 58 cases use explicit mocked semantic
+  selections: real language understanding/latency remains pending paid acceptance.
+- Six profile dry-runs and exact sealed professor upload dry-run share SHA-256
+  `b86de4a40082f78b9be4ff095da6524940c65b96ce5695a30b7c2d020d726c85`.
+  Eight actual public rejection probes pass in confirmed verification-only mode.
+  Facts, all three scenes/12 NPCs, PR #93, knowledge, navigation and budget storage
+  are untouched. Reviewed changes committed locally only; no push, deployment,
+  ledger reset or additional paid test. See `docs/GUIDE_LANGUAGE_REVIEW.md` for
+  exact guarded rollout, rollback, cost and real-provider-success evidence.
+
 ### Latest-main professor release integrated and reverified without paid traffic
 - Fast-forwarded the local release branch to main `5a4636261cf35fb3f353e2681cbf573b9dd901da`.
   Preserved PR #93 (`74fd8c32`) byte-for-byte in `src/dialogue.js` and its tests;

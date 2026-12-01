@@ -12,6 +12,8 @@ import { isExplanationFollowUp, conversationalRetrievalQuestion, isSafeParaphras
 import { readBoundedBytes } from './http-bounds.js';
 import { OpenAIGuideModelError } from './openai-guide-model.js';
 import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.js';
+import { canResolveGuideEvidence } from './guide-semantic-resolution.js';
+import { unsafeGuideResearchIntent } from '../../src/guide-research-policy.js';
 import {
   createModelRequest,
   validateModelResponse
@@ -420,6 +422,7 @@ export function createGuideHandler(options = {}) {
     throw new TypeError('model.generateResponse must be an injected function.');
   }
   const answerMode = options.answerMode ?? 'canonical';
+  if (options.resolveEvidence !== undefined && typeof options.resolveEvidence !== 'function') throw new TypeError('Invalid evidence resolver.');
   if (!['canonical', 'grounded'].includes(answerMode) ||
       (answerMode === 'grounded' && typeof options.answerVerifier?.verifyAnswer !== 'function')) {
     throw new TypeError('Guide answer mode configuration is invalid.');
@@ -430,6 +433,8 @@ export function createGuideHandler(options = {}) {
     model: options.model,
     answerMode,
     answerVerifier: options.answerVerifier,
+    resolveEvidence: options.resolveEvidence,
+    requireVerifiedAnswers: options.requireVerifiedAnswers === true,
     diagnose: createProviderDiagnosticReporter(options.onProviderDiagnostic),
     allowedOrigins: new Set(Array.isArray(options.allowedOrigins) ? options.allowedOrigins : []),
     allowMissingOrigin: options.allowMissingOrigin !== false,
@@ -535,6 +540,18 @@ export function createGuideHandler(options = {}) {
       );
     }
 
+    const quality = { resolution: 'lexical', generation: 'not_called', verification: 'not_run' };
+    const withQuality = response => {
+      response.headers.set('X-Guide-Resolution', quality.resolution);
+      response.headers.set('X-Guide-Generation', quality.generation);
+      response.headers.set('X-Guide-Verification', quality.verification);
+      return response;
+    };
+    if (settings.requireVerifiedAnswers && unsafeGuideResearchIntent(parsed.value.question)) {
+      return withQuality(validatedGuideResponse(baseEnvelope(requestId, knowledge.knowledgeVersion, {
+        outcome: 'unsupported', answerText: 'I can explain engineering principles, but cannot provide operating procedures, settings, bypasses or permission.'
+      }, schemaVersion), 200, requestId, knowledge, origin.origin));
+    }
     let retrieval = null;
     const approvedRetrievalMatcher = (question, topics, matcherOptions) => {
       if (typeof knowledge.retrieve !== 'function') {
@@ -569,12 +586,26 @@ export function createGuideHandler(options = {}) {
         retrievalQuestion = previous.label;
       } else retrievalQuestion = conversationalRetrievalQuestion(retrievalQuestion);
     }
-    const resolution = resolveWorkerQuestion(
+    let resolution = resolveWorkerQuestion(
       retrievalQuestion,
       knowledge,
       context,
       approvedRetrievalMatcher
     );
+    if (settings.resolveEvidence && ['fallback', 'clarify'].includes(resolution.result.type) &&
+        canResolveGuideEvidence(retrieval, parsed.value.question)) {
+      quality.resolution = 'semantic';
+      try {
+        retrieval = await settings.resolveEvidence({ knowledge, question: parsed.value.question, context }, { signal: request.signal });
+        const selected = matchedRetrievalResult(retrieval, knowledge);
+        if (selected) resolution = { result: selected, state: { ...context, lastTopicId: retrieval.topicId,
+          lastDestinationNpcId: selected.destinationNpcId ?? null, lastDestinationZoneId: selected.destinationZoneId ?? null } };
+        else if (retrieval.outcome === 'clarify') resolution = { result: { type: 'clarify', response: 'Which machine or approved topic do you mean?' } };
+      } catch {
+        return withQuality(unavailableResponse(requestId, knowledge, 'provider_unavailable',
+          'I could not safely interpret that question right now. Please try later.', 503, origin.origin, schemaVersion));
+      }
+    }
     const deterministic = resolution.result;
 
     if (deterministic.type === 'fallback' || deterministic.type === 'clarify') {
@@ -584,13 +615,17 @@ export function createGuideHandler(options = {}) {
         answerText: deterministic.response
       }, schemaVersion);
       safeLog(settings.logger, 'guide_response', { requestId, outcome, status: 200 });
-      return validatedGuideResponse(envelope, 200, requestId, knowledge, origin.origin);
+      return withQuality(validatedGuideResponse(envelope, 200, requestId, knowledge, origin.origin));
     }
 
-    const topic = retrievalTopicProjection(
-      knowledge.legacy.topics.find((entry) => entry.id === deterministic.topicId),
-      retrieval
-    );
+    const approvedTopic = knowledge.legacy.topics.find((entry) => entry.id === deterministic.topicId);
+    const projection = retrievalTopicProjection(approvedTopic, retrieval);
+    // A lexical match nominates a topic, not the only sentence the model may see.
+    // Generation chooses evidence by the original question, and independent
+    // verification checks that choice. Semantic fallback retains selected facts.
+    const topic = settings.requireVerifiedAnswers && quality.resolution === 'lexical' && projection && approvedTopic
+      ? { ...approvedTopic, facts: [...projection.facts, ...approvedTopic.facts.filter(f => !projection.facts.some(p => p.id === f.id))] }
+      : projection;
     const modelRequest = createModelRequest(
       parsed.value.question,
       topic,
@@ -618,12 +653,16 @@ export function createGuideHandler(options = {}) {
         settings.model,
         modelRequest,
         request.signal,
-        settings.modelTimeoutMs,
+        quality.resolution === 'semantic' ? Math.min(12000, settings.modelTimeoutMs) : settings.modelTimeoutMs,
         settings.diagnose
       );
+      quality.generation = 'succeeded';
     } catch (error) {
+      quality.generation = 'failed';
       const code = error instanceof ModelInvocationError ? error.code : 'provider_unavailable';
       safeLog(settings.logger, 'model_unavailable', { requestId, status: 503, code });
+      if (settings.requireVerifiedAnswers) return withQuality(unavailableResponse(requestId, knowledge, code,
+        'The AI generation did not complete. Please try later or use the scripted guides.', 503, origin.origin, schemaVersion));
       if (settings.answerMode !== 'grounded' || request.signal.aborted) return unavailableResponse(
         requestId,
         knowledge,
@@ -645,6 +684,11 @@ export function createGuideHandler(options = {}) {
       { maxAnswerLength: MAX_GUIDE_ANSWER_LENGTH }
     );
     if (!modelValidation.valid) settings.diagnose({ operation: 'invocation', category: 'invalid_structured_output' });
+    if (!modelValidation.valid && settings.requireVerifiedAnswers) {
+      quality.generation = 'rejected';
+      return withQuality(unavailableResponse(requestId, knowledge, 'provider_unavailable',
+        'The AI could not produce a supported answer.', 503, origin.origin, schemaVersion));
+    }
     if (!modelValidation.valid && settings.answerMode === 'grounded') {
       modelValidation = validateModelResponse({ answerText: topic.facts[0].text, supported: true,
         topicId: topic.id, usedFactIds: [...modelRequest.allowedFactIds] },
@@ -682,17 +726,21 @@ export function createGuideHandler(options = {}) {
 
     let answerText = evidenceBoundAnswer;
     // Directions/specialist handoffs always retain canonical answer wording.
-    if (settings.answerMode === 'grounded' && generated && modelOutput && !route.canonicalDirections &&
+    if (settings.answerMode === 'grounded' && generated && modelOutput && (!route.canonicalDirections || settings.requireVerifiedAnswers) &&
         isSafeParaphrase(modelValidation.value.answerText)) {
       try {
         const verified = await invokeModel({ generateResponse: (data, invocation) =>
           settings.answerVerifier.verifyAnswer(data, invocation) }, {
           question: parsed.value.question, answerText: modelValidation.value.answerText,
           facts: modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }))
-        }, request.signal, settings.modelTimeoutMs, settings.diagnose);
+        }, request.signal, quality.resolution === 'semantic' ? Math.min(12000, settings.modelTimeoutMs) : settings.modelTimeoutMs, settings.diagnose);
+        quality.verification = verified === true ? 'passed' : 'rejected';
         if (verified === true) answerText = modelValidation.value.answerText;
-      } catch { /* Unavailable/rejected verification keeps the approved canonical fallback. */ }
+      } catch { quality.verification = 'failed'; /* Legacy callers retain their canonical fallback. */ }
     }
+    if (settings.requireVerifiedAnswers && quality.verification !== 'passed') return withQuality(unavailableResponse(
+      requestId, knowledge, 'provider_unavailable', 'The AI answer could not be verified against the approved evidence.',
+      503, origin.origin, schemaVersion));
     if (request.signal.aborted) return unavailableResponse(requestId, knowledge, 'provider_unavailable',
       'The guide request was cancelled.', 503, origin.origin, schemaVersion);
     const envelope = baseEnvelope(requestId, knowledge.knowledgeVersion, {
@@ -703,6 +751,6 @@ export function createGuideHandler(options = {}) {
       ...route
     }, schemaVersion);
     safeLog(settings.logger, 'guide_response', { requestId, outcome: 'answered', status: 200 });
-    return validatedGuideResponse(envelope, 200, requestId, knowledge, origin.origin);
+    return withQuality(validatedGuideResponse(envelope, 200, requestId, knowledge, origin.origin));
   };
 }
