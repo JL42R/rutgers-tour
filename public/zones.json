@@ -181,9 +181,13 @@
       "npcs": [
         {
           "id": "hallway-guide",
-          "name": "CORE Guide",
+          "name": "Dr. Randy Reagan",
+          "promptName": "Dr. Reagan.",
           "trackerLabel": "Hallway Orientation",
           "markerLabel": "i",
+          "portrait": "./portraits/reagan.jpg",
+          "markerImage": "./portraits/reagan.jpg",
+          "markerFrame": [0, 0, 676],
           "position": [0, 1.6, -3],
           "radius": 2.0,
           "dialogueFile": "./dialogue/hallway-guide.json"

@@ -2,6 +2,13 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-11-30
+
+### Hallway welcome update
+- Replaced the hallway script with Dr. Randy Reagan?s mostly linear orientation with an optional ISE explanation; retained the separate CORE Guide AI option and saved progress.
+- The existing room-direction indicator selects the first unfinished connected room after completing the welcome and displays distance to its doorway.
+- Added the authorized Dr. Reagan portrait to the dialogue and circular hallway marker, framed on his face.
+
 ## 2026-11-29
 
 ### Source-aware engineering research prepared locally

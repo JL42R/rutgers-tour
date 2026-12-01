@@ -154,7 +154,8 @@ export class Dialogue {
       this.activeQuestionProvider?.reset();
     }
 
-    this.nameEl.textContent = this.data.name ?? npc.name ?? 'Guide';
+    this.scriptedName = this.data.name ?? npc.name ?? 'Guide';
+    this.nameEl.textContent = this.scriptedName;
     this.portraitEl.innerHTML = '';
     if (npc.portrait) {
       const img = document.createElement('img');
@@ -181,6 +182,7 @@ export class Dialogue {
     this.aiRequestVersion += 1;
     this.activeQuestionProvider?.reset();
     this.currentNodeId = id;
+    this.nameEl.textContent = this.scriptedName;
     this.aiMode = false;
     this.aiSubmitting = false;
     this.choiceShortcutsEnabled = true;
@@ -235,6 +237,7 @@ export class Dialogue {
   }
 
   showAIQuestionForm() {
+    if (this.activeNpcId === 'hallway-guide') this.nameEl.textContent = 'CORE Guide (AI)';
     const provider = this.activeQuestionProvider;
     if (this.aiSubmitting) provider?.reset();
     this.aiRequestVersion += 1;

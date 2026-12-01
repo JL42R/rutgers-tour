@@ -61,6 +61,7 @@ export class RoomNavigation {
     this.indicator = document.getElementById('room-direction');
     this.arrow = document.getElementById('room-direction-arrow');
     this.name = document.getElementById('room-direction-name');
+    this.distance = document.getElementById('room-direction-distance');
     this.instruction = document.getElementById('room-direction-instruction');
     this.openButton.addEventListener('click', () => this.open());
     document.getElementById('room-change').addEventListener('click', () => this.open());
@@ -103,9 +104,10 @@ export class RoomNavigation {
     this.choices.firstElementChild?.focus();
   }
   welcomeClosed(session) {
-    if (!this.welcomeHandled && completedInitialWelcome(session)) {
+    if (!this.welcomeHandled && session?.npcId === 'hallway-guide' && session.reachedEnding === true) {
       this.welcomeHandled = true;
-      this.open();
+      const next = this.route?.rooms.find(room => this.tracker.getNextUnfinishedNpcInZone(room.id));
+      if (next) this.route.select(next.id);
     }
   }
   cancel() {
@@ -124,6 +126,11 @@ export class RoomNavigation {
     if (this.name.textContent !== this.route.destination.label) this.name.textContent = this.route.destination.label;
     const target = this.route.waypoint(position, zoneId);
     this.arrow.hidden = !target;
+    const door = this.route.destination.door;
+    const midpoint = (door.range[0] + door.range[1]) / 2;
+    const doorX = door.axis === 'x' ? door.plane : midpoint;
+    const doorZ = door.axis === 'z' ? door.plane : midpoint;
+    this.distance.textContent = target ? `${Math.max(1, Math.round(Math.hypot(doorX - position.x, doorZ - position.z)))} m` : '';
     const instruction = target ? 'Follow the arrow' : 'Return to the hallway to resume';
     if (this.instruction.textContent !== instruction) this.instruction.textContent = instruction;
     if (target) this.arrow.style.transform = `rotate(${directionAngle(position, target, yaw)}rad)`;
