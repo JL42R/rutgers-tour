@@ -278,6 +278,7 @@ export class Dialogue {
   }
 
   showAIQuestionForm() {
+    if (this.activeNpcId === 'hallway-guide' && !this.activeTourGuideStop) this.nameEl.textContent = 'CORE Guide (AI)';
     const provider = this.activeQuestionProvider;
     if (this.aiSubmitting) provider?.reset();
     this.aiRequestVersion += 1;

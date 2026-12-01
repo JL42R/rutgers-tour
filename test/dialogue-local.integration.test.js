@@ -709,7 +709,7 @@ function beginQuestion(dialogue, question = 'A fictional question?') {
   input.value = question;
   return { input, pending: dialogue.submitAIQuestion(input, ask, cancel) };
 }
-function finishScript(dialogue) { while (dialogue.data.nodes[dialogue.currentNodeId].next) dialogue.showNode(dialogue.data.nodes[dialogue.currentNodeId].next); }
+function finishScript(dialogue) { while (true) { const node = dialogue.data.nodes[dialogue.currentNodeId]; const next = node.next ?? node.choices?.[0]?.next; if (!next) break; dialogue.showNode(next); } }
 
 function hostedSetup(t, overrides = {}) {
   const ui = setup(t); const calls = [];
@@ -877,9 +877,10 @@ test('welcome uses current input mode and keeps visible and spoken text aligned 
   assert.match(dialogue.currentText, /WASD.*mouse.* E /);
   const npc = tourConfig.zones.find(zone => zone.id === 'hallway').npcs[0];
   assert.equal(npc.id, 'hallway-guide');
-  assert.equal(npc.name, 'Randy A. Reagan');
+  assert.equal(npc.name, 'Dr. Randy Reagan');
   assert.equal(hallway.name, npc.name);
-  assert.match(hallway.nodes.start.text, /virtual faculty guide represents Randy A\. Reagan/);
+  assert.match(hallway.nodes.start.text, /Dr\. Randy Reagan.*Undergraduate Program Director/);
+  assert.match(hallway.nodes.start.touchText, /virtual faculty guide represents Randy A\. Reagan/);
   assert.equal(npc.portrait, './portraits/reagan.jpg');
   assert.equal(npc.markerImage, npc.portrait);
   const portrait = readFileSync(new URL(npc.portrait, new URL('../public/', import.meta.url)));
@@ -1056,19 +1057,65 @@ test('touch welcome shows joystick instructions and Close dialogue uses normal e
   assert.equal(dialogue.completedNpcIds.has(guide.id), false);
 });
 
-test('room selector follows only a finished automatic welcome, including previously saved completion', async t => {
-  const { dialogue, app } = setup(t);
-  let shown = 0;
-  const navigation = { open() { assert.equal(dialogue.isOpen, false); assert.equal(document.activeElement, app); shown++; } };
+test('finished automatic welcome selects the first unfinished room and ignores early dismissal', async t => {
+  const { dialogue, doc } = setup(t);
+  const selected = [];
+  const navigation = { route: { rooms: [{ id: 'printing-room' }, { id: 'project-studio' }], select(id) { selected.push(id); } },
+    tracker: { getNextUnfinishedNpcInZone(id) { return id === 'printing-room'; } } };
   dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
   await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  dialogue.close(); assert.equal(shown, 0);
-  await dialogue.start(guide); finishScript(dialogue); dialogue.close(); assert.equal(shown, 0);
-  assert(dialogue.completedNpcIds.has(guide.id));
+  doc.emitKey({ key: 'Escape', code: 'Escape' });
+  assert.deepEqual(selected, []); assert.equal(dialogue.completedNpcIds.has(guide.id), false);
   await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  finishScript(dialogue); assert.equal(shown, 0);
-  dialogue.close(); assert.equal(shown, 1);
-  await dialogue.start(guide); finishScript(dialogue); dialogue.close(); assert.equal(shown, 1);
+  finishScript(dialogue); dialogue.close();
+  assert.deepEqual(selected, ['printing-room']); assert(dialogue.completedNpcIds.has(guide.id));
+});
+
+test('direct exploration completes orientation and saved room progress determines route', async t => {
+  const { dialogue } = setup(t); const selected = [];
+  const navigation = { route: { rooms: [{ id: 'printing-room' }, { id: 'project-studio' }], select(id) { selected.push(id); } },
+    tracker: { getNextUnfinishedNpcInZone(id) { return id === 'project-studio'; } } };
+  dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
+  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
+  dialogue.showNode('where_to_start'); dialogue.choicesEl.children[1].click(); assert.equal(dialogue.currentNodeId, 'goodbye'); dialogue.close();
+  assert(dialogue.completedNpcIds.has(guide.id)); assert.deepEqual(selected, ['project-studio']);
+});
+
+test('welcome completed after an initial dismissal starts guidance', async t => {
+  const { dialogue, doc } = setup(t); const selected = [];
+  const navigation = { route: { rooms: [{ id: 'printing-room' }], select(id) { selected.push(id); } },
+    tracker: { getNextUnfinishedNpcInZone() { return true; } } };
+  dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
+  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
+  doc.emitKey({ key: 'Escape', code: 'Escape' });
+  await dialogue.start(guide); dialogue.showNode('where_to_start'); dialogue.choicesEl.children[1].click(); dialogue.close();
+  assert.deepEqual(selected, ['printing-room']);
+});
+
+test('AI mode is identified separately from the scripted faculty character', async t => {
+  const s = hostedSetup(t); await s.dialogue.start(guide);
+  assert.equal(s.dialogue.nameEl.textContent, 'Dr. Randy Reagan');
+  s.dialogue.choicesEl.children[1].click();
+  assert.equal(s.dialogue.nameEl.textContent, 'CORE Guide (AI)');
+  s.dialogue.showNode('start'); assert.equal(s.dialogue.nameEl.textContent, 'Dr. Randy Reagan');
+});
+
+test('optional ISE path completes Hallway Orientation in the tracker', async t => {
+  const { dialogue } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  dialogue.onComplete = id => tracker.complete(id);
+  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
+  for (const expected of ['controls', 'progress', 'where_to_start', 'ise', 'ise_application', 'goodbye']) {
+    dialogue.choicesEl.firstElementChild.click(); assert.equal(dialogue.currentNodeId, expected);
+  }
+  assert.equal(tracker.completedNpcIds.has(guide.id), false);
+  dialogue.close(); assert.equal(tracker.completedNpcIds.has(guide.id), true);
+  assert.equal(tracker.zones.find(z => z.id === 'hallway').npcs[0].label, 'Hallway Orientation');
+});
+
+test('welcome choices all resolve to valid nodes', () => {
+  for (const node of Object.values(hallway.nodes)) { if (node.next) assert(hallway.nodes[node.next]); for (const choice of node.choices ?? []) assert(hallway.nodes[choice.next]); }
 });
 
 test('room-local guidance preserves global checklist, saved progress, room transitions, completion and reset', t => {

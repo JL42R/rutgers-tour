@@ -1,23 +1,58 @@
 {
   "npc": "hallway-guide",
-  "name": "Randy A. Reagan",
+  "name": "Dr. Randy Reagan",
   "nodes": {
     "start": {
-      "text": "Welcome to the Rutgers CORE Building! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Explore the spaces students use to learn, design, and work on projects. You can ask the CORE Guide AI assistant for more information during any guide conversation.",
+      "text": "Hi! I'm Dr. Randy Reagan, the Undergraduate Program Director for Industrial and Systems Engineering here at Rutgers. Welcome to our virtual tour of the CoRE Building!",
       "touchText": "Welcome to the Rutgers CORE Virtual Tour! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Use the joystick to move and swipe to look around. Explore the hallway, 3D Printing Room, and Room 116. Approach a guide and tap Talk. You can ask the CORE Guide AI assistant during any guide conversation.",
       "next": "controls"
     },
     "controls": {
-      "text": "Use WASD or your arrow keys to move, your mouse to look around, and E to talk to guides. The tracker in the corner shows who you've met and which guides you still have to visit!",
+      "text": "Use WASD or your arrow keys to move, your mouse to look around, and E to speak with NPCs. Press ESC to release your mouse.",
       "touchText": "Use the joystick to move and drag the scene to look around. Get close to a guide, face their marker, and tap Talk. Tour Progress shows which guides you've met.",
+      "next": "progress"
+    },
+    "progress": {
+      "text": "The Tour Progress tracker in the top-right corner shows who you've met and who you still have left to visit.",
       "next": "where_to_start"
     },
     "where_to_start": {
-      "text": "I recommend starting with the 3D Printing Room, where you can see how students turn their designs into real objects. But feel free to explore wherever you'd like!",
-      "next": "goodbye"
+      "text": "I recommend starting in the 3D Printing Room, but you're welcome to explore in any order. The directional arrow will help guide you throughout the tour.",
+      "choices": [
+        {
+          "label": "What is Industrial and Systems Engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "Let's start exploring!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "ISE is all about making systems and processes work better. We focus on improving efficiency, quality, and productivity across different industries.",
+      "choices": [
+        {
+          "label": "How will I see that throughout the tour?",
+          "next": "ise_application"
+        },
+        {
+          "label": "Let's start exploring!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "ise_application": {
+      "text": "You'll see how our students apply what they learn through hands-on projects, manufacturing, automation, and technology.",
+      "choices": [
+        {
+          "label": "Let's start exploring!",
+          "next": "goodbye"
+        }
+      ]
     },
     "goodbye": {
-      "text": "Enjoy exploring Rutgers CORE! Feel free to come back if you need a reminder of how the tour works."
+      "text": "Enjoy the tour, and feel free to explore at your own pace!"
     }
   }
 }

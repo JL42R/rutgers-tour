@@ -113,6 +113,11 @@ test('selector lifecycle freezes controls, supports exploration and restores opt
   assert(controls.unlocked); assert.equal(document.activeElement, ui.choices.children[0]);
   ui.choices.children[0].handlers.click(); assert(ui.active); assert.equal(controls.enabled, true);
   ui.update(origin, Math.PI, 'hallway', false); assert.equal(ui.indicator.hidden, false);
+  assert.match(ui.distance.textContent, /^\d+ m$/);
+  const firstArrow = ui.arrow.style.transform, firstDistance = ui.distance.textContent;
+  ui.update({ x: origin.x, z: origin.z + 3 }, 0, 'hallway', false);
+  assert.notEqual(ui.arrow.style.transform, firstArrow);
+  assert.notEqual(ui.distance.textContent, firstDistance);
   ui.update(origin, 0, 'project-studio', false); assert.equal(ui.arrow.hidden, true); assert(ui.active);
   ui.update(origin, 0, 'printing-room', false); assert.equal(ui.active, false);
   ui.open(); ui.route.select('printing-room');

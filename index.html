@@ -58,7 +58,7 @@
     }
     #guide-direction-copy { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #guide-direction-name { color: var(--text); }
-    #guide-direction-distance::before { content: " · "; }
+    #room-direction-distance::before, #guide-direction-distance::before { content: " · "; }
 
     /* Dialogue panel — plain DOM so it is screen-reader and keyboard friendly */
     #dialogue {
@@ -78,6 +78,7 @@
       font-size: 30px; font-weight: 700; overflow: hidden;
     }
     #dlg-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    #dlg-portrait img[src="./portraits/reagan.jpg"] { object-position: center top; }
     #dlg-header {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 8px; margin-bottom: 8px;
@@ -349,7 +350,7 @@
   </dialog>
   <div id="room-direction" hidden role="region" aria-label="Room directions">
     <span id="room-direction-arrow" aria-hidden="true">↑</span>
-    <span><strong id="room-direction-name"></strong><span id="room-direction-instruction"></span></span>
+    <span><strong id="room-direction-name"></strong><span id="room-direction-distance"></span><span id="room-direction-instruction"></span></span>
     <button id="room-change" class="room-button" type="button">Change</button>
     <button id="room-cancel" class="room-button" type="button">Cancel</button>
   </div>

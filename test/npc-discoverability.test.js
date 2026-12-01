@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -117,11 +117,13 @@ test('printing markers preserve main configuration outside NPC labels and portra
   // The faculty display name and portrait change on the existing hallway NPC only.
   const hallwayGuide = withoutStudioNPCs.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
   const baselineGuide = baseline.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
-  assert.equal(hallwayGuide.name, 'Randy A. Reagan');
+  assert.equal(hallwayGuide.name, 'Dr. Randy Reagan');
+  assert.equal(hallwayGuide.promptName, 'Dr. Reagan.');
   assert.equal(hallwayGuide.portrait, './portraits/reagan.jpg');
   assert.equal(hallwayGuide.markerImage, hallwayGuide.portrait);
   assert.deepEqual(hallwayGuide.markerFrame, [0, 0, 676]);
   hallwayGuide.name = baselineGuide.name;
+  delete hallwayGuide.promptName;
   delete hallwayGuide.portrait;
   delete hallwayGuide.markerImage;
   delete hallwayGuide.markerFrame;
@@ -304,6 +306,27 @@ test('picture markers clip corners before depth writes with original images and 
     assert.deepEqual(npc.sprite.position.toArray(), npc.data.position);
     assert.equal(npc.sprite.material.map.colorSpace, THREE.SRGBColorSpace);
   }
+});
+
+test('hallway Reagan portrait uses a centered face frame and circular marker', t => {
+  const { manager, drawCalls } = setup(t);
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (url, loaded) => {
+    assert.equal(url, './portraits/reagan.jpg');
+    loaded(new THREE.Texture({ width: 676, height: 902 }));
+  });
+  const npc = config.zones.find(zone => zone.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
+  assert.equal(npc.portrait, './portraits/reagan.jpg');
+  assert.equal(npc.markerImage, npc.portrait);
+  assert.deepEqual(npc.markerFrame, [0, 0, 676]);
+  assert(fs.statSync(new URL('../public/portraits/reagan.jpg', import.meta.url)).size > 0);
+  manager.setNPCs([npc], 'hallway');
+  const material = manager.npcs[0].sprite.material;
+  const shader = { fragmentShader: THREE.ShaderLib.sprite.fragmentShader };
+  material.onBeforeCompile(shader);
+  assert.match(shader.fragmentShader, /if \(dot\(markerOffset, markerOffset\) > 0\.25\) discard;/);
+  assert.deepEqual(drawCalls[0].slice(1), [-0, -0, 512, 902 * 512 / 676]);
+  assert.deepEqual(manager.npcs[0].sprite.position.toArray(), npc.position);
+  assert.match(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /img\[src="\.\/portraits\/reagan\.jpg"\] \{ object-position: center top; \}/);
 });
 
 test('six Room 116 source portraits map correctly and render square face frames with circular clipping', t => {

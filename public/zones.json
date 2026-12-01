@@ -181,7 +181,8 @@
       "npcs": [
         {
           "id": "hallway-guide",
-          "name": "Randy A. Reagan",
+          "name": "Dr. Randy Reagan",
+          "promptName": "Dr. Reagan.",
           "trackerLabel": "Hallway Orientation",
           "markerLabel": "i",
           "portrait": "./portraits/reagan.jpg",

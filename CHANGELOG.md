@@ -41,6 +41,11 @@ Newest entry first. This records what changed and when — for schedule and gate
   Turnstile or independent source verification. No push, deployment or paid calls.
   See [GUIDE_RESEARCH_PLAN_VALIDATION.md](docs/GUIDE_RESEARCH_PLAN_VALIDATION.md).
 
+### Hallway welcome update
+- Replaced the hallway script with Dr. Randy Reagan's mostly linear orientation with an optional ISE explanation; retained the separate CORE Guide AI option and saved progress.
+- The existing room-direction indicator selects the first unfinished connected room after completing the welcome and displays distance to its doorway.
+- Added the authorized Dr. Reagan portrait to the dialogue and circular hallway marker, framed on his face.
+
 ### Research-planner contract repair and safe failure diagnostics prepared locally
 - Confirmed the latest paid upload matches the reviewed bundle and production is
   rolled back to verification-only. Retained logs, Logpush and tail consumers were
