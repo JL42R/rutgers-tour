@@ -54,7 +54,7 @@ const zones = new ZoneManager(scene, { debugEquipment, equipmentPlaceholder });
 const tracker = new InteractionTracker();
 controls.touchNavigation = new TouchNavigation(
   controls, document.getElementById('touch-joystick'), document.getElementById('touch-thumb'),
-  { onActivate: () => tracker.collapse() }
+  { onActivate: () => tracker.collapse(), onModeChange: () => dialogue.refreshControlInstructions() }
 );
 const roomNavigation = new RoomNavigation({ controls, dialogue, tracker });
 const npcs = new NPCManager(scene, dialogue, {
@@ -82,9 +82,11 @@ dialogue.onComplete = (npcId) => {
 };
 tracker.onReset = () => dialogue.completedNpcIds.clear();
 
-// Register only the hallway Guide; the automatic welcome stays scripted.
-if (HOSTED_GUIDE_CONFIG.chatEnabled === true) {
-  dialogue.registerQuestionProvider('hallway-guide', createHostedHallwayQuestionProvider(HOSTED_GUIDE_CONFIG));
+// Use one hosted client for all configured stops. The automatic welcome stays scripted.
+function configureTourQuestionProvider(config) {
+  if (HOSTED_GUIDE_CONFIG.chatEnabled === true) {
+    dialogue.registerTourQuestionProvider(createHostedHallwayQuestionProvider(HOSTED_GUIDE_CONFIG), config.zones);
+  }
 }
 
 // The localhost provider and fictional catalogs are never imported by a production build.
@@ -149,6 +151,7 @@ async function init() {
   const loadingEl = document.getElementById('loading');
   try {
     const config = await zones.loadConfig('./zones.json');
+    configureTourQuestionProvider(config);
     tracker.setConfig(config);
     roomNavigation.configure(config);
     for (const npcId of tracker.completedNpcIds) dialogue.completedNpcIds.add(npcId);

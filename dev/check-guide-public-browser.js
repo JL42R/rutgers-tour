@@ -103,7 +103,7 @@ window.browserCheck = (async () => {
     for(let i=0;i<500;i++){const t=window.__tourIntegrationCheck;if(t?.zones.current&&t.dialogue.isOpen)break;
       if(i===499)throw new Error('Combined tour did not load');await new Promise(r=>setTimeout(r,100));}
     const t=window.__tourIntegrationCheck;
-    if(t.dialogue.questionProviders.size!==1)throw new Error('Guide registration changed');
+    if(!t.dialogue.tourQuestionProvider||(${offline}&&HOSTED_GUIDE_CONFIG.enabled!==false))throw new Error('Guide registration or offline fixture changed');
     if(t.zones.current.id!=='hallway')throw new Error('Wrong initial zone');
     await new Promise(r=>setTimeout(r,800));
     const renderCalls=t.renderer.info.render.calls;t.renderer.setAnimationLoop(null);
@@ -123,7 +123,7 @@ window.browserCheck = (async () => {
     const scripts=[];let nodes=0;
     for(const zone of t.zones.config.zones)for(const npc of zone.npcs??[]){
       await t.dialogue.start(npc);if(t.controls.enabled)throw new Error('Movement must pause during dialogue');
-      if(t.dialogue.activeQuestionProvider&&npc.id!=='hallway-guide')throw new Error('Script replaced by AI');
+      if(!t.dialogue.activeQuestionProvider||!t.dialogue.choicesEl.textContent.includes('Ask the CORE Guide'))throw new Error('Configured NPC is missing the Guide option');
       for(const [id,node]of Object.entries(t.dialogue.data.nodes)){t.dialogue.showNode(id);nodes++;
         const text=node.touchText&&document.body.hasAttribute('data-touch-navigation')?node.touchText:node.text;
         if(t.dialogue.textEl.textContent!==text)throw new Error('Scripted text changed');}

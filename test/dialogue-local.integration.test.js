@@ -23,7 +23,8 @@ import { installRoom116NPCEditor } from '../src/room116-npc-editor.js';
 import { createRoom116Boundary, isRoom116PositionAllowed, resolveRoom116Movement } from '../src/room116-boundary.js';
 
 const hallway = JSON.parse(readFileSync(new URL('../public/dialogue/hallway-guide.json', import.meta.url)));
-const guide = { id: 'hallway-guide', name: 'CORE Guide', dialogueFile: '/hallway.json' };
+const tourConfig = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+const guide = { id: 'hallway-guide', name: hallway.name, dialogueFile: '/hallway.json' };
 const ordinary = { id: 'ordinary-guide', name: 'Ordinary', dialogueFile: '/ordinary.json' };
 const ordinaryScript = { name: 'Ordinary', nodes: {
   start: { text: 'Scripted choice', choices: [{ label: 'Ask Johnny', action: 'ask-ai' }, { label: 'Finish', next: 'done' }] },
@@ -671,7 +672,7 @@ function setup(t) {
   }
   const app = add('app'); app.setAttribute('tabindex', '0');
   const el = add('dialogue');
-  for (const id of ['dlg-name', 'dlg-text', 'dlg-choices', 'dlg-portrait', 'dlg-narration-state']) add(id, 'div', el);
+  for (const id of ['dlg-name', 'dlg-text', 'dlg-choices', 'dlg-portrait', 'dlg-narration-state', 'dlg-guide-context']) add(id, 'div', el);
   add('dlg-narration', 'button', el);
   add('dlg-touch-close', 'button', el).hidden = true;
   for (const id of ['interact-prompt', 'interact-prompt-name', 'guide-direction', 'guide-direction-arrow', 'guide-direction-name',
@@ -745,8 +746,9 @@ test('Hosted hallway: automatic welcome stays scripted and later terminal offers
 test('actual main registers a paid-off chat configuration; first interaction offers input without Continue, SDK or network', async t => {
   const s = setup(t); let requests = 0;
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  const registration = main.slice(main.indexOf('// Register only the hallway Guide'), main.indexOf('// The localhost provider'));
-  vm.runInNewContext(registration, { dialogue: s.dialogue, HOSTED_GUIDE_CONFIG: { ...HOSTED_GUIDE_CONFIG, enabled: false },
+  const registration = main.slice(main.indexOf('function configureTourQuestionProvider('), main.indexOf('// The localhost provider'));
+  vm.runInNewContext(registration + '\nconfigureTourQuestionProvider(tourConfig);',
+    { dialogue: s.dialogue, tourConfig, HOSTED_GUIDE_CONFIG: { ...HOSTED_GUIDE_CONFIG, enabled: false },
     createHostedHallwayQuestionProvider: config => createHostedHallwayQuestionProvider({ ...config,
       fetchImpl() { requests++; throw new Error('No hosted request allowed.'); } }) });
   await s.dialogue.start(guide, { allowQuestionProvider: false, initialWelcome: true });
@@ -761,9 +763,127 @@ test('actual main registers a paid-off chat configuration; first interaction off
   await s.dialogue.submitAIQuestion(input, ask, cancel);
   assert.match(s.dialogue.textEl.textContent, /intentionally disabled/);
   assert.equal(requests, 0);
-  assert.match(s.dialogue.choicesEl.children[2].textContent, /Close chat/);
+  assert.match(s.dialogue.choicesEl.children[2].textContent, /Close conversation/);
   s.doc.emitKey({ key: '3', code: 'Digit3' }); assert.equal(s.dialogue.isOpen, false);
   assert.equal(s.dialogue.completedNpcIds.has(guide.id), false);
+});
+
+test('one shared CORE Guide serves every configured NPC with its local stop context', async t => {
+  const { dialogue, doc } = setup(t);
+  const shared = { ...provider(), offerFromStart: true, questionButtonLabel: 'Ask the CORE Guide' };
+  dialogue.registerTourQuestionProvider(shared, tourConfig.zones);
+  assert.equal(dialogue.questionProviders.size, 0);
+  for (const zone of tourConfig.zones) {
+    for (const npc of zone.npcs) {
+      const script = JSON.parse(readFileSync(new URL(npc.dialogueFile, new URL('../public/', import.meta.url))));
+      dialogue.cache.set(npc.dialogueFile, script);
+      await dialogue.start(npc);
+      assert.equal(dialogue.activeQuestionProvider, shared);
+      assert.equal(dialogue.activeTourGuideStop.zoneId, zone.id);
+      assert.equal(dialogue.textEl.textContent, script.nodes.start.text);
+      const ask = dialogue.choicesEl.children.find(button => button.textContent.includes('Ask the CORE Guide'));
+      assert.ok(ask, npc.id);
+      ask.click();
+      assert.equal(dialogue.nameEl.textContent, 'CORE Guide');
+      assert.equal(dialogue.guideContextEl.textContent, `Current stop: ${script.name ?? npc.name} · ${zone.label}`);
+      assert.equal(doc.activeElement.id, 'dlg-ai-question');
+      assert.equal(doc.activeElement.getAttribute('aria-describedby'), 'dlg-guide-context');
+      doc.emitKey({ key: 'Escape', code: 'Escape' });
+      assert.equal(dialogue.currentNodeId, 'start');
+      assert.equal(dialogue.nameEl.textContent, script.name ?? npc.name);
+      assert.equal(dialogue.guideContextEl.hidden, true);
+      dialogue.close();
+    }
+  }
+  await dialogue.start(ordinary);
+  assert.equal(dialogue.activeQuestionProvider, null);
+});
+
+test('closing CORE Guide returns to the exact script node and keeps normal completion and navigation', async t => {
+  const { dialogue, doc, app } = setup(t);
+  const [zone] = tourConfig.zones.filter(z => z.id === 'project-studio');
+  const npc = zone.npcs.find(n => n.id === 'room116-project-2');
+  const script = JSON.parse(readFileSync(new URL(npc.dialogueFile, new URL('../public/', import.meta.url))));
+  dialogue.cache.set(npc.dialogueFile, script);
+  const requests = [];
+  let reply;
+  const shared = { ...provider((question, options) => {
+    requests.push({ question, ...options });
+    return new Promise(resolve => { reply = resolve; });
+  }), supportsWebSearch: true, offerFromStart: true, questionButtonLabel: 'Ask the CORE Guide' };
+  dialogue.registerTourQuestionProvider(shared, tourConfig.zones);
+  let movement = true;
+  dialogue.onOpen = () => { movement = false; };
+  dialogue.onClose = () => { movement = true; };
+  await dialogue.start(npc);
+  const followNode = Object.keys(script.nodes).find(id => id !== 'start' && script.nodes[id].choices?.length);
+  assert.ok(followNode);
+  dialogue.showNode(followNode);
+  dialogue.choicesEl.children.at(-1).click();
+  const form = dialogue.choicesEl.firstElementChild;
+  form.children[0].value = 'Where can I learn about printing?';
+  form.children[2].firstElementChild.checked = true;
+  form.emit('submit');
+  assert.deepEqual(requests, [{ question: 'Where can I learn about printing?', webConsent: true }]);
+  assert.equal(dialogue.aiSubmitting, true);
+  doc.getElementById('dlg-touch-close').click();
+  reply({ response: 'Late answer should not appear.' });
+  await tick();
+  assert.equal(dialogue.currentNodeId, followNode);
+  assert.equal(dialogue.textEl.textContent, script.nodes[followNode].text);
+  assert.equal(dialogue.completedNpcIds.has(npc.id), false);
+  assert.equal(movement, false);
+
+  const ending = Object.keys(script.nodes).find(id => script.nodes[id].completion === true);
+  dialogue.showNode(ending);
+  dialogue.choicesEl.children[0].click();
+  const question = dialogue.choicesEl.firstElementChild;
+  question.children[0].value = 'How does it work?';
+  question.emit('submit');
+  reply({ response: 'Example response.' });
+  await tick();
+  dialogue.choicesEl.children[0].click();
+  const nextQuestion = dialogue.choicesEl.firstElementChild;
+  nextQuestion.children[0].value = 'Tell me more';
+  nextQuestion.emit('submit');
+  assert.deepEqual(requests.at(-1), { question: 'Tell me more', webConsent: false });
+  reply({ response: 'Example follow-up.' });
+  await tick();
+  dialogue.choicesEl.children[1].click();
+  assert.equal(dialogue.currentNodeId, ending);
+  assert.equal(dialogue.completionEligible, true);
+  assert.equal(movement, false);
+  doc.emitKey({ key: 'Escape', code: 'Escape' });
+  assert.equal(movement, true);
+  assert.equal(doc.activeElement, app);
+  assert.equal(dialogue.completedNpcIds.has(npc.id), true);
+});
+
+test('welcome uses current input mode and keeps visible and spoken text aligned after hybrid switching', async t => {
+  const { dialogue, doc, spoken } = setup(t);
+  await dialogue.start(guide, { initialWelcome: true });
+  doc.getElementById('dlg-narration').click();
+  assert.equal(spoken.at(-1), hallway.nodes.start.text);
+  assert.doesNotMatch(dialogue.currentText, /joystick/);
+  doc.body.setAttribute('data-touch-navigation', '');
+  dialogue.refreshControlInstructions();
+  assert.match(dialogue.currentText, /joystick.*swipe.*Room 116.*Talk.*CORE Guide/);
+  assert.equal(dialogue.currentNodeId, 'start');
+  assert.equal(spoken.at(-1), dialogue.textEl.textContent);
+  doc.body.attributes.delete('data-touch-navigation');
+  dialogue.refreshControlInstructions();
+  assert.equal(spoken.at(-1), hallway.nodes.start.text);
+  dialogue.showNode('controls');
+  assert.match(dialogue.currentText, /WASD.*mouse.* E /);
+  const npc = tourConfig.zones.find(zone => zone.id === 'hallway').npcs[0];
+  assert.equal(npc.id, 'hallway-guide');
+  assert.equal(npc.name, 'Randy A. Reagan');
+  assert.equal(hallway.name, npc.name);
+  assert.match(hallway.nodes.start.text, /virtual faculty guide represents Randy A\. Reagan/);
+  assert.equal(npc.portrait, './portraits/reagan.jpg');
+  assert.equal(npc.markerImage, npc.portrait);
+  const portrait = readFileSync(new URL(npc.portrait, new URL('../public/', import.meta.url)));
+  assert.deepEqual([...portrait.subarray(0, 3)], [0xff, 0xd8, 0xff]);
 });
 
 test('offline actual dialogue answers approved facts, retains follow-up context and closes without paid transport', async t => {

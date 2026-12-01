@@ -288,6 +288,9 @@
     body[data-touch-navigation] #dlg-audio-controls { flex-wrap: wrap; }
     body[data-touch-navigation] #dlg-touch-close { display: inline-block; }
     body[data-touch-navigation] #dlg-ai-question { font-size: 16px; }
+    body #dialogue.open.guide-chat { grid-template-columns: minmax(0, 1fr); }
+    #dialogue.guide-chat #dlg-portrait { display: none; }
+    #dlg-guide-context { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
 
     /* Loading overlay */
     #loading {
@@ -370,6 +373,7 @@
           <button id="dlg-touch-close" class="room-button" type="button">Close dialogue</button>
         </div>
       </div>
+      <p id="dlg-guide-context" hidden></p>
       <div id="dlg-text" aria-live="polite" aria-atomic="true"></div>
       <div id="dlg-choices"></div>
     </div>

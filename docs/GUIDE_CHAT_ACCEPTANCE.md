@@ -1,5 +1,30 @@
 # CORE Guide chat fix and manual acceptance - November 29, 2026
 
+## Universal Guide frontend follow-up
+
+The shared hosted client offers **Ask the CORE Guide** at each configured NPC.
+The automatic welcome remains scripted. The dialogue heading changes to **CORE
+Guide** while asking questions, with a separate label for the NPC and room.
+Closing Guide chat restores the exact scripted node. Closing the NPC dialogue
+restores navigation. The welcome uses the active input mode for both its
+displayed text and optional device narration.
+
+The hosted client retains the current disclosed automatic research flow and
+the keyboard-accessible **Privacy & AI information** control. Clients using
+the explicit-consent flow still ask for a separate choice per question.
+
+Stop labels stay in the browser. The request contract's `temporaryContext`
+remains reserved for validated follow-up IDs from previous answers. Automatic
+ranking by the current NPC or room needs a separately reviewed contract and
+retrieval change with the Worker owner.
+
+The hallway NPC uses the confirmed display name **Randy A. Reagan** and the
+approved supplied portrait for the dialogue and scene marker. The third-person
+script identifies it as a virtual representation. The proposed first-person
+introduction remains out pending approval.
+
+The sections below record the earlier hallway-only, paid-off release.
+
 ## Confirmed cause
 
 The paid-request release flag (`HOSTED_GUIDE_CONFIG.enabled=false`) also guarded
