@@ -4,6 +4,11 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### PR #99 integration for local reliability publication
+- Integrated `bf77047` without changing its updated `AGENTS.md`. Retained the
+  reviewed `71743b7` runtime and both changelog entries. PRs #94–#99, all 116
+  facts, the working research pipeline and spending profiles remain preserved.
+
 ### Independently verified local extract prepared, research path preserved
 - Fast-forwarded PR #98 feedback release at `c65e8c1`, preserving PRs #94–#98.
   The real Room 116 `unsupported_claim` receipt proves a valid verifier rejection,
@@ -15,6 +20,10 @@ Newest entry first. This records what changed and when — for schedule and gate
   for missing institutional details. Four-call evidence-first research, all facts,
   profiles and tour features stay unchanged. No paid calls, push or deployment.
   See `docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md` for evidence, limits and release guards.
+
+### AGENTS.md re-verified against main `c65e8c1`
+- Replaced the stale 2026-11-02 AI-guide, backend, test-count and asset notes with what main now does: one CORE Guide available at every NPC stop, the Cloudflare Worker as the only server-side component, 116 approved facts, automatic restricted research with independent verification, pinned models, Turnstile and budget profiles, and no saved or reused answers.
+- Updated limitations: Room 116 P1/P4/P5/P6 remain placeholders; 1,264 tracked tests (3 Windows-only, `mkdir tmp` on fresh clones); removed the resolved Vishan portrait and CRLF notes. Added a rule against Worker deploys, secret or budget changes and paid requests without owner authorization. Docs only; no code changed.
 
 ### Tour feedback
 - Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.

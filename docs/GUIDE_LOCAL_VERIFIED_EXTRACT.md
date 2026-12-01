@@ -6,6 +6,14 @@ Fast-forwarded main to `c65e8c1c0ceafe36faf8c00382675d30d5b0fd50` (PR #98).
 PRs #94–#98 and their feedback/progress/navigation/NPC functionality are ancestors;
 their product files and all 116 approved facts are unchanged.
 
+Publication integration: the owner subsequently authorized publishing reviewed
+`71743b724980068726a56942deb9f71cd5a2f651` while incorporating PR #99 at
+`bf77047d2accafd2bedd393cdefe3bcce35481ff`. PR #99 changes only AGENTS.md and the
+changelog. Its instructions are preserved exactly; the changelog retains both
+entries. No reviewed runtime, test, knowledge, profile or bundle changes are
+needed. The guarded expected-main check below now pins that reviewed PR #99 main.
+Publication authorization does not authorize Worker deployment or paid requests.
+
 ## What the real receipts prove
 
 Room 116: matched/model-directed, generation succeeded, local_verification /
@@ -141,7 +149,7 @@ Set-Location C:\dev\rutgers-tour-ai-live\tmp\guide-launch-integration
 $guideReviewedRelease = Read-Host 'Exact separately reviewed repair commit SHA'
 git fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'STOP: fetch failed' }
-if ((git rev-parse origin/main) -cne 'c65e8c1c0ceafe36faf8c00382675d30d5b0fd50') { throw 'STOP: review newer teammate work' }
+if ((git rev-parse origin/main) -cne 'bf77047d2accafd2bedd393cdefe3bcce35481ff') { throw 'STOP: review newer teammate work' }
 if ($guideReviewedRelease -notmatch '^[0-9a-f]{40}$' -or (git rev-parse HEAD) -cne $guideReviewedRelease) { throw 'STOP: wrong reviewed release' }
 if (git status --porcelain) { throw 'STOP: dirty worktree' }
 git merge-base --is-ancestor origin/main HEAD
