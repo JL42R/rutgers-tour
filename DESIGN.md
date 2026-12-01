@@ -5,6 +5,17 @@ This document records the final stack decisions and architecture for the project
 
 ---
 
+## Independently checked local source extract — 2026-12-01
+
+Owner-requested reliability review permits a clearly classified approved-fact
+fallback only with independent validation. For model-directed local answers the
+existing second full-model call may select the generated draft, an exact bounded
+extract of the selected immutable facts, or neither. Both candidates require
+claim grounding and relevance; the extract is never displayed on provider error
+or without an affirmative check. Its UI and diagnostics explicitly identify the
+rejected draft. No added call, retry, fact mutation or research-path change. See
+[GUIDE_LOCAL_VERIFIED_EXTRACT.md](docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md).
+
 ## Approved local overview and evidence-first research preparation — 2026-12-01
 
 The owner's local/research reliability audit requests bounded multi-topic

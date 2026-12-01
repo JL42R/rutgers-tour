@@ -70,8 +70,9 @@ export function createGuideAssistantHandler({ loadKnowledge, handleRequest, sear
             const localRequest = new Request(new URL('/guide', request.url), { method: 'POST',
               headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(input.request), signal: controller.signal });
             const local = await handleRequest(localRequest, { ...decision, previousQuestion: input.previousQuestion });
-            result = reply({ kind: 'approved_local', response: await local.json(), webSearchAvailable: false }, local.status);
-            for (const h of ['X-Guide-Resolution', 'X-Guide-Generation', 'X-Guide-Verification']) if (local.headers.has(h)) result.headers.set(h, local.headers.get(h));
+            result = reply({ kind: 'approved_local', response: await local.json(), webSearchAvailable: false,
+              ...(local.headers.get('X-Guide-Answer-Source') === 'verified-approved-extract' ? { answerSource: 'verified-approved-extract' } : {}) }, local.status);
+            for (const h of ['X-Guide-Resolution', 'X-Guide-Generation', 'X-Guide-Verification', 'X-Guide-Answer-Source']) if (local.headers.has(h)) result.headers.set(h, local.headers.get(h));
           } else {
             const response = { schemaVersion: input.request.schemaVersion, requestId: input.request.requestId,
               outcome: decision.outcome === 'clarify' ? 'clarify' : 'unsupported', answerText: decision.outcome === 'clarify'

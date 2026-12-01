@@ -99,6 +99,24 @@ test('institutional Rutgers intent forces official sources even if the planner p
   assert.equal(s.calls.length, 4);
 });
 
+test('known lab plus missing course subquestion can request official research with the approved anchor and original compound question', async () => {
+  const question='Where can I use eye trackers? What classes do we use them in?', seen=[];
+  const s=setup({planFor:data=>({outcome:'research',topicId:'public-ise-laboratories',factIds:['fact-public-human-machine-equipment'],
+    researchPolicy:'rutgers-official-v1',researchQuestion:'Rutgers ISE Human-Machine Laboratory eye tracking course usage'}),
+    providerResponse:body=>{seen.push(body);return null;}});
+  const r=await s.post(s.body(question)), value=await r.json();
+  assert.equal(r.headers.get('X-Guide-Decision'),'research');assert.equal(r.headers.get('X-Guide-Provider-Calls'),'4');
+  assert.equal(value.sourcePolicy,'rutgers-official-v1');assert.equal(value.researchVerification,'retrieved-evidence-v1');
+  assert.deepEqual(seen[1].tools[0].filters.allowed_domains,['rutgers.edu']);
+  const input=JSON.parse(seen[2].input[1].content[0].text);
+  assert.equal(input.question,question);assert.equal(input.approvedFacts[0].id,'fact-public-human-machine-equipment');
+  assert.match(seen[0].input[0].content[0].text,/ALL material question parts/);
+  assert.match(seen[0].input[0].content[0].text,/unanswered course\/access parts/);
+  // Synthetic plan/source transport checks routing only, never proves that the
+  // live planner searches or that a particular course uses the equipment.
+  assert.equal(s.storage.data.get('ledger').lifetimeSpent,900820);
+});
+
 test('an inaccessible cited site can use a cited primary alternative only after full remaining-answer verification', async () => {
   const backup = 'https://www.nist.gov/additive-manufacturing';
   const options = { planFor: () => researchPlan('Compare PLA and PETG materials.'),

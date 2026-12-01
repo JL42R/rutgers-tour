@@ -12,6 +12,10 @@ export function fakeAutomaticGuideFetch(calls = [], sources = [], { planFor, ver
       return technical(url, init);
     }
     const body = JSON.parse(init.body); calls.push(body);
+    if (body.text?.format?.name === 'guide_grounding_choice' && !verifyLocal) {
+      return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
+        text: JSON.stringify({ selection: 'neither', rejection: 'unsupported_claim', usedFactIds: [] }) }] }] });
+    }
     if (body.text?.format?.name === 'guide_grounding_check' && !verifyLocal) {
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed',
         content: [{ type: 'output_text', text: JSON.stringify({ grounded: false, answersQuestion: false, usedFactIds: [] }) }] }] });

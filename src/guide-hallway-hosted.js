@@ -31,7 +31,8 @@ export function createHostedHallwayQuestionProvider(config) {
       let response = result.answerText ?? errorMessage;
       if (result.kind === 'approved_local') {
         const sources = [...new Set(result.response.factReferences.map(f => config.release.sources[f.sourceId]?.title).filter(Boolean))];
-        response = `${result.response.outcome === 'answered' ? 'Approved local tour knowledge. ' : ''}${guideAnswerText(result.response.answerText, [])}` +
+        response = `${result.response.outcome === 'answered' ? (result.answerSource === 'verified-approved-extract'
+          ? 'Verified approved source extract. AI draft not accepted. ' : 'Approved local tour knowledge. ') : ''}${guideAnswerText(result.response.answerText, [])}` +
           (result.response.canonicalDirections ? ` Directions: ${result.response.canonicalDirections}` : '') +
           (sources.length ? ` Sources: ${sources.join('; ')}.` : '') +
           (result.webSearchAvailable && !config.automaticResearch ? ' You can enable live web research for an additional sourced explanation.' : '');
@@ -48,7 +49,7 @@ export function createHostedHallwayQuestionProvider(config) {
       const result = outcome?.result;
       if (result?.kind === 'approved_local') {
         container.textContent = '';
-        renderApprovedGuideResult(container, result.response, config.release);
+        renderApprovedGuideResult(container, result.response, config.release, undefined, result.answerSource);
         if (result.webSearchAvailable && !config.automaticResearch) {
           const hint = document.createElement('p');
           hint.textContent = 'You can enable live web research for an additional sourced explanation.';

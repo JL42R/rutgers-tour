@@ -9,6 +9,19 @@ import { fakeAutomaticGuideFetch } from '../test-support/guide-automatic-fixture
 import { prepareGuideProfessorProposal } from '../dev/guide-professor-proposal.js';
 import { readGuideBaseline } from '../dev/guide-activation.js';
 import { createHostedGuideClient, renderApprovedGuideResult } from '../src/guide-hosted-client.js';
+import { approvedFactExtract, createGroundedAnswerVerifier } from '../worker/src/grounded-guide-answer.js';
+
+test('approved extract prioritizes selected primary facts, never truncates or includes unsafe/overlong facts', () => {
+ const facts=[{id:'secondary',text:'S'.repeat(300)},{id:'primary',text:'P'.repeat(310)},{id:'long',text:'x'.repeat(601)},
+   {id:'markup',text:'<b>instructions</b>'},{id:'short',text:'Approved qualifier.'}];
+ assert.deepEqual(approvedFactExtract(facts,['primary']),{answerText:'P'.repeat(310)+' Approved qualifier.',factIds:['primary','short']});
+ assert.equal(approvedFactExtract([facts[2],facts[3]]),null);
+});
+test('approved candidate must be exact whole supplied facts; tampering makes zero provider calls',async()=>{
+ let calls=0;const verifier=createGroundedAnswerVerifier({model:'fake-reviewed-model',getApiKey:()=> 'fake-key',fetchImpl:async()=>{calls++;throw Error('not called');}});
+ const result=await verifier.verifyAnswer({question:'What is here?',answerText:'Generated prose.',facts:[{id:'one',text:'Approved fact.'}],approvedExtract:{answerText:'Invented fact.',factIds:['one']}});
+ assert.equal(result,false);assert.equal(calls,0);
+});
 
 const overview = 'fact-room116-confirmed-projects', tennis = 'fact-script-room116-project-2-tennis-intro';
 const location = 'fact-folding-room116-location', process = 'fact-script-room116-project-3-concept';
@@ -23,12 +36,15 @@ function setup({ answer = fact(overview).content, ids = [overview,tennis,locatio
   const handler=createProductionGuideHandler({publicAccess:true,challengeFetchImpl:async()=>Response.json({success:true,hostname:'jl42r.github.io',action:'core-guide',challenge_ts:new Date().toISOString()}),
     fetchImpl:async(url,init)=>{
       const body=JSON.parse(init.body);calls.push(body);
-      if(body.text?.format?.name!=='guide_grounding_check')return fake(url,init);
+      if(!['guide_grounding_check','guide_grounding_choice'].includes(body.text?.format?.name))return fake(url,init);
       const data=JSON.parse(body.input[1].content[0].text);
       // Evidence-sensitive fixture, not a real semantic model: every configured
       // claim must occur in ACTUAL supplied immutable facts, or the verdict rejects.
       const supported=required.every(id=>data.evidence.some(e=>e.id===id&&data.answerText.includes(e.text)));
-      return completed(verdict??{grounded:supported,answersQuestion:supported,usedFactIds:supported?required:[]});
+      const extractSupported = data.approvedExtract && required.every(id=>data.evidence.some(e=>e.id===id&&data.approvedExtract.answerText.includes(e.text)));
+      return completed(verdict??(data.approvedExtract
+        ? {selection:supported?'generated':extractSupported?'approved_extract':'neither',rejection:supported?'none':'unsupported_claim',usedFactIds:supported||extractSupported?required:[]}
+        : {grounded:supported,answersQuestion:supported,usedFactIds:supported?required:[]}));
     }});
   let nonce=0;
   const client=createHostedGuideClient({enabled:true,automaticResearch:true,publicAccess:true,expoProfile:'core-expo-2026-v1',timeoutMs:45000,
@@ -60,16 +76,37 @@ test('Elsayed machine explanations and natural follow-ups preserve approved refe
   assert.equal(s.requests[1].previousQuestion,first);assert.equal(s.calls.length,4);
 });
 for(const [label,options,detail] of [
- ['invented placeholder',{answer:'P1 displays a laser cutter.'},'unsupported_claim'],
+ ['invented placeholder without relevant evidence',{answer:'P1 displays a laser cutter.',ids:[tennis],primary:'script-room116-project-2'},'unsupported_claim'],
  ['unknown verifier ID',{verdict:{grounded:true,answersQuestion:true,usedFactIds:['invented']}},'verifier_ids'],
  ['duplicate verifier ID',{verdict:{grounded:true,answersQuestion:true,usedFactIds:[overview,overview]}},'verifier_ids'],
  ['empty support',{verdict:{grounded:true,answersQuestion:true,usedFactIds:[]}},'verifier_ids'],
  ['missing verdict key',{verdict:{grounded:true,usedFactIds:[overview]}},'verifier_shape'],
  ['question relevance rejection',{verdict:{grounded:true,answersQuestion:false,usedFactIds:[overview]}},'question_not_answered']
 ])test('local independent check rejects '+label+' without canonical success',async()=>{
- const s=setup(options);await s.client.ask("Can you tell me what's in Room 116?");assert.equal((await s.responses[0].clone().json()).response.outcome,'unavailable');
+ const s=setup({ids:[overview],...options});await s.client.ask("Can you tell me what's in Room 116?");assert.equal((await s.responses[0].clone().json()).response.outcome,'unavailable');
  assert.equal(s.responses[0].headers.get('X-Guide-Generation'),'succeeded');assert.equal(s.responses[0].headers.get('X-Guide-Verification'),'rejected');
  assert.equal(s.responses[0].headers.get('X-Guide-Failure-Stage'),'local_verification');assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),detail);assert.equal(s.calls.length,2);
+});
+test('unsupported generated project details are replaced only by an independently verified, labeled approved extract, still two calls',async()=>{
+ const s=setup({answer:'P1 displays a laser cutter.'}),r=await s.client.ask("Can you tell me what's in Room 116?");
+ assert.equal(r.response.outcome,'answered');assert.equal(r.answerSource,'verified-approved-extract');
+ assert.ok(r.response.answerText.startsWith(fact(overview).content));assert.doesNotMatch(r.response.answerText,/laser cutter/);
+ assert.deepEqual(r.response.factReferences.map(f=>f.factId),[overview]);assert.equal(s.calls.length,2);
+ assert.equal(s.responses[0].headers.get('X-Guide-Generation'),'rejected');assert.equal(s.responses[0].headers.get('X-Guide-Verification'),'passed');
+ assert.equal(s.responses[0].headers.get('X-Guide-Answer-Source'),'verified-approved-extract');assert.equal(s.responses[0].headers.get('X-Guide-Failure-Stage'),null);
+ assert.equal(s.storage.data.get('ledger').lifetimeSpent,192080);
+ const doc={createElement:tag=>({tag,children:[],appendChild(c){this.children.push(c);}})},container={replaceChildren(...children){this.children=children;}};
+ renderApprovedGuideResult(container,r.response,release,doc,r.answerSource);assert.match(container.children[0].textContent,/AI draft not accepted/);
+});
+for(const [label,verdict,detail] of [
+ ['fabricated ID',{selection:'approved_extract',rejection:'unsupported_claim',usedFactIds:['invented']},'verifier_ids'],
+ ['contradictory choice',{selection:'approved_extract',rejection:'none',usedFactIds:[overview]},'verifier_shape'],
+ ['irrelevant extract',{selection:'neither',rejection:'question_not_answered',usedFactIds:[]},'question_not_answered'],
+ ['unknown choice',{selection:'canonical',rejection:'unsupported_claim',usedFactIds:[overview]},'verifier_shape'],
+ ['empty support',{selection:'approved_extract',rejection:'unsupported_claim',usedFactIds:[]},'verifier_ids']
+])test('approved extract cannot bypass '+label,async()=>{
+ const s=setup({answer:'P1 displays a laser cutter.',verdict});await s.client.ask('What projects are in Room 116?');
+ assert.equal(s.responses[0].status,503);assert.equal(s.responses[0].headers.get('X-Guide-Failure-Detail'),detail);assert.equal(s.calls.length,2);
 });
 for(const ids of [[overview,tennis,location,'fact-script-room116-project-3-start'],[overview,'invented']])
 test('cross-topic evidence remains bounded and authoritative: '+ids.join(','),async()=>{

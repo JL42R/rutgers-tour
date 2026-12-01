@@ -7,6 +7,11 @@ export function fakeReleasedGuideFetch(calls = []) {
     const body = JSON.parse(init.body);
     if (body.tools?.[0]?.type === 'web_search') return search(url, init);
     calls.push(body);
+    if (body.text?.format?.name === 'guide_grounding_choice') {
+      const data = JSON.parse(body.input[1].content[0].text);
+      return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
+        text: JSON.stringify({ selection: 'generated', rejection: 'none', usedFactIds: data.evidence.map(f => f.id) }) }] }] });
+    }
     if (body.text?.format?.name === 'guide_evidence_selection') return Response.json({ status: 'completed', output: [
       { type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: JSON.stringify({ outcome: 'unsupported', topicId: null, factIds: [] }) }] }
     ] });

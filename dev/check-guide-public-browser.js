@@ -16,7 +16,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical', '--automatic'].includes(process.argv[2]))) throw new Error('Unknown browser regression mode.');
 const automatic = process.argv[2] === '--automatic';
 const technical = process.argv[2] === '--technical' || automatic;
-const technicalTransport = automatic ? fakeAutomaticGuideFetch() : fakeTechnicalGuideFetch();
+const technicalTransport = automatic ? fakeAutomaticGuideFetch([], [], { planFor: data => {
+  // Deliberately unsupported draft: exercise the independently checked extract
+  // and its visible/narrated classification in actual Chromium, never live AI.
+  if (data.question !== 'What is the folding machine?') return null;
+  return { outcome: 'matched', topicId: 'continuous-sheet-folding', factIds: ['fact-script-room116-project-3-process'],
+    answerText: 'This exhibit includes a laser cutter.', researchPolicy: null, researchQuestion: null };
+} }) : fakeTechnicalGuideFetch();
 const disabled = process.argv[2] === '--disabled';
 const offline = ['--offline', '--offline-touch'].includes(process.argv[2]);
 const touch = process.argv[2] === '--offline-touch';
@@ -55,8 +61,14 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'pub
     }
     if (technical) {
       request.url === 'https://api.openai.com/v1/responses' ? counts.provider++ : counts.source++;
+      const text = request.method === 'POST' ? await request.text() : null;
+      if (automatic && text && JSON.parse(text).text?.format?.name === 'guide_grounding_choice') {
+        const data = JSON.parse(JSON.parse(text).input[1].content[0].text);
+        return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
+          text: JSON.stringify({ selection: 'approved_extract', rejection: 'unsupported_claim', usedFactIds: data.approvedExtract.factIds }) }] }] });
+      }
       return technicalTransport(request.url, { method: request.method, redirect: 'manual', credentials: 'omit',
-        headers: Object.fromEntries(request.headers), ...(request.method === 'POST' ? { body: await request.text() } : {}) });
+        headers: Object.fromEntries(request.headers), ...(text !== null ? { body: text } : {}) });
     }
     assert.equal(request.url, 'https://api.openai.com/v1/responses'); counts.provider++;
     const body = await request.json(); let output;
@@ -327,6 +339,7 @@ try {
   }else{
     assert.equal(report.search.links.length,1);assert.match(report.search.text,automatic?/Official Rutgers academic calendar/:technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
     assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,automatic?/feeds a sheet/:/flat sheet/);assert.match(report.follow.text,automatic?/feeds a sheet/:/flat sheet/);
+    if(automatic){assert.match(report.local.text,/Verified approved source extract \(AI draft not accepted\)/);assert.match(report.local.narration,/AI draft not accepted/);assert.doesNotMatch(report.local.text,/laser cutter/);}
     assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
   if(technical) {

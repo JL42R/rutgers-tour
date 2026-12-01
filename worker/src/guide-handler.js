@@ -8,7 +8,7 @@ import {
 } from '../../src/guide-api-contract.js';
 import { matchQuestion, normalizeQuestion } from '../../src/guide-qa.js';
 import { classifyFollowUp, handleGuideQuestion } from '../../src/guide-conversation.js';
-import { isExplanationFollowUp, conversationalRetrievalQuestion, isSafeParaphrase } from './grounded-guide-answer.js';
+import { isExplanationFollowUp, conversationalRetrievalQuestion, isSafeParaphrase, approvedFactExtract } from './grounded-guide-answer.js';
 import { readBoundedBytes } from './http-bounds.js';
 import { OpenAIGuideModelError } from './openai-guide-model.js';
 import { createProviderDiagnosticReporter } from './guide-provider-diagnostics.js';
@@ -545,6 +545,7 @@ export function createGuideHandler(options = {}) {
       response.headers.set('X-Guide-Resolution', quality.resolution);
       response.headers.set('X-Guide-Generation', quality.generation);
       response.headers.set('X-Guide-Verification', quality.verification);
+      if (quality.answerSource) response.headers.set('X-Guide-Answer-Source', quality.answerSource);
       return response;
     };
     if (settings.requireVerifiedAnswers && unsafeGuideResearchIntent(parsed.value.question)) {
@@ -739,18 +740,24 @@ export function createGuideHandler(options = {}) {
     if (settings.answerMode === 'grounded' && generated && modelOutput && (!route.canonicalDirections || settings.requireVerifiedAnswers) &&
         isSafeParaphrase(modelValidation.value.answerText)) {
       try {
+        const facts = modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }));
+        const approvedExtract = internalDecision && settings.requireVerifiedAnswers
+          ? approvedFactExtract(facts, facts.filter(f => knowledge.getFact(f.id).topicId === deterministic.topicId).map(f => f.id)) : null;
         const verified = await invokeModel({ generateResponse: (data, invocation) =>
           settings.answerVerifier.verifyAnswer(data, invocation) }, {
           question: parsed.value.question, answerText: modelValidation.value.answerText,
           previousQuestion: internalDecision?.previousQuestion ?? null,
-          facts: modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }))
+          facts, ...(approvedExtract ? { approvedExtract } : {})
         }, request.signal, quality.resolution === 'semantic' ? Math.min(12000, settings.modelTimeoutMs) : settings.modelTimeoutMs, settings.diagnose);
         const selected = verified === true ? modelValidation.value.usedFactIds : verified?.verified === true ? verified.usedFactIds : null;
+        const extractSelected = verified?.answerSource === 'verified-approved-extract';
         const supported = Array.isArray(selected) && selected.length > 0 && new Set(selected).size === selected.length &&
-          selected.every(id => modelValidation.value.usedFactIds.includes(id));
+          selected.every(id => modelValidation.value.usedFactIds.includes(id)) &&
+          (!extractSelected || (approvedExtract && verified.answerText === approvedExtract.answerText && selected.every(id => approvedExtract.factIds.includes(id))));
         quality.verification = supported ? 'passed' : 'rejected';
         if (supported) {
-          answerText = modelValidation.value.answerText;
+          answerText = extractSelected ? approvedExtract.answerText : modelValidation.value.answerText;
+          if (extractSelected) { quality.generation = 'rejected'; quality.answerSource = 'verified-approved-extract'; }
           factReferences = knowledge.createFactReferences(selected);
         }
       } catch { quality.verification = 'failed'; /* Legacy callers retain their canonical fallback. */ }

@@ -132,9 +132,10 @@ export function createHostedGuideClient({ enabled = false, endpoint, release, fe
   });
 }
 
-export function renderApprovedGuideResult(container, envelope, release, documentRef = document) {
+export function renderApprovedGuideResult(container, envelope, release, documentRef = document, answerSource = null) {
   if (!validateGuideResponse(envelope, { catalog: release.catalog }).valid) throw new TypeError('Invalid approved Guide result.');
-  const label = documentRef.createElement('p'); label.textContent = envelope.outcome === 'answered' ? 'Approved local tour knowledge' : 'Local Guide response';
+  const label = documentRef.createElement('p'); label.textContent = envelope.outcome === 'answered'
+    ? (answerSource === 'verified-approved-extract' ? 'Verified approved source extract (AI draft not accepted)' : 'Approved local tour knowledge') : 'Local Guide response';
   const answer = documentRef.createElement('p'); answer.textContent = guideAnswerText(envelope.answerText, []);
   const list = documentRef.createElement('ul');
   for (const sourceId of new Set(envelope.factReferences.map(ref => ref.sourceId))) {

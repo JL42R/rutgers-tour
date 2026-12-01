@@ -4,6 +4,18 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Independently verified local extract prepared, research path preserved
+- Fast-forwarded PR #98 feedback release at `c65e8c1`, preserving PRs #94–#98.
+  The real Room 116 `unsupported_claim` receipt proves a valid verifier rejection,
+  not which original claim failed; the original draft/verdict are unavailable.
+- The same second local model call can independently select a whole approved-fact
+  extract if the draft fails, or reject both. Extracts are explicitly labeled
+  “AI draft not accepted”; no silent generated-answer success or extra retry.
+- Planner instructions require all material question parts and official research
+  for missing institutional details. Four-call evidence-first research, all facts,
+  profiles and tour features stay unchanged. No paid calls, push or deployment.
+  See `docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md` for evidence, limits and release guards.
+
 ### Tour feedback
 - Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
 
