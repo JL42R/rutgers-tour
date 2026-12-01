@@ -1,9 +1,10 @@
 {
   "npc": "hallway-guide",
-  "name": "CORE Guide",
+  "name": "Randy A. Reagan",
   "nodes": {
     "start": {
-      "text": "Welcome to the Rutgers CORE Building! I'm here to help you explore the spaces our Industrial & Systems Engineering students use to learn, design, and work on projects.",
+      "text": "Welcome to the Rutgers CORE Building! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Explore the spaces students use to learn, design, and work on projects. You can ask the CORE Guide AI assistant for more information during any guide conversation.",
+      "touchText": "Welcome to the Rutgers CORE Virtual Tour! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Use the joystick to move and swipe to look around. Explore the hallway, 3D Printing Room, and Room 116. Approach a guide and tap Talk. You can ask the CORE Guide AI assistant during any guide conversation.",
       "next": "controls"
     },
     "controls": {

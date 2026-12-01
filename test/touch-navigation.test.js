@@ -26,7 +26,7 @@ function pointer(target, type, pointerId, clientX = 50, clientY = 50, pointerTyp
   return emit(target, type, { pointerId, clientX, clientY, pointerType });
 }
 
-function setup(t, { lookSensitivity, coarse = true } = {}) {
+function setup(t, { lookSensitivity, coarse = true, onModeChange } = {}) {
   const previous = { document: globalThis.document, window: globalThis.window };
   const doc = new EventTarget();
   const win = new EventTarget();
@@ -46,7 +46,7 @@ function setup(t, { lookSensitivity, coarse = true } = {}) {
   const thumb = new Surface();
   canvas.requestPointerLock = () => { doc.pointerLockElement = canvas; };
   const controls = new PlayerControls(camera, canvas);
-  const touch = new TouchNavigation(controls, stick, thumb, { lookSensitivity });
+  const touch = new TouchNavigation(controls, stick, thumb, { lookSensitivity, onModeChange });
   controls.touchNavigation = touch;
   t.after(() => {
     controls.destroy();
@@ -54,6 +54,23 @@ function setup(t, { lookSensitivity, coarse = true } = {}) {
   });
   return { controls, touch, stick, thumb, canvas, camera, doc, win, attributes };
 }
+
+test('hybrid pointer use inside an overlay changes control instructions without starting movement', t => {
+  const modes = [];
+  const { controls, touch, doc, attributes } = setup(t, { coarse: false, onModeChange: active => modes.push(active) });
+  controls.enabled = false;
+  assert.deepEqual(modes, [false]);
+  pointer(doc, 'pointerup', 1);
+  assert(attributes.has('data-touch-navigation'));
+  assert.equal(touch.lookPointer, null);
+  assert.equal(touch.movePointer, null);
+  pointer(doc, 'pointerup', 2, 50, 50, 'mouse');
+  assert(!attributes.has('data-touch-navigation'));
+  pointer(doc, 'pointerup', 3);
+  emit(doc, 'keydown', { code: 'KeyW' });
+  assert(!attributes.has('data-touch-navigation'));
+  assert.deepEqual(modes, [false, true, false, true, false]);
+});
 
 test('joystick has a radial dead zone, analog intensity and unit diagonals', () => {
   const neutral = joystickPosition(4, -3, 50);

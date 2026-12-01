@@ -1,5 +1,6 @@
 const DEAD_ZONE = 0.15;
 const TOUCH_LOOK_SENSITIVITY = 0.004; // radians per CSS pixel
+const NAVIGATION_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight']);
 
 export function joystickPosition(dx, dy, radius) {
   const distance = Math.hypot(dx, dy);
@@ -18,6 +19,7 @@ export class TouchNavigation {
   constructor(controls, joystick, thumb, {
     lookSensitivity = TOUCH_LOOK_SENSITIVITY,
     onActivate = () => {},
+    onModeChange = () => {},
   } = {}) {
     this.controls = controls;
     this.canvas = controls.dom;
@@ -41,6 +43,7 @@ export class TouchNavigation {
       } else {
         this.reset();
       }
+      onModeChange(active);
     };
     setTouchMode(coarsePointer.matches);
     this.setEnabled(controls.enabled);
@@ -93,6 +96,16 @@ export class TouchNavigation {
         this.reset();
       }
     }, { ...options, capture: true });
+    // A hybrid visitor may first touch the welcome panel, before using the canvas.
+    document.addEventListener('pointerup', (event) => {
+      if (event.target === this.canvas || joystick.contains(event.target)) return;
+      if (event.pointerType === 'touch') setTouchMode(true);
+      else if (event.pointerType === 'mouse' && !coarsePointer.matches) setTouchMode(false);
+    }, options);
+    document.addEventListener('keydown', (event) => {
+      if (!coarsePointer.matches && NAVIGATION_KEYS.has(event.code) &&
+          !event.target?.closest?.('input, textarea, select, [contenteditable]')) setTouchMode(false);
+    }, options);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.reset();
     }, options);
