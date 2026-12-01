@@ -259,8 +259,9 @@
         },
         {
           "id": "room116-project-4",
-          "name": "Room 116 Project 4",
-          "trackerLabel": "Project 4",
+          "name": "Dr. Hoang Pham",
+          "promptName": "Dr. Pham",
+          "trackerLabel": "Driving Simulation Platform",
           "markerLabel": "P4",
           "portrait": "./portraits/room116/rhea.jpeg",
           "markerImage": "./portraits/room116/rhea.jpeg",

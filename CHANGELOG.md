@@ -4,6 +4,10 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Room 116 driving simulator guide
+- Added the approved Dr. Hoang Pham scripted dialogue at P4, retaining its portrait, position, radius, and existing tour behavior.
+
+
 ### Room 116 Spot guide
 - Replaced the P1 placeholder with the approved scripted Dr. Zhimin Xi guide and Spot dialogue, retaining its position and completion tracking.
 - Retained the existing P1 portrait pending a later portrait update.

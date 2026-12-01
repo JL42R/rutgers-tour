@@ -1,11 +1,388 @@
 {
   "npc": "room116-project-4",
-  "name": "Room 116 Project 4",
+  "name": "Dr. Hoang Pham",
   "nodes": {
     "start": {
-      "text": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!",
-      "completion": false,
-      "completionOnClose": true
+      "text": "Hello! I'm Dr. Hoang Pham, a Distinguished Professor in the Department of Industrial and Systems Engineering here at Rutgers. My research primarily involves statistics, reliability engineering, and understanding how systems perform.",
+      "choices": [
+        {
+          "label": "It's nice to meet you, Professor.",
+          "next": "introduction"
+        },
+        {
+          "label": "What kind of research do you do?",
+          "next": "research"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "introduction": {
+      "text": "Nice to meet you as well! Have you noticed the driving simulator here? It may look like something you would use to play a racing game, but there is actually quite a bit of engineering behind it.",
+      "choices": [
+        {
+          "label": "What is the simulator used for?",
+          "next": "simulator"
+        },
+        {
+          "label": "How does driving relate to industrial engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "research": {
+      "text": "Much of my research focuses on understanding uncertainty. We use mathematical and statistical methods to study how systems behave, predict failures, and make better engineering decisions.",
+      "choices": [
+        {
+          "label": "How does that relate to the driving simulator?",
+          "next": "introduction"
+        },
+        {
+          "label": "Why is statistics important in engineering?",
+          "next": "statistics"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "simulator": {
+      "text": "This platform uses a simulation software called CARLA. It allows us to recreate driving environments, including different roads, vehicles, and traffic conditions, without having to conduct every experiment on an actual road.",
+      "choices": [
+        {
+          "label": "How does the simulator work?",
+          "next": "equipment"
+        },
+        {
+          "label": "Why not just test on a real road?",
+          "next": "simulation_value"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "equipment": {
+      "text": "The driver uses a Logitech steering wheel and pedals to control a vehicle within the simulation. The interesting part is that we can collect information about both the vehicle and the person operating it.",
+      "choices": [
+        {
+          "label": "What information is collected about the driver?",
+          "next": "driver_data"
+        },
+        {
+          "label": "What information is collected about the vehicle?",
+          "next": "vehicle_data"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "simulation_value": {
+      "text": "In a real environment, it can be difficult to control the conditions of an experiment. With a simulator, we can recreate similar situations repeatedly and observe how different drivers respond.",
+      "choices": [
+        {
+          "label": "What conditions can be changed?",
+          "next": "conditions"
+        },
+        {
+          "label": "How would you compare different drivers?",
+          "next": "performance"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "driver_data": {
+      "text": "There is a camera that records the driver throughout the simulation. A software called OpenFace is then used to analyze the recording, allowing engineers to extract information about facial movements, gaze, and head position.",
+      "choices": [
+        {
+          "label": "Why is that information useful?",
+          "next": "attention"
+        },
+        {
+          "label": "How is that information analyzed?",
+          "next": "analysis"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "vehicle_data": {
+      "text": "The simulator records vehicle data throughout the driving session. Engineers can use information such as vehicle motion and driving inputs to evaluate how a driver responds to different situations.",
+      "choices": [
+        {
+          "label": "How would you evaluate a driver's performance?",
+          "next": "performance"
+        },
+        {
+          "label": "Can that be compared with the driver's video?",
+          "next": "analysis"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "conditions": {
+      "text": "For example, we can change the simulated map, the vehicle, or the amount of traffic. Now, suppose we increase the amount of traffic. Would every driver respond in the same way?",
+      "choices": [
+        {
+          "label": "Probably not. Everyone drives differently.",
+          "next": "variability"
+        },
+        {
+          "label": "How could we measure those differences?",
+          "next": "performance"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "performance": {
+      "text": "We could examine factors such as reaction time, consistency, and driving behavior. However, observing one person drive once is not enough to make a meaningful conclusion. We need sufficient data.",
+      "choices": [
+        {
+          "label": "How much data would we need?",
+          "next": "experiment"
+        },
+        {
+          "label": "Why would the results vary?",
+          "next": "variability"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "attention": {
+      "text": "A driver may be looking toward the road, but that does not necessarily mean they are paying attention to everything happening around them. Studying gaze and head movement can provide additional information about driver behavior.",
+      "choices": [
+        {
+          "label": "Could this help study distracted driving?",
+          "next": "safety"
+        },
+        {
+          "label": "How would engineers analyze this information?",
+          "next": "analysis"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "analysis": {
+      "text": "The platform stores vehicle data and processed driver observations in CSV files. Engineers can then use statistical methods to examine patterns and relationships between different measurements.",
+      "choices": [
+        {
+          "label": "What kind of relationships could we study?",
+          "next": "example"
+        },
+        {
+          "label": "Is this what we learn in engineering statistics?",
+          "next": "statistics"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "variability": {
+      "text": "Exactly. Human behavior introduces variability into a system. Two people may respond very differently to the same situation, and even the same person may respond differently on another day.",
+      "choices": [
+        {
+          "label": "How do engineers account for that variability?",
+          "next": "statistics"
+        },
+        {
+          "label": "How does this affect vehicle safety?",
+          "next": "safety"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "Industrial engineering is not limited to manufacturing equipment. We also study systems involving people, technology, and decision-making. Driving is a good example because all three are interacting at the same time.",
+      "choices": [
+        {
+          "label": "How does statistics help us study these systems?",
+          "next": "statistics"
+        },
+        {
+          "label": "Could this also help improve vehicle safety?",
+          "next": "safety"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "statistics": {
+      "text": "Statistics helps us determine whether the differences we observe are meaningful or simply due to natural variability. Collecting data is relatively easy. Understanding what that data actually tells us is the more important part.",
+      "choices": [
+        {
+          "label": "How would you design a good experiment?",
+          "next": "experiment"
+        },
+        {
+          "label": "Can you give me an example?",
+          "next": "example"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "experiment": {
+      "text": "That depends on what we are trying to investigate and how much variability exists in the data. Before conducting an experiment, we should identify what we want to measure, what conditions we can control, and how many observations we need.",
+      "choices": [
+        {
+          "label": "What could we learn from an experiment like this?",
+          "next": "example"
+        },
+        {
+          "label": "How does this relate to reliability?",
+          "next": "reliability"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "safety": {
+      "text": "Potentially, yes. By studying driver behavior under different conditions, engineers can investigate factors associated with distraction, delayed responses, and unsafe driving. That information can help guide the design of safer systems.",
+      "choices": [
+        {
+          "label": "How does that relate to reliability engineering?",
+          "next": "reliability"
+        },
+        {
+          "label": "What can ISE students learn from this?",
+          "next": "student_learning"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "example": {
+      "text": "Suppose we want to understand whether heavier traffic affects a driver's reaction time. We could compare observations under different traffic conditions. But we would also need to consider other factors before concluding that traffic caused the difference.",
+      "choices": [
+        {
+          "label": "So we can't just compare the averages?",
+          "next": "averages"
+        },
+        {
+          "label": "What can students learn from experiments like this?",
+          "next": "student_learning"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "reliability": {
+      "text": "When we study reliability, we want to understand how consistently a system performs under different conditions. In this case, we must consider not only the vehicle and its technology, but also the human operating it.",
+      "choices": [
+        {
+          "label": "What is the biggest engineering takeaway?",
+          "next": "takeaway"
+        },
+        {
+          "label": "How could we test that?",
+          "next": "experiment"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "student_learning": {
+      "text": "Students can apply experimental design, probability, statistics, human factors, and reliability engineering to a practical problem. It is a good opportunity to see how the mathematics we teach in the classroom can be applied outside of it.",
+      "choices": [
+        {
+          "label": "What's the most important thing to remember?",
+          "next": "takeaway"
+        },
+        {
+          "label": "Can we revisit how the simulator works?",
+          "next": "equipment"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "averages": {
+      "text": "Comparing averages is a good starting point, but it does not tell us everything. We also need to consider variability, sample size, and uncertainty. Two groups can have similar averages while behaving very differently.",
+      "choices": [
+        {
+          "label": "How does this connect to reliability?",
+          "next": "reliability"
+        },
+        {
+          "label": "What's the main takeaway?",
+          "next": "takeaway"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "takeaway": {
+      "text": "Whenever you are presented with data, ask yourself how it was collected, what assumptions were made, and whether the conclusions are supported by the observations. The ability to ask those questions is very important for an engineer.",
+      "choices": [
+        {
+          "label": "Thank you, Professor!",
+          "next": "end"
+        },
+        {
+          "label": "I'd like to learn more about the experiment.",
+          "next": "experiment"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "text": "Of course! I encourage you to explore the other projects in this room. You will find that statistics and reliability can be applied to many of them, even if they appear very different.",
+      "completion": true
+    },
+    "end": {
+      "text": "You're very welcome. I hope you will have the opportunity to apply some of these concepts during your time here at Rutgers. Enjoy the rest of your tour!",
+      "completion": true
     }
   }
 }
