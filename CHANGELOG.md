@@ -4,6 +4,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### DESIGN.md backend and AI sections updated
+- Recorded the team's confirmation (2026-11-30) that the AI guide runs live on OpenAI through the Cloudflare Worker, which resolves the 2026-11-02 "no backend / under review" note. Updated §1, the §2 stack table and "No Python backend" reasoning, and §3.4: CORE Guide at every NPC stop, planner/local/research/verification flow, Turnstile, budget profiles, `store: false`, and no saved or reused answers. Room 116 P2/P3 real, P1/P4/P5/P6 placeholders; #67 portrait resolved. Docs only; existing release gates unchanged.
+
 ### PR #99 integration for local reliability publication
 - Integrated `bf77047` without changing its updated `AGENTS.md`. Retained the
   reviewed `71743b7` runtime and both changelog entries. PRs #94–#99, all 116
