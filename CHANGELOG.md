@@ -4,6 +4,10 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### AGENTS.md re-verified against main `c65e8c1`
+- Replaced the stale 2026-11-02 AI-guide, backend, test-count and asset notes with what main now does: one CORE Guide available at every NPC stop, the Cloudflare Worker as the only server-side component, 116 approved facts, automatic restricted research with independent verification, pinned models, Turnstile and budget profiles, and no saved or reused answers.
+- Updated limitations: Room 116 P1/P4/P5/P6 remain placeholders; 1,264 tracked tests (3 Windows-only, `mkdir tmp` on fresh clones); removed the resolved Vishan portrait and CRLF notes. Added a rule against Worker deploys, secret or budget changes and paid requests without owner authorization. Docs only; no code changed.
+
 ### Tour feedback
 - Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
 
