@@ -144,10 +144,11 @@ test('diagnostic sink sanitizes fields and sink exceptions cannot change visitor
 test('public failure headers sanitize every field and never serialize provider or visitor content', () => {
   const r = new Response('{}');
   applyGuideDiagnosticHeaders(r, { operation: privateMarker, category: privateMarker, upstreamStatus: privateMarker,
-    question: privateMarker, body: privateMarker, headers: privateMarker });
+    question: privateMarker, body: privateMarker, headers: privateMarker, detail: privateMarker });
   assert.equal(r.headers.get('X-Guide-Failure-Stage'), 'local_generation');
   assert.equal(r.headers.get('X-Guide-Failure-Reason'), 'unknown_failure');
   assert.equal(r.headers.get('X-Guide-Upstream-Status'), null);
+  assert.equal(r.headers.get('X-Guide-Failure-Detail'), null);
   assert.ok(!JSON.stringify([...r.headers]).includes(privateMarker));
 });
 

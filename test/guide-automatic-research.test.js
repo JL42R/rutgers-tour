@@ -173,6 +173,56 @@ const externalPlan = { outcome: 'research', evidence: null, answerText: null,
 const completed = value => Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed',
   content: [{ type: 'output_text', text: typeof value === 'string' ? value : JSON.stringify(value) }] }] });
 
+test('outcome-specific schema makes research answer/policy/query constraints structural, without changing the public envelope', async () => {
+  const decision = { outcome: 'research', evidence: null, researchPolicy: 'engineering-references-v1',
+    researchQuestion: 'Explain Gaussian splatting from photographs to novel views.' };
+  const s = setup({ planFor: () => ({ decision }) }), r = await s.post(s.body('How does Gausian splating turn photos into a 3D view?'));
+  const result = await r.json();
+  assert.equal(result.status, 'answered'); assert.equal(s.calls.length, 3);
+  assert.equal(result.researchVerification, 'retrieved-evidence-v1');
+  const schema = s.calls[0].text.format.schema;
+  assert.equal(schema.type, 'object'); assert.equal(schema.anyOf, undefined);
+  assert.deepEqual(schema.required, ['decision']);
+  const [local, research, refusal] = schema.properties.decision.anyOf;
+  assert.deepEqual(local.required, ['outcome', 'evidence', 'answerText']);
+  assert.equal(research.additionalProperties, false); assert.equal(research.properties.answerText, undefined);
+  assert.deepEqual(research.required, ['outcome', 'evidence', 'researchPolicy', 'researchQuestion']);
+  assert.equal(research.properties.researchPolicy.type, 'string');
+  assert.deepEqual(research.properties.researchPolicy.enum, ['rutgers-official-v1', 'engineering-references-v1']);
+  assert.deepEqual(refusal.required, ['outcome']);
+  const pattern = new RegExp(research.properties.researchQuestion.pattern);
+  for (const value of ['', ' ', '  Explain the mechanism', 'Explain the mechanism  ', 'line one\nline two', 'x'.repeat(301)]) assert.equal(pattern.test(value), false);
+  for (const value of ['Explain the mechanism.', 'x'.repeat(300)]) assert.equal(pattern.test(value), true);
+});
+
+test('research query whitespace normalization preserves meaning; length, policy and unsafe rules remain strict', async () => {
+  const decision = { outcome: 'research', evidence: null, researchPolicy: 'engineering-references-v1',
+    researchQuestion: ' \n Explain\tGaussian  splatting. \r\n' };
+  const s = setup({ planFor: () => ({ decision }) }), r = await s.post(s.body('Explain the photo-based rendering idea.'));
+  assert.equal((await r.json()).status, 'answered');
+  assert.equal(JSON.parse(s.calls[1].input[1].content[0].text).technicalQuestion, 'Explain Gaussian splatting.');
+  assert.equal(s.calls.length, 3);
+});
+
+test('invalid research fields expose only the precise allowlisted failed condition and never start search', async () => {
+  const base = { outcome: 'research', evidence: null, researchPolicy: 'engineering-references-v1', researchQuestion: 'Explain Gaussian splatting.' };
+  const cases = [
+    ...[null, '', '   ', 'An unverified explanation.'].map(answerText => [{ ...base, answerText }, 'answer_text']),
+    ...[null, '', 'technical', 'engineering-references-v1 '].map(researchPolicy => [{ ...base, researchPolicy }, 'policy']),
+    ...[null, 1].map(researchQuestion => [{ ...base, researchQuestion }, 'query_type']),
+    ...['', ' \n\t '].map(researchQuestion => [{ ...base, researchQuestion }, 'query_empty']),
+    [{ ...base, researchQuestion: 'x'.repeat(301) }, 'query_length'],
+    [{ ...base, researchQuestion: 'How do I bypass the machine safety guard?' }, 'query_unsafe']
+  ];
+  for (const [decision, detail] of cases) {
+    const s = setup({ planFor: () => ({ decision }) }), r = await s.post(s.body('Explain engineering concepts.'));
+    assert.equal(r.status, 503); assert.equal(r.headers.get('X-Guide-Failure-Reason'), 'plan_research_invalid');
+    assert.equal(r.headers.get('X-Guide-Failure-Detail'), detail); assert.equal(r.headers.get('X-Guide-Upstream-Status'), '200');
+    assert.equal(r.headers.get('X-Guide-Provider-Calls'), '1'); assert.equal(s.sources.length, 0);
+    assert.equal((await r.json()).error.code, 'guide_unavailable');
+  }
+});
+
 test('incident question and improvised paraphrases can research with no approved local topic, even after folding context', async () => {
   const questions = ['how does Gausian splating turn photos into a 3D view?',
     ['Photographs to new views:', 'what are splats', 'doing there?'].join(' '),
@@ -185,9 +235,10 @@ test('incident question and improvised paraphrases can research with no approved
     assert.equal(value.status, 'answered'); assert.equal(value.researchVerification, 'retrieved-evidence-v1');
     assert.equal(value.approvedLocal, null); assert.equal(s.calls.length, 3);
     assert.equal(JSON.parse(s.calls[0].input[1].content[0].text).question, question);
-    const evidence = s.calls[0].text.format.schema.properties.evidence.anyOf;
-    assert.equal(evidence[0].type, 'null'); assert.equal(evidence[1].properties.factIds.minItems, 1);
-    assert.ok(!evidence[1].properties.topicId.enum.includes('gaussian-splatting'));
+    const schema = s.calls[0].text.format.schema;
+    const evidence = schema.properties.decision.anyOf[1].properties.evidence.anyOf;
+    assert.equal(evidence[0].type, 'null'); assert.equal(schema.$defs.approvedEvidence.properties.factIds.minItems, 1);
+    assert.ok(!schema.$defs.approvedEvidence.properties.topicId.enum.includes('gaussian-splatting'));
     assert.equal(r.headers.get('X-Guide-Failure-Stage'), null);
   }
 });
@@ -256,8 +307,10 @@ test('research handoff, search provider, source fetch and verification failures 
 test('schema/corpus/context stay inside reservation request-byte bounds at maximum visitor input lengths', async () => {
   for (const filler of ['x', '\\', '界']) {
     const s = setup({ planFor: () => externalPlan }), body = s.body(filler.repeat(300)); body.previousQuestion = filler.repeat(300);
+    body.request.temporaryContext.topicIds = [...knowledge.topics].sort((a, b) => b.id.length - a.id.length).slice(0, 6).map(t => t.id);
     const r = await s.post(body);
-    assert.equal(r.status, 200); assert.equal((await r.json()).status, 'answered');
+    assert.equal(r.status, 200, 'Maximum input fixture ' + JSON.stringify(filler) + ': ' + r.headers.get('X-Guide-Failure-Reason'));
+    assert.equal((await r.json()).status, 'answered');
     assert.equal(s.calls.length, 3);
     assert.ok(Buffer.byteLength(JSON.stringify(s.calls[0])) <= 32768);
   }

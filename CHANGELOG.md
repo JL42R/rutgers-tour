@@ -4,6 +4,25 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Outcome-specific research contract and PR #94 integration prepared locally
+- Fast-forwarded the integration branch to main `672f8ea`, preserving PR #94 in
+  full: all-12-NPC Guide access, Randy A. Reagan guide/portrait, adaptive welcome,
+  navigation and exact dialogue restoration. No teammate frontend/asset changes
+  in this repair.
+- New live `plan_research_invalid` evidence proves completed planner JSON reached
+  research-field validation. Reproduced old-schema-valid empty/draft answers,
+  null policy and null/empty/overlong queries failing before search. Exact original
+  field value remains unknown; the earlier evidence-pair repair was insufficient.
+- Replaced shared nullable fields with nested outcome-specific schema branches.
+  Research forbids answerText and requires an explicit policy and bounded query;
+  local answers and refusals have their own fields. Runtime validates the same
+  relationships and only normalizes query whitespace. Unsafe queries, invented
+  evidence and unknown equipment remain rejected.
+- Added allowlisted field-detail diagnostics, focused contract tests and maximum
+  escaped-input/context checks without changing API call counts, prices, budgets,
+  Turnstile or independent source verification. No push, deployment or paid calls.
+  See [GUIDE_RESEARCH_PLAN_VALIDATION.md](docs/GUIDE_RESEARCH_PLAN_VALIDATION.md).
+
 ### Research-planner contract repair and safe failure diagnostics prepared locally
 - Confirmed the latest paid upload matches the reviewed bundle and production is
   rolled back to verification-only. Retained logs, Logpush and tail consumers were
