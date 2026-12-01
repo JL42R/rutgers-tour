@@ -2,6 +2,26 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-12-01
+
+### Complete automatic research reliability audit and local repair
+- Confirmed production remains the known verification-only rollback. Started
+  from `95664cb`, then fast-forwarded new teammate PR #95 at `b7b93f0`, preserving
+  its Reagan welcome/directions changes along with all PR #94 features. All 116 facts and both event budgets
+  remain unchanged. No push, deployment, paid call or durable history change.
+- Reproduced the sufficient-evidence subset contract mismatch and found HTML
+  comments polluting the real public Inria document prefix. Replace prefix-only
+  excerpts with bounded relevant whole passages, within the same 128 KiB read,
+  2,000-byte excerpt and five-second source limits. No hidden comment evidence.
+- Preserve native citation associations through partial retrieval; prune only
+  independently verified unused sources. Require every displayed claim and
+  retained citation to be supported. Add strict verifier reason/ID validation
+  and safe subcategories instead of overwriting failures with a generic reason.
+- Added complete production-handler/client/render tests with an evidence-sensitive
+  fake verifier that accepts supported claims and rejects unsupported/misattributed
+  claims, plus native SQLite acceptance/rejection checks. These do not prove
+  real-model acceptance. See [GUIDE_RESEARCH_RELIABILITY.md](docs/GUIDE_RESEARCH_RELIABILITY.md).
+
 ## 2026-11-30
 
 ### Search-output validation repair prepared locally
