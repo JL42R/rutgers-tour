@@ -1,5 +1,9 @@
 # Complete automatic research reliability audit
 
+For the subsequent local overview failure and explicit unsupported-claim research
+verdict, use [GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](GUIDE_LOCAL_AND_EVIDENCE_FIRST.md).
+It supersedes this document's automatic three-call flow and release seals.
+
 December 1, 2026. Professor demonstration today at 2 PM Eastern.
 Baseline: published main `95664cba15de68e410735ad05696bbb4cffcc9a9`.
 During final review, fetched and fast-forwarded teammate PR #95, main

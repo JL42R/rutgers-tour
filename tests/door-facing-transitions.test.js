@@ -14,7 +14,7 @@ const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 const switching = main.slice(main.indexOf('let zoneSwitchInProgress = false;'), main.indexOf('// --- Frame loop ---'));
 const frame = main.slice(main.indexOf('  const dt = Math.min(clock.getDelta()'), main.indexOf('  roomNavigation.update(camera.position'));
 const makeLoop = new Function('zones', 'npcs', 'controls', 'console', 'room116ArrivalPosition',
-  'allowsDoorTransition', 'room116ExitStop', 'camera', 'clock', `${switching}\nreturn { frame() {${frame}\n}, switching: () => zoneSwitchInProgress };`);
+  'allowsDoorTransition', 'room116ExitStop', 'camera', 'clock', 'tourCompletion', 'completionReady', `${switching}\nreturn { frame() {${frame}\n}, switching: () => zoneSwitchInProgress };`);
 const active = config.zones.flatMap(zone => zone.transitions.map(door => ({ zone, door })));
 const signOf = door => door.direction === 'positive' ? 1 : -1;
 const yawOf = door => door.axis === 'x' ? -signOf(door) * Math.PI / 2 : door.direction === 'positive' ? Math.PI : 0;
@@ -42,7 +42,7 @@ function setup(zone, door, { keys = ['KeyW'], yaw = yawOf(door), enabled = true,
   };
   const log = { info() {}, warn(message) { assert.fail(message); }, error(error) { assert.fail(String(error)); } };
   const loop = makeLoop(zones, { setNPCs(list, id) { replacements.push(id); } }, controls, log,
-    room116ArrivalPosition, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt });
+    room116ArrivalPosition, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt }, { update() {} }, true);
   return { camera, controls, zones, calls, replacements, loop, release };
 }
 function expectedOrientation(c) {

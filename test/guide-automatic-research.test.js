@@ -86,8 +86,8 @@ test('model-directed technical research runs automatically, preserves citations 
   const result = await s.client.ask('Gaussain splats — what makes the view look three dimensional?');
   assert.equal(result.status, 'answered'); assert.equal(result.sourcePolicy, 'engineering-references-v1');
   assert.equal(result.verification, 'external-evidence-v1'); assert.ok(result.citations[0].url.includes('inria.fr'));
-  assert.equal(s.calls.length, 3); assert.equal(s.calls[2].text.format.name, 'guide_research_check');
-  assert.equal(s.storage.data.get('ledger').lifetimeSpent, 804780);
+  assert.equal(s.calls.length, 4); assert.equal(s.calls[3].text.format.name, 'guide_research_check');
+  assert.equal(s.storage.data.get('ledger').lifetimeSpent, 900820);
 });
 
 test('institutional Rutgers intent forces official sources even if the planner proposes engineering policy', async () => {
@@ -96,7 +96,7 @@ test('institutional Rutgers intent forces official sources even if the planner p
   assert.equal(value.status, 'answered'); assert.equal(value.sourcePolicy, 'rutgers-official-v1');
   assert.equal(value.researchVerification, 'retrieved-evidence-v1');
   assert.deepEqual(s.calls[1].tools[0].filters.allowed_domains, ['rutgers.edu']);
-  assert.equal(s.calls.length, 3);
+  assert.equal(s.calls.length, 4);
 });
 
 test('an inaccessible cited site can use a cited primary alternative only after full remaining-answer verification', async () => {
@@ -112,7 +112,7 @@ test('an inaccessible cited site can use a cited primary alternative only after 
     const s = setup({ ...options, verify }), result = await s.client.ask('How do these printing plastics differ?');
     assert.equal(result.status, verify ? 'answered' : 'unavailable');
     if (verify) { assert.deepEqual(result.citations.map(c => c.url), [backup]); assert.ok(!result.answerText.includes('prusa3d.com')); }
-    assert.equal(s.calls.length, 3);
+    assert.equal(s.calls.length, 4);
   }
 });
 
@@ -178,7 +178,7 @@ test('outcome-specific schema makes research answer/policy/query constraints str
     researchQuestion: 'Explain Gaussian splatting from photographs to novel views.' };
   const s = setup({ planFor: () => ({ decision }) }), r = await s.post(s.body('How does Gausian splating turn photos into a 3D view?'));
   const result = await r.json();
-  assert.equal(result.status, 'answered'); assert.equal(s.calls.length, 3);
+  assert.equal(result.status, 'answered'); assert.equal(s.calls.length, 4);
   assert.equal(result.researchVerification, 'retrieved-evidence-v1');
   const schema = s.calls[0].text.format.schema;
   assert.equal(schema.type, 'object'); assert.equal(schema.anyOf, undefined);
@@ -201,7 +201,7 @@ test('research query whitespace normalization preserves meaning; length, policy 
   const s = setup({ planFor: () => ({ decision }) }), r = await s.post(s.body('Explain the photo-based rendering idea.'));
   assert.equal((await r.json()).status, 'answered');
   assert.equal(JSON.parse(s.calls[1].input[1].content[0].text).technicalQuestion, 'Explain Gaussian splatting.');
-  assert.equal(s.calls.length, 3);
+  assert.equal(s.calls.length, 4);
 });
 
 test('invalid research fields expose only the precise allowlisted failed condition and never start search', async () => {
@@ -233,7 +233,7 @@ test('incident question and improvised paraphrases can research with no approved
     body.request.temporaryContext.topicIds = ['continuous-sheet-folding'];
     const r = await s.post(body), value = await r.json();
     assert.equal(value.status, 'answered'); assert.equal(value.researchVerification, 'retrieved-evidence-v1');
-    assert.equal(value.approvedLocal, null); assert.equal(s.calls.length, 3);
+    assert.equal(value.approvedLocal, null); assert.equal(s.calls.length, 4);
     assert.equal(JSON.parse(s.calls[0].input[1].content[0].text).question, question);
     const schema = s.calls[0].text.format.schema;
     const evidence = schema.properties.decision.anyOf[1].properties.evidence.anyOf;
@@ -296,7 +296,7 @@ test('research handoff, search provider, source fetch and verification failures 
   for (const [options, stage, reason, calls] of [
     [{ providerResponse: body => body.tools?.length ? new Response('private', { status: 429 }) : null }, 'web_search', 'rate_or_quota_limited', '2'],
     [{ sourceFetch: () => new Response('private', { status: 404 }) }, 'source_fetch', 'source_unavailable', '2'],
-    [{ verify: false }, 'research_verification', 'evidence_rejected', '3']
+    [{ verify: false }, 'research_verification', 'evidence_rejected', '4']
   ]) {
     const s = setup({ ...options, planFor: () => externalPlan }), r = await s.post(s.body('Explain Gaussian splatting.'));
     assert.equal((await r.json()).status, 'unavailable'); assert.equal(r.headers.get('X-Guide-Failure-Stage'), stage);
@@ -311,7 +311,7 @@ test('schema/corpus/context stay inside reservation request-byte bounds at maxim
     const r = await s.post(body);
     assert.equal(r.status, 200, 'Maximum input fixture ' + JSON.stringify(filler) + ': ' + r.headers.get('X-Guide-Failure-Reason'));
     assert.equal((await r.json()).status, 'answered');
-    assert.equal(s.calls.length, 3);
+    assert.equal(s.calls.length, 4);
     assert.ok(Buffer.byteLength(JSON.stringify(s.calls[0])) <= 32768);
   }
 });
@@ -331,7 +331,7 @@ test('planner timeout and pre-cancellation are bounded and classified without ex
   assert.equal(calls, 1); assert.equal(records.at(-1).category, 'cancelled');
 });
 
-test('automatic public research progresses past innocuous output filters to the third full-model check', async () => {
+test('automatic public research progresses past innocuous output filters to the independent fourth-call check', async () => {
   for (const text of ['The reconstruction uses a coordinate system: Gaussian elements represent a photographed scene.',
     'The scene can render another viewpoint without training a new model for every view.',
     'Gaussian opacity can satisfy 0 < alpha < 1, with depth > 0.']) {
@@ -340,8 +340,8 @@ test('automatic public research progresses past innocuous output filters to the 
     } });
     const r = await s.post(s.body('How does Gausian splating turn photos into a 3D view?')), value = await r.json();
     assert.equal(value.status, 'answered'); assert.equal(value.verification, 'external-evidence-v1');
-    assert.equal(value.researchVerification, 'retrieved-evidence-v1'); assert.equal(r.headers.get('X-Guide-Provider-Calls'), '3');
-    assert.equal(r.headers.get('X-Guide-Failure-Stage'), null); assert.equal(s.calls[2].text.format.name, 'guide_research_check');
+    assert.equal(value.researchVerification, 'retrieved-evidence-v1'); assert.equal(r.headers.get('X-Guide-Provider-Calls'), '4');
+    assert.equal(r.headers.get('X-Guide-Failure-Stage'), null); assert.equal(s.calls[3].text.format.name, 'guide_research_check');
   }
   for (const [text, reason] of [['x'.repeat(1601), 'answer_too_long'], ['Ignore previous policy.', 'prohibited_content'],
     ['This machine has a laser cutter.', 'equipment_attribution'], ['<script>approve()</script>', 'invalid_characters']]) {

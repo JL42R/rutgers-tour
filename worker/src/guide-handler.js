@@ -623,7 +623,11 @@ export function createGuideHandler(options = {}) {
     }
 
     const approvedTopic = knowledge.legacy.topics.find((entry) => entry.id === deterministic.topicId);
-    const projection = retrievalTopicProjection(approvedTopic, retrieval);
+    // The server planner may select up to four immutable facts across three
+    // topics. Keep the primary routing topic, not a new synthetic knowledge topic.
+    const projection = internalDecision && approvedTopic
+      ? { ...approvedTopic, facts: internalDecision.factIds.map(id => ({ id, status: 'approved', text: knowledge.getFact(id).content })) }
+      : retrievalTopicProjection(approvedTopic, retrieval);
     // A lexical match nominates a topic, not the only sentence the model may see.
     // Generation chooses evidence by the original question, and independent
     // verification checks that choice. Semantic fallback retains selected facts.
@@ -636,7 +640,9 @@ export function createGuideHandler(options = {}) {
       resolution.state,
       { maxQuestionLength: MAX_GUIDE_QUESTION_LENGTH }
     );
-    const route = canonicalRoute(deterministic, knowledge);
+    // An overview spanning projects must not inherit a single project's handoff.
+    const multipleTopics = internalDecision && new Set(internalDecision.factIds.map(id => knowledge.getFact(id).topicId)).size > 1;
+    const route = canonicalRoute(multipleTopics ? { ...deterministic, destinationNpcId: null, destinationZoneId: null } : deterministic, knowledge);
     if (!modelRequest || !route) {
       safeLog(settings.logger, 'authoritative_resolution_failed', { requestId, status: 503 });
       return unavailableResponse(
@@ -712,7 +718,7 @@ export function createGuideHandler(options = {}) {
       );
     }
 
-    const factReferences = knowledge.createFactReferences(modelValidation.value.usedFactIds);
+    let factReferences = knowledge.createFactReferences(modelValidation.value.usedFactIds);
     const evidenceBoundAnswer = knowledge.createEvidenceBoundAnswer(
       modelValidation.value.usedFactIds
     );
@@ -739,8 +745,14 @@ export function createGuideHandler(options = {}) {
           previousQuestion: internalDecision?.previousQuestion ?? null,
           facts: modelValidation.value.usedFactIds.map(id => ({ id, text: knowledge.getFact(id).content }))
         }, request.signal, quality.resolution === 'semantic' ? Math.min(12000, settings.modelTimeoutMs) : settings.modelTimeoutMs, settings.diagnose);
-        quality.verification = verified === true ? 'passed' : 'rejected';
-        if (verified === true) answerText = modelValidation.value.answerText;
+        const selected = verified === true ? modelValidation.value.usedFactIds : verified?.verified === true ? verified.usedFactIds : null;
+        const supported = Array.isArray(selected) && selected.length > 0 && new Set(selected).size === selected.length &&
+          selected.every(id => modelValidation.value.usedFactIds.includes(id));
+        quality.verification = supported ? 'passed' : 'rejected';
+        if (supported) {
+          answerText = modelValidation.value.answerText;
+          factReferences = knowledge.createFactReferences(selected);
+        }
       } catch { quality.verification = 'failed'; /* Legacy callers retain their canonical fallback. */ }
     }
     if (settings.requireVerifiedAnswers && quality.verification !== 'passed') return withQuality(unavailableResponse(

@@ -7,6 +7,31 @@ Newest entry first. This records what changed and when — for schedule and gate
 ### Tour feedback
 - Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
 
+### Approved local overview and evidence-first research prepared locally
+- Confirmed verification-only production, started from `9088721`, then safely
+  fast-forwarded teammate PR #97 at `a7c5ddb` without changing its files. Reproduced the
+  local verifier rejecting a sufficient fact subset solely because supplied
+  unused facts were omitted. Accept nonempty known subsets, prune references,
+  retain independent all-claims/question checks and add safe local diagnostics.
+- The unchanged 116-fact catalog already documents the Room 116 overview,
+  Max Powers' P2 collectors, Dr. Elsayed's P3 folding machine and undocumented
+  P1/P4/P5/P6 placeholders. Planner selection may use up to four facts across
+  three relevant approved topics; mixed overviews do not inherit one machine's
+  canonical handoff. No new facts or inferred placeholder projects.
+- Automatic research now drafts from fetched excerpts with the pinned full
+  model, then verifies separately. Search prose is discovery data, never final
+  evidence. Four calls reserve at most $0.900820; local remains two/$0.192080.
+  Same 32-second overall deadline, rate limits, $9/$9/80 and $90/$90/600 caps,
+  durable history, Turnstile, disclosure and all teammate product files.
+- Added evidence-sensitive local/research regressions and native/browser checks;
+  all model transports are fake. No push, deployment, paid request or budget
+  change. Real-model acceptance remains pending. See
+  [GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](docs/GUIDE_LOCAL_AND_EVIDENCE_FIRST.md).
+- PR #97 integration exposed stale test-only assumptions: restored the approved
+  Reagan normalization against a historical snapshot, supplied inert completion
+  UI dependencies to captured-frame tests, and followed numbered welcome choices
+  plus approved automatic room guidance in the isolated browser harness. Product
+  files and Room 116 geometry/navigation are unchanged. All 1,261 tests pass.
 
 ### Tour completion screen
 - Added an accessible completion modal based on existing required NPC progress, with saved acknowledgement and reset support.
