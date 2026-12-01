@@ -4,6 +4,11 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-01
 
+### Room 116 Spot guide
+- Replaced the P1 placeholder with the approved scripted Dr. Zhimin Xi guide and Spot dialogue, retaining its position and completion tracking.
+- Retained the existing P1 portrait pending a later portrait update.
+
+
 ### Room 116 completion tracking
 - Counted the explicit exits in the two detailed project dialogues. The four one-node placeholder conversations now count only when their Close button is selected, not on immediate dismissal.
 - Preserved unavailable-NPC safeguards, Tour Progress persistence, guidance and universal CORE Guide access.

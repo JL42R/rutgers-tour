@@ -222,8 +222,9 @@
       "npcs": [
         {
           "id": "room116-project-1",
-          "name": "Room 116 Project 1",
-          "trackerLabel": "Project 1",
+          "name": "Dr. Zhimin Xi",
+          "promptName": "Dr. Xi",
+          "trackerLabel": "Boston Dynamics Spot",
           "markerLabel": "P1",
           "portrait": "./portraits/room116/hamza.png",
           "markerImage": "./portraits/room116/hamza.png",
