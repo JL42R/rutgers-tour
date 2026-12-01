@@ -12,7 +12,8 @@ Actual new model payload acceptance, answer quality and latency remain untested 
 
 ## Question to answer
 
-1. Before submission, the actual hosted form shows: "By asking, you send your
+1. Before submission, the hosted form provides a collapsed, keyboard-accessible
+   "Privacy & AI information" disclosure containing: "By asking, you send your
    question and brief conversation context to OpenAI. The Guide may research
    official Rutgers or trusted engineering sources when needed. Do not include
    private information." There is no per-question source checkbox. Submission

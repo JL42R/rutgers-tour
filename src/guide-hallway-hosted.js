@@ -19,7 +19,7 @@ export function createHostedHallwayQuestionProvider(config) {
     npcId: 'hallway-guide', questionButtonLabel: 'Ask the CORE Guide', offerFromStart: true, supportsWebSearch: enabled,
     automaticResearch: enabled && config.automaticResearch === true,
     disclosure: enabled ? (config.automaticResearch ? GUIDE_RESEARCH_DISCLOSURE : 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.') : inactiveMessage,
-    prompt: 'What would you like to know about Rutgers ISE, this tour or the engineering behind the equipment?',
+    prompt: 'What would you like to know about Rutgers ISE, this tour, or the engineering behind the equipment?',
     inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about the tour, equipment or engineering',
     validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Checking the CORE Guide…', errorMessage,
     reset: () => { client.reset(); challenge?.clear(); },

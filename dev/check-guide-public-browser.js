@@ -198,7 +198,14 @@ window.browserCheck = (async () => {
     await new Promise(r=>setTimeout(r,20));if(!d.getFocusableControls().includes(form.querySelector('iframe')))throw new Error('Challenge frame is unreachable by keyboard');
     [...form.querySelectorAll('button')].find(b=>b.textContent==='Verify test visitor').click();
     if(button.disabled)throw new Error('Challenge did not enable Ask');const consent=form.querySelector('input[type=checkbox]');
-    if(${automatic}){if(consent||!d.textEl.textContent.includes('By asking, you send your question'))throw new Error('Automatic research disclosure/checkbox failed');}
+    if(${automatic}){
+      const privacy=form.querySelector('details.dlg-ai-privacy'),summary=privacy?.querySelector('summary');
+      if(consent||!privacy||privacy.open||d.textEl.textContent.includes('By asking, you send your question')||
+        !privacy.textContent.includes('By asking, you send your question'))throw new Error('Automatic research privacy disclosure failed');
+      if(summary.textContent!=='Privacy & AI information'||!d.getFocusableControls().includes(summary))throw new Error('Privacy disclosure is unreachable by keyboard');
+      summary.click();if(!privacy.open||!privacy.querySelector('p').getClientRects().length)throw new Error('Privacy explanation did not expand');
+      summary.click();if(privacy.open)throw new Error('Privacy explanation did not collapse');
+    }
     else consent.checked=web;
     // Native HTML constraint validation: reject whitespace, then exercise PR #93
     // through an input event and requestSubmit, with the SAME form/proof/consent.

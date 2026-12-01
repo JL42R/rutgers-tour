@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Dialogue } from '../src/dialogue.js';
 import { createHostedHallwayQuestionProvider } from '../src/guide-hallway-hosted.js';
 import { HOSTED_GUIDE_CONFIG } from '../src/guide-hosted-config.js';
+import { GUIDE_RESEARCH_DISCLOSURE } from '../src/guide-research-authorization.js';
 import { createOfflineHallwayQuestionProvider } from '../src/guide-hallway-offline.js';
 import vm from 'node:vm';
 import { createHallwayLocalQuestionProvider, GUIDE_LIVE_DISCLOSURE } from '../src/guide-hallway-local.js';
@@ -779,6 +780,36 @@ test('offline actual dialogue answers approved facts, retains follow-up context 
   s.dialogue.choicesEl.firstElementChild.click(); await submit('Tell me more');
   s.dialogue.close(); assert.equal(s.dialogue.isOpen, false);
   assert.equal(s.dialogue.completedNpcIds.has(guide.id), false);
+});
+
+test('Hosted hallway: expandable privacy stays keyboard-accessible before unchanged automatic submission', async t => {
+  const { dialogue, doc } = setup(t);
+  const requests = [], mounts = [];
+  const hosted = createHostedHallwayQuestionProvider({ ...HOSTED_GUIDE_CONFIG, pageOrigin: 'https://jl42r.github.io',
+    challenge: { mount: (form, ask) => mounts.push({ form, ask }), clear() {}, takeToken() { throw new Error('No transport in UI test'); } } });
+  dialogue.registerQuestionProvider(guide.id, { ...hosted, ask: async (question, options) => {
+    requests.push({ question, ...options }); return { response: 'Approved response.' };
+  } });
+  await dialogue.start(guide); dialogue.showAIQuestionForm();
+  const form = dialogue.choicesEl.firstElementChild, [input, actions, privacy] = form.children;
+  const [ask, cancel] = actions.children, summary = privacy.firstElementChild;
+  assert.equal(dialogue.textEl.textContent, 'What would you like to know about Rutgers ISE, this tour, or the engineering behind the equipment?');
+  assert.equal(dialogue.currentText, dialogue.textEl.textContent);
+  assert.equal(privacy.tagName, 'DETAILS'); assert.notEqual(privacy.open, true);
+  assert.equal(summary.tagName, 'SUMMARY'); assert.equal(summary.textContent, 'Privacy & AI information');
+  assert.equal(privacy.children[1].textContent, GUIDE_RESEARCH_DISCLOSURE);
+  assert.equal(form.querySelectorAll('input').length, 1);
+  assert.equal(ask.textContent, 'Ask'); assert.equal(cancel.textContent, 'Cancel');
+  assert.deepEqual(mounts, [{ form, ask }]); assert.equal(doc.activeElement, input);
+  const controls = dialogue.getFocusableControls(); assert.ok(controls.includes(summary));
+  summary.focus(); assert.equal(doc.activeElement, summary);
+  controls[0].focus(); doc.emitKey({ key: 'Tab', shiftKey: true }); assert.equal(doc.activeElement, controls.at(-1));
+  assert.equal(doc.emitKey({ key: 'Tab', shiftKey: false }).prevented, true); assert.equal(doc.activeElement, controls[0]);
+  input.value = '  How does it operate?  ';
+  await dialogue.submitAIQuestion(input, ask, cancel);
+  assert.deepEqual(requests, [{ question: 'How does it operate?', webConsent: true }]);
+  dialogue.showAIQuestionForm(); dialogue.choicesEl.firstElementChild.children[1].children[1].click();
+  assert.equal(dialogue.aiMode, false);
 });
 
 test('Hosted hallway: real folding answers, follow-ups, safe source links and narration use the existing UI', async t => {

@@ -4,6 +4,13 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-11-30
 
+### Compact CORE Guide privacy disclosure prepared locally
+- The automatic-research question form now leads with the question prompt and
+  keeps its existing explanation inside a collapsed native "Privacy & AI information"
+  disclosure. The control is included in keyboard focus trapping, has visible
+  focus styling and a 44-pixel touch target. Ask/Cancel, Turnstile, submission
+  authorization and all AI/backend behavior remain unchanged. Not published.
+
 ### Model-directed answers and disclosed automatic research prepared locally
 - Replaced the hosted search checkbox with a visible submission disclosure.
   The client sends the original question, one prior successful visitor question,

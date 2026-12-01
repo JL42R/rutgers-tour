@@ -242,7 +242,8 @@ export class Dialogue {
     this.aiMode = true;
     this.aiSubmitting = false;
     this.choiceShortcutsEnabled = false;
-    this.textEl.textContent = provider ? provider.disclosure + ' ' + provider.prompt
+    const expandablePrivacy = provider?.automaticResearch === true;
+    this.textEl.textContent = provider ? (expandablePrivacy ? provider.prompt : provider.disclosure + ' ' + provider.prompt)
       : 'Sure! What would you like to know?';
     this.currentText = this.textEl.textContent;
     this.choicesEl.innerHTML = '';
@@ -274,6 +275,18 @@ export class Dialogue {
 
     actions.append(askButton, cancelButton);
     form.append(input, actions);
+    if (expandablePrivacy) {
+      const privacy = document.createElement('details');
+      privacy.className = 'dlg-ai-privacy';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Privacy & AI information';
+      // Include the native disclosure control in the dialog's existing focus trap.
+      summary.setAttribute('tabindex', '0');
+      const explanation = document.createElement('p');
+      explanation.textContent = provider.disclosure;
+      privacy.append(summary, explanation);
+      form.appendChild(privacy);
+    }
     let searchConsent;
     if (provider?.supportsWebSearch === true && provider?.automaticResearch !== true) {
       const label = document.createElement('label');
