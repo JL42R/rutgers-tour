@@ -16,7 +16,7 @@ import retrievalProfile from '../worker/knowledge/approved.profile.v1.json' with
 import browserRelease from '../src/guide-browser-release.json' with { type: 'json' };
 import { NPCManager } from '../src/npc.js';
 import { InteractionTracker, TOUR_PROGRESS_STORAGE_KEY } from '../src/interaction-tracker.js';
-import { RoomNavigation } from '../src/room-navigation.js';
+import { RoomNavigation, RoomRoute } from '../src/room-navigation.js';
 import { TourCompletion, TOUR_COMPLETION_ACK_KEY } from '../src/tour-completion.js';
 import { npcGuidance } from '../src/npc-guidance.js';
 import { room116NpcApproaches } from '../test-support/room116-npc-approaches.js';
@@ -1295,40 +1295,27 @@ test('touch welcome shows joystick instructions and Close dialogue uses normal e
   assert.equal(dialogue.completedNpcIds.has(guide.id), false);
 });
 
-test('finished automatic welcome selects the first unfinished room and ignores early dismissal', async t => {
-  const { dialogue, doc } = setup(t);
-  const selected = [];
-  const navigation = { route: { rooms: [{ id: 'printing-room' }, { id: 'project-studio' }], select(id) { selected.push(id); } },
-    tracker: { getNextUnfinishedNpcInZone(id) { return id === 'printing-room'; } } };
-  dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
-  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  doc.emitKey({ key: 'Escape', code: 'Escape' });
-  assert.deepEqual(selected, []); assert.equal(dialogue.completedNpcIds.has(guide.id), false);
-  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  finishScript(dialogue); dialogue.close();
-  assert.deepEqual(selected, ['printing-room']); assert(dialogue.completedNpcIds.has(guide.id));
-});
-
-test('direct exploration completes orientation and saved room progress determines route', async t => {
-  const { dialogue } = setup(t); const selected = [];
-  const navigation = { route: { rooms: [{ id: 'printing-room' }, { id: 'project-studio' }], select(id) { selected.push(id); } },
-    tracker: { getNextUnfinishedNpcInZone(id) { return id === 'project-studio'; } } };
-  dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
-  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  dialogue.showNode('where_to_start'); dialogue.choicesEl.children[1].click(); assert.equal(dialogue.currentNodeId, 'goodbye'); dialogue.close();
-  assert(dialogue.completedNpcIds.has(guide.id)); assert.deepEqual(selected, ['project-studio']);
-});
-
-test('welcome completed after an initial dismissal starts guidance', async t => {
-  const { dialogue, doc } = setup(t); const selected = [];
-  const navigation = { route: { rooms: [{ id: 'printing-room' }], select(id) { selected.push(id); } },
-    tracker: { getNextUnfinishedNpcInZone() { return true; } } };
-  dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
-  await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  doc.emitKey({ key: 'Escape', code: 'Escape' });
-  await dialogue.start(guide); dialogue.showNode('where_to_start'); dialogue.choicesEl.children[1].click(); dialogue.close();
-  assert.deepEqual(selected, ['printing-room']);
-});
+for (const [index, destination] of [[0, 'printing-room'], [1, 'project-studio'], [2, null]]) {
+  test(`welcome choice ${index + 1} completes and selects ${destination ?? 'independent exploration'}`, async t => {
+    const { dialogue, doc } = setup(t);
+    const route = new RoomRoute(tourConfig);
+    const navigation = { route };
+    dialogue.onSessionClosed = session => RoomNavigation.prototype.welcomeClosed.call(navigation, session);
+    await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
+    finishScript(dialogue);
+    assert.equal(route.destination, null);
+    doc.emitKey({ key: 'Escape', code: 'Escape' });
+    assert.equal(dialogue.completedNpcIds.has(guide.id), false);
+    await dialogue.start(guide); finishScript(dialogue);
+    dialogue.choicesEl.children[index].click();
+    assert.equal(dialogue.isOpen, false);
+    assert.equal(dialogue.completedNpcIds.has(guide.id), true);
+    assert.equal(route.destination?.id ?? null, destination);
+    await dialogue.start(guide); finishScript(dialogue);
+    dialogue.choicesEl.children[2].click();
+    assert.equal(route.destination, null);
+  });
+}
 
 test('AI mode is identified separately from the scripted faculty character', async t => {
   const s = hostedSetup(t); await s.dialogue.start(guide);
@@ -1338,22 +1325,27 @@ test('AI mode is identified separately from the scripted faculty character', asy
   s.dialogue.showNode('start'); assert.equal(s.dialogue.nameEl.textContent, 'Dr. Randy Reagan');
 });
 
-test('optional ISE path completes Hallway Orientation in the tracker', async t => {
+test('optional ISE path reaches room selection and completes Hallway Orientation', async t => {
   const { dialogue } = setup(t);
-  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
-  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  const tracker = new InteractionTracker(); tracker.setConfig(tourConfig);
   dialogue.onComplete = id => tracker.complete(id);
   await dialogue.start(guide, { initialWelcome: true, allowQuestionProvider: false });
-  for (const expected of ['controls', 'progress', 'where_to_start', 'ise', 'ise_application', 'goodbye']) {
-    dialogue.choicesEl.firstElementChild.click(); assert.equal(dialogue.currentNodeId, expected);
-  }
+  dialogue.choicesEl.firstElementChild.click();
+  assert.equal(dialogue.currentNodeId, 'ise_offer');
+  dialogue.choicesEl.children[1].click(); assert.equal(dialogue.currentNodeId, 'ise');
+  dialogue.choicesEl.children[0].click(); assert.equal(dialogue.currentNodeId, 'ise_application');
+  dialogue.choicesEl.children[0].click(); assert.equal(dialogue.currentNodeId, 'controls');
+  dialogue.choicesEl.firstElementChild.click(); assert.match(dialogue.currentText, /Feedback button/);
+  dialogue.choicesEl.firstElementChild.click(); assert.equal(dialogue.currentNodeId, 'where_to_start');
   assert.equal(tracker.completedNpcIds.has(guide.id), false);
-  dialogue.close(); assert.equal(tracker.completedNpcIds.has(guide.id), true);
-  assert.equal(tracker.zones.find(z => z.id === 'hallway').npcs[0].label, 'Hallway Orientation');
+  dialogue.choicesEl.children[1].click(); assert.equal(tracker.completedNpcIds.has(guide.id), true);
 });
 
-test('welcome choices all resolve to valid nodes', () => {
-  for (const node of Object.values(hallway.nodes)) { if (node.next) assert(hallway.nodes[node.next]); for (const choice of node.choices ?? []) assert(hallway.nodes[choice.next]); }
+test('welcome choices have valid nodes or supported room selection actions', () => {
+  for (const node of Object.values(hallway.nodes)) {
+    if (node.next) assert(hallway.nodes[node.next]);
+    for (const choice of node.choices ?? []) assert(choice.next ? hallway.nodes[choice.next] : choice.action === 'select-room');
+  }
 });
 
 test('room-local guidance preserves global checklist, saved progress, room transitions, completion and reset', t => {
@@ -1412,8 +1404,8 @@ test('Dialogue local: no provider preserves scripted buttons, completion and foc
   assert.equal(dialogue.textEl.textContent, hallway.nodes.start.text);
   assert.equal(dialogue.choicesEl.firstElementChild.textContent, 'Continue');
   finishScript(dialogue);
-  assert.deepEqual(dialogue.choicesEl.children.map(b => b.textContent), ['Close']);
-  dialogue.close();
+  assert.match(dialogue.choicesEl.children[2].textContent, /explore on my own/);
+  dialogue.choicesEl.children[2].click();
   assert.deepEqual(completions, ['hallway-guide']);
   assert.equal(document.activeElement, app);
 });
@@ -1432,11 +1424,11 @@ test('Dialogue local: automatic welcome explicitly suppresses registered provide
   await dialogue.start(guide, { allowQuestionProvider: false });
   finishScript(dialogue);
   assert.equal(dialogue.activeQuestionProvider, null);
-  assert.deepEqual(dialogue.choicesEl.children.map(b => b.textContent), ['Close']);
-  dialogue.close();
+  assert.match(dialogue.choicesEl.children[2].textContent, /explore on my own/);
+  dialogue.choicesEl.children[2].click();
   await dialogue.start(guide);
   finishScript(dialogue);
-  assert.match(dialogue.choicesEl.firstElementChild.textContent, /Ask a development question/);
+  assert.equal(dialogue.activeQuestionProvider, p);
 });
 
 test('Dialogue local: pending text and validated result use textContent with no HTML interpretation', async t => {
@@ -1479,7 +1471,7 @@ test('Dialogue local: existing scripted terminal still earns completion after an
   dialogue.onComplete = id => completions.push(id);
   await dialogue.start(guide); finishScript(dialogue);
   await beginQuestion(dialogue).pending; dialogue.close();
-  await dialogue.start(guide); finishScript(dialogue); dialogue.close();
+  await dialogue.start(guide); finishScript(dialogue); dialogue.choicesEl.children[2].click();
   assert.deepEqual(completions, ['hallway-guide']);
 });
 
@@ -1587,7 +1579,7 @@ test('Dialogue local: current NPC manager and tracker retain E selection, comple
   manager.update({ x: 0, z: 1 });
   document.emitKey({ code: 'KeyE', key: 'e' }); await tick();
   assert.equal(dialogue.activeNpcId, guide.id);
-  finishScript(dialogue); dialogue.close();
+  finishScript(dialogue); dialogue.choicesEl.children[2].click();
   assert.equal(tracker.completedNpcIds.has(guide.id), true);
   assert.deepEqual(JSON.parse(storage.get(TOUR_PROGRESS_STORAGE_KEY)), ['hallway-guide']);
   manager.update({ x: 0, z: 3 });

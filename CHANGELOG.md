@@ -4,6 +4,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-02
 
+### Hallway welcome room selection
+- Let visitors choose either room or independent exploration after Reagan's welcome, and mention the Feedback button in the tour instructions.
+
 ### Room 116 NPC positioning
 - Saved the user-approved P1–P4 marker positions exported from the placement editor; P5 and P6 remain unchanged.
 

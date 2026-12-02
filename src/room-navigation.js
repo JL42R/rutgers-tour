@@ -104,10 +104,11 @@ export class RoomNavigation {
     this.choices.firstElementChild?.focus();
   }
   welcomeClosed(session) {
-    if (!this.welcomeHandled && session?.npcId === 'hallway-guide' && session.reachedEnding === true) {
-      this.welcomeHandled = true;
-      const next = this.route?.rooms.find(room => this.tracker.getNextUnfinishedNpcInZone(room.id));
-      if (next) this.route.select(next.id);
+    if (session?.npcId !== 'hallway-guide' || session.reachedEnding !== true ||
+        !Object.hasOwn(session, 'selectedWelcomeDestination')) return;
+    if (session.selectedWelcomeDestination === null) this.route?.cancel();
+    else if (this.route?.rooms.some(room => room.id === session.selectedWelcomeDestination)) {
+      this.route.select(session.selectedWelcomeDestination);
     }
   }
   cancel() {
