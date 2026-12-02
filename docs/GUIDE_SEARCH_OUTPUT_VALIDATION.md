@@ -1,5 +1,10 @@
 # Research search-output validation repair
 
+For the subsequent three-call **research_verification / evidence_rejected**
+incident and full-pipeline review, use
+[GUIDE_RESEARCH_RELIABILITY.md](GUIDE_RESEARCH_RELIABILITY.md).
+This document's code/source seals describe the previous published release.
+
 November 30, 2026. Professor demonstration: December 1 at 2 PM Eastern.
 Local preparation only. No push, Cloudflare deployment, paid request, budget
 change or Durable Object history mutation is authorized by this review.

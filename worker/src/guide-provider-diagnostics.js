@@ -1,5 +1,5 @@
 const OPERATIONS = new Set(['generation', 'invocation', 'search', 'verification', 'planning',
-  'research_plan', 'source_fetch', 'research_verification']);
+  'research_plan', 'source_fetch', 'research_verification', 'research_generation']);
 const CATEGORIES = new Set([
   'request_rejected', 'authentication_failed', 'access_denied', 'model_or_endpoint_not_found',
   'rate_or_quota_limited', 'upstream_error', 'http_error', 'credentials_unavailable',
@@ -9,11 +9,16 @@ const CATEGORIES = new Set([
   'staging_test_unavailable', 'search_trace_invalid', 'search_citation_invalid', 'search_output_unsafe',
   'plan_shape_invalid', 'plan_evidence_invalid', 'plan_local_invalid', 'plan_research_invalid',
   'plan_outcome_invalid', 'policy_rejected', 'source_unavailable', 'evidence_rejected', 'search_evidence_unverified',
-  'output_limit_reached', 'content_filtered', 'answer_too_long', 'prohibited_content', 'equipment_attribution', 'invalid_characters', 'empty_answer'
+  'output_limit_reached', 'content_filtered', 'answer_too_long', 'prohibited_content', 'equipment_attribution', 'invalid_characters', 'empty_answer',
+  'local_evidence_rejected', 'draft_rejected'
 ]);
 const DETAILS = new Set(['answer_text', 'policy', 'query_type', 'query_empty', 'query_length', 'query_unsafe',
   'raw_length', 'visible_length', 'control_character', 'html_markup', 'formatting', 'prompt_injection',
-  'credentials', 'unreviewed_approval', 'unit_reference', 'unsafe_instructions', 'directions']);
+  'credentials', 'unreviewed_approval', 'unit_reference', 'unsafe_instructions', 'directions',
+  'verifier_input', 'verifier_json', 'verifier_shape', 'verifier_ids', 'unsupported_claim',
+  'citation_mismatch', 'irrelevant_evidence', 'unsafe_content', 'equipment_attribution', 'normalization_changed', 'out_of_scope', 'question_not_answered',
+  'source_url', 'source_http_status', 'source_redirect', 'source_content_type', 'source_encoding', 'source_text_short',
+  'source_timeout', 'source_cancelled', 'source_network', 'source_all_failed']);
 
 /** Only locally constructed enums and an integer status may cross the log boundary. */
 export function createProviderDiagnosticReporter(callback) {
@@ -39,7 +44,7 @@ export function applyGuideDiagnosticHeaders(response, diagnostic) {
   if (!diagnostic) return response;
   createProviderDiagnosticReporter(record => {
     const stages = { planning: 'question_planner', research_plan: 'research_plan', search: 'web_search',
-      source_fetch: 'source_fetch', research_verification: 'research_verification',
+      source_fetch: 'source_fetch', research_verification: 'research_verification', research_generation: 'research_generation',
       generation: 'local_generation', invocation: 'local_generation', verification: 'local_verification' };
     response.headers.set('X-Guide-Failure-Stage', stages[record.operation]);
     response.headers.set('X-Guide-Failure-Reason', record.category);

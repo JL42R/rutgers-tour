@@ -16,7 +16,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 if (process.argv.length > 3 || (process.argv[2] && !['--disabled', '--tour', '--offline', '--offline-touch', '--technical', '--automatic'].includes(process.argv[2]))) throw new Error('Unknown browser regression mode.');
 const automatic = process.argv[2] === '--automatic';
 const technical = process.argv[2] === '--technical' || automatic;
-const technicalTransport = automatic ? fakeAutomaticGuideFetch() : fakeTechnicalGuideFetch();
+const technicalTransport = automatic ? fakeAutomaticGuideFetch([], [], { planFor: data => {
+  // Deliberately unsupported draft: exercise the independently checked extract
+  // and its visible/narrated classification in actual Chromium, never live AI.
+  if (data.question !== 'What is the folding machine?') return null;
+  return { outcome: 'matched', topicId: 'continuous-sheet-folding', factIds: ['fact-script-room116-project-3-process'],
+    answerText: 'This exhibit includes a laser cutter.', researchPolicy: null, researchQuestion: null };
+} }) : fakeTechnicalGuideFetch();
 const disabled = process.argv[2] === '--disabled';
 const offline = ['--offline', '--offline-touch'].includes(process.argv[2]);
 const touch = process.argv[2] === '--offline-touch';
@@ -55,8 +61,15 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'pub
     }
     if (technical) {
       request.url === 'https://api.openai.com/v1/responses' ? counts.provider++ : counts.source++;
+      const text = request.method === 'POST' ? await request.text() : null;
+      if (automatic && text && JSON.parse(text).text?.format?.name === 'guide_grounding_choice') {
+        const data = JSON.parse(JSON.parse(text).input[1].content[0].text);
+        return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
+          text: JSON.stringify({ selection: 'approved_extract', rejection: 'unsupported_claim', generatedGrounded: false, generatedComplete: false,
+            extractGrounded: true, extractComplete: true, usedFactIds: data.approvedExtract.factIds }) }] }] });
+      }
       return technicalTransport(request.url, { method: request.method, redirect: 'manual', credentials: 'omit',
-        headers: Object.fromEntries(request.headers), ...(request.method === 'POST' ? { body: await request.text() } : {}) });
+        headers: Object.fromEntries(request.headers), ...(text !== null ? { body: text } : {}) });
     }
     assert.equal(request.url, 'https://api.openai.com/v1/responses'); counts.provider++;
     const body = await request.json(); let output;
@@ -108,9 +121,18 @@ window.browserCheck = (async () => {
     await new Promise(r=>setTimeout(r,800));
     const renderCalls=t.renderer.info.render.calls;t.renderer.setAnimationLoop(null);
     if(!renderCalls||!t.hasSplatMesh())throw new Error('Real splat/WebGL rendering unavailable');
-    let welcomeNodes=0;while(t.dialogue.data.nodes[t.dialogue.currentNodeId].next){t.dialogue.choicesEl.firstElementChild.click();welcomeNodes++;}
-    t.dialogue.choicesEl.firstElementChild.click();await new Promise(r=>setTimeout(r,20));
-    if(!t.roomNavigation.isOpen)throw new Error('Welcome lost room selector');document.getElementById('room-explore').click();
+    let welcomeNodes=0;
+    while(t.dialogue.isOpen){
+      if(welcomeNodes++>15)throw new Error('Welcome did not reach a scripted ending');
+      const node=t.dialogue.data.nodes[t.dialogue.currentNodeId],buttons=[...t.dialogue.choicesEl.children];
+      if(node.next)buttons.find(b=>b.textContent==='Continue').click();
+      else if(node.choices?.length){const choice=node.choices.find(c=>c.next==='goodbye')??node.choices[0];const button=buttons.find(b=>b.textContent.endsWith(choice.label));if(!button)throw new Error('Scripted welcome choice missing');button.click();}
+      else buttons.find(b=>/close/i.test(b.textContent)).click();
+    }
+    await new Promise(r=>setTimeout(r,20));
+    if(t.roomNavigation.isOpen||t.roomNavigation.route?.destination?.id!=='printing-room')throw new Error('Welcome lost approved automatic room guidance');
+    document.getElementById('room-select-open').click();
+    if(!t.roomNavigation.isOpen)throw new Error('Room selector did not open on request');document.getElementById('room-explore').click();
     const loadedZones=['hallway'];
     for(const zone of (${offline}?[]:['printing-room','hallway','project-studio','hallway'])){
       await t.switchZone(zone);if(t.zones.current.id!==zone||!t.hasSplatMesh())throw new Error('Real zone asset load failed');
@@ -294,8 +316,8 @@ try {
   console.log('Loading isolated tour document.');
   await send('Page.navigate',{url:browserOrigin+'/' + (offline?'?guideOffline=1':'')});
   const polls=tour?600:200;
-  for(let i=0;i<polls;i++){const v=await send('Runtime.evaluate',{expression:'({ready:Boolean(window.searchReady),failed:Boolean(window.browserCheckFailed)})',returnByValue:true});
-    if(v.result.value.failed)throw new Error('Browser scenario failed.');if(v.result.value.ready)break;if(i===polls-1)throw new Error('Browser search did not finish.');await delay(100);}
+  for(let i=0;i<polls;i++){const v=await send('Runtime.evaluate',{expression:'({ready:Boolean(window.searchReady),failed:Boolean(window.browserCheckFailed),error:window.browserCheckFailure})',returnByValue:true});
+    if(v.result.value.failed)throw new Error('Browser fixture failed: '+String(v.result.value.error??'no diagnostic').slice(0,200));if(v.result.value.ready)break;if(i===polls-1)throw new Error('Browser search did not finish.');await delay(100);}
   if(tour){await writeFile(output+'/combined-tour.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await send('Runtime.evaluate',{expression:'window.searchReady=false;window.resumeTourChecks()'});
     if(offline){for(const [i,question]of ['What is the folding machine?','Tell me more','What is industrial and systems engineering?'].entries()){
@@ -316,8 +338,9 @@ try {
   else if(disabled){assert.deepEqual(report.statuses,[503,503,503]);assert.deepEqual(report.codes,['guide_disabled','guide_disabled','guide_disabled']);
     assert.equal(counts.provider,0);assert.equal(counts.siteverify,0);
   }else{
-    assert.equal(report.search.links.length,1);assert.match(report.search.text,technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
+    assert.equal(report.search.links.length,1);assert.match(report.search.text,automatic?/Official Rutgers academic calendar/:technical?/linked Rutgers calendar/:/Tuesday, January 19, 2027/);assert.doesNotMatch(report.search.text,/\*\*|\]\(/);
     assert.doesNotMatch(report.search.narration,/\*\*|\]\(/);assert.match(report.local.text,automatic?/feeds a sheet/:/flat sheet/);assert.match(report.follow.text,automatic?/feeds a sheet/:/flat sheet/);
+    if(automatic){assert.match(report.local.text,/Verified approved source extract \(AI draft not accepted\)/);assert.match(report.local.narration,/AI draft not accepted/);assert.doesNotMatch(report.local.text,/laser cutter/);}
     assert.equal(report.completed,false);assert.equal(report.closed,true);if(tour)assert.equal(report.tour.npcIds.length,12);
   }
   if(technical) {

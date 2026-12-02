@@ -229,7 +229,15 @@ export class NPCManager {
     if (this.directionEl.hidden !== directionHidden) {
       this.directionEl.hidden = directionHidden;
     }
-    if (!showDirection) return;
+    if (!showDirection) {
+      if (!target) {
+        if (this.directionNameEl.textContent) this.directionNameEl.textContent = '';
+        if (this.directionDistanceEl.textContent) this.directionDistanceEl.textContent = '';
+        this.directionTargetId = null;
+        this.directionDistance = null;
+      }
+      return;
+    }
 
     const wrappedAngle = directionAngle(playerPos, target.position, Number.isFinite(viewYaw) ? viewYaw : 0);
     if (this.directionAngle === null || Math.abs(wrappedAngle - this.directionAngle) > 0.001) {

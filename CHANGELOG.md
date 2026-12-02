@@ -20,6 +20,120 @@ Newest entry first. This records what changed and when — for schedule and gate
 - Replaced the P1 placeholder with the approved scripted Dr. Zhimin Xi guide and Spot dialogue, retaining its position and completion tracking.
 - Retained the existing P1 portrait pending a later portrait update.
 
+### Explicit answer completeness and selected research evidence prepared locally
+- Integrated PR #100 at `f25a98f`, retaining its exact `DESIGN.md` and PR #99
+  instructions. Calendar/source repair `d249d0c` remains included unchanged.
+- Local verification now reports grounding and completeness separately for each
+  candidate; a selected incomplete answer is rejected server-side. Complete
+  approved extracts keep their explicit rejected-draft label. No retry added.
+- Automatic research preserves the bounded validated facts selected for every
+  subject instead of substituting a topic's first two facts. Mixed answers check
+  completeness across the displayed approved facts and cited general explanation.
+- Full suite: 1,316 passed; real-model acceptance is still required. No push,
+  deployment, paid request, profile change or durable-ledger mutation. See
+  `docs/GUIDE_ANSWER_COMPLETENESS.md` for release guards and remaining limits.
+
+### Official source decoding and table extraction repaired locally
+- Confirmed verification-only production and unchanged main `1f015c0`. Read-only
+  GETs reproduced the Registrar calendar's valid legacy HTML failing the UTF-8-only
+  decoder; Scheduling already passed. The historical failed request's cited URLs
+  are unknown, so its exact cause remains unproven.
+- Added bounded legacy-HTML decoding with strict explicit encodings, preserved
+  table-row boundaries and filled the existing 2,000-byte excerpt budget with
+  whole passages. Both supplied real pages now retain their class-start date.
+- Preserved HTTPS/domain/manual-redirect guards, four-call independent research
+  verification, all knowledge, tour features and budgets. Added safe source-failure
+  detail enums. Full suite: 1,304 passed. Local preparation only, no paid calls,
+  push or deployment. See `docs/GUIDE_OFFICIAL_SOURCE_RETRIEVAL.md`.
+
+### DESIGN.md backend and AI sections updated
+- Recorded the team's confirmation (2026-11-30) that the AI guide runs live on OpenAI through the Cloudflare Worker, which resolves the 2026-11-02 "no backend / under review" note. Updated §1, the §2 stack table and "No Python backend" reasoning, and §3.4: CORE Guide at every NPC stop, planner/local/research/verification flow, Turnstile, budget profiles, `store: false`, and no saved or reused answers. Room 116 P2/P3 real, P1/P4/P5/P6 placeholders; #67 portrait resolved. Docs only; existing release gates unchanged.
+
+### PR #99 integration for local reliability publication
+- Integrated `bf77047` without changing its updated `AGENTS.md`. Retained the
+  reviewed `71743b7` runtime and both changelog entries. PRs #94–#99, all 116
+  facts, the working research pipeline and spending profiles remain preserved.
+
+### Independently verified local extract prepared, research path preserved
+- Fast-forwarded PR #98 feedback release at `c65e8c1`, preserving PRs #94–#98.
+  The real Room 116 `unsupported_claim` receipt proves a valid verifier rejection,
+  not which original claim failed; the original draft/verdict are unavailable.
+- The same second local model call can independently select a whole approved-fact
+  extract if the draft fails, or reject both. Extracts are explicitly labeled
+  “AI draft not accepted”; no silent generated-answer success or extra retry.
+- Planner instructions require all material question parts and official research
+  for missing institutional details. Four-call evidence-first research, all facts,
+  profiles and tour features stay unchanged. No paid calls, push or deployment.
+  See `docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md` for evidence, limits and release guards.
+
+### AGENTS.md re-verified against main `c65e8c1`
+- Replaced the stale 2026-11-02 AI-guide, backend, test-count and asset notes with what main now does: one CORE Guide available at every NPC stop, the Cloudflare Worker as the only server-side component, 116 approved facts, automatic restricted research with independent verification, pinned models, Turnstile and budget profiles, and no saved or reused answers.
+- Updated limitations: Room 116 P1/P4/P5/P6 remain placeholders; 1,264 tracked tests (3 Windows-only, `mkdir tmp` on fresh clones); removed the resolved Vishan portrait and CRLF notes. Added a rule against Worker deploys, secret or budget changes and paid requests without owner authorization. Docs only; no code changed.
+
+### Tour feedback
+- Added a responsive feedback dialog using the approved Google Form, with a new-tab fallback and existing tour input protections.
+
+### Approved local overview and evidence-first research prepared locally
+- Confirmed verification-only production, started from `9088721`, then safely
+  fast-forwarded teammate PR #97 at `a7c5ddb` without changing its files. Reproduced the
+  local verifier rejecting a sufficient fact subset solely because supplied
+  unused facts were omitted. Accept nonempty known subsets, prune references,
+  retain independent all-claims/question checks and add safe local diagnostics.
+- The unchanged 116-fact catalog already documents the Room 116 overview,
+  Max Powers' P2 collectors, Dr. Elsayed's P3 folding machine and undocumented
+  P1/P4/P5/P6 placeholders. Planner selection may use up to four facts across
+  three relevant approved topics; mixed overviews do not inherit one machine's
+  canonical handoff. No new facts or inferred placeholder projects.
+- Automatic research now drafts from fetched excerpts with the pinned full
+  model, then verifies separately. Search prose is discovery data, never final
+  evidence. Four calls reserve at most $0.900820; local remains two/$0.192080.
+  Same 32-second overall deadline, rate limits, $9/$9/80 and $90/$90/600 caps,
+  durable history, Turnstile, disclosure and all teammate product files.
+- Added evidence-sensitive local/research regressions and native/browser checks;
+  all model transports are fake. No push, deployment, paid request or budget
+  change. Real-model acceptance remains pending. See
+  [GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](docs/GUIDE_LOCAL_AND_EVIDENCE_FIRST.md).
+- PR #97 integration exposed stale test-only assumptions: restored the approved
+  Reagan normalization against a historical snapshot, supplied inert completion
+  UI dependencies to captured-frame tests, and followed numbered welcome choices
+  plus approved automatic room guidance in the isolated browser harness. Product
+  files and Room 116 geometry/navigation are unchanged. All 1,261 tests pass.
+
+### Tour completion screen
+- Added an accessible completion modal based on existing required NPC progress, with saved acknowledgement and reset support.
+- Start and clean up a visible reduced-motion-aware confetti burst each time the modal opens.
+- Restored exploration after dismissal and cleared stale completed-NPC guidance.
+
+
+### Release integration preserves new teammate PR #96
+- The final publication fetch advanced main to `bdab415` after the reviewed
+  `0368296` release preflight. The expected-main guard stopped before any push.
+- Prepared a local merge preserving the reviewed research repair and all PR #96
+  Room 116 completion tracking changes. Only this changelog required conflict
+  resolution; both entries are retained. Publication of the new integration SHA
+  requires separate review. No paid activation, request or ledger change.
+- Corrected PR #96's stale hallway test comparison to its pre-faculty snapshot:
+  retain the current Reagan assertions, normalize only approved presentation
+  fields, then check the historical geometry. All completion assertions remain.
+  The preservation audit permits only this exact test before/after blob pair.
+
+### Complete automatic research reliability audit and local repair
+- Confirmed production remains the known verification-only rollback. Started
+  from `95664cb`, then fast-forwarded new teammate PR #95 at `b7b93f0`, preserving
+  its Reagan welcome/directions changes along with all PR #94 features. All 116 facts and both event budgets
+  remain unchanged. No push, deployment, paid call or durable history change.
+- Reproduced the sufficient-evidence subset contract mismatch and found HTML
+  comments polluting the real public Inria document prefix. Replace prefix-only
+  excerpts with bounded relevant whole passages, within the same 128 KiB read,
+  2,000-byte excerpt and five-second source limits. No hidden comment evidence.
+- Preserve native citation associations through partial retrieval; prune only
+  independently verified unused sources. Require every displayed claim and
+  retained citation to be supported. Add strict verifier reason/ID validation
+  and safe subcategories instead of overwriting failures with a generic reason.
+- Added complete production-handler/client/render tests with an evidence-sensitive
+  fake verifier that accepts supported claims and rejects unsupported/misattributed
+  claims, plus native SQLite acceptance/rejection checks. These do not prove
+  real-model acceptance. See [GUIDE_RESEARCH_RELIABILITY.md](docs/GUIDE_RESEARCH_RELIABILITY.md).
 
 ### Room 116 completion tracking
 - Counted the explicit exits in the two detailed project dialogues. The four one-node placeholder conversations now count only when their Close button is selected, not on immediate dismissal.

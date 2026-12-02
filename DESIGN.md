@@ -5,6 +5,31 @@ This document records the final stack decisions and architecture for the project
 
 ---
 
+## Independently checked local source extract — 2026-12-01
+
+Owner-requested reliability review permits a clearly classified approved-fact
+fallback only with independent validation. For model-directed local answers the
+existing second full-model call may select the generated draft, an exact bounded
+extract of the selected immutable facts, or neither. Both candidates require
+claim grounding and relevance; the extract is never displayed on provider error
+or without an affirmative check. Its UI and diagnostics explicitly identify the
+rejected draft. No added call, retry, fact mutation or research-path change. See
+[GUIDE_LOCAL_VERIFIED_EXTRACT.md](docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md).
+
+## Approved local overview and evidence-first research preparation — 2026-12-01
+
+The owner's local/research reliability audit requests bounded multi-topic
+grounding and evaluation of evidence-first answers. The prepared local path
+retains two full-model calls, up to four approved facts across three relevant
+topics and independent subset-aware verification. Automatic research uses the
+pinned full planner, mini source search, bounded page retrieval, a full-model
+excerpt-grounded draft and a separate full-model verifier: four provider calls.
+This replaces search-prose-as-final-answer in the automatic path. Legacy optional
+research remains supported. No extra retry, knowledge mutation, model substitution,
+budget/rate increase, ledger reset or deployment is authorized. Current-stop
+display remains a UI hint, not trusted backend location. See
+[GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](docs/GUIDE_LOCAL_AND_EVIDENCE_FIRST.md).
+
 ## Disclosed automatic research authorization — 2026-11-30
 
 The owner explicitly requested a model-directed question flow and replacement of
@@ -74,9 +99,11 @@ Room 116 navigation is published in main `b2a18e5` (feature `bc0b623`); its NPC 
 
 **2026-11-02 update.** Faculty direction makes AI interaction a required deliverable: one AI guide NPC that supplements, never replaces, the scripted NPCs (see `docs/PLAN.md`). Hamza and Vishan lead it (#47). PRs #46/#48/#59/#61 and the #70–#80 guide stages are merged into main as offline, synthetic-knowledge, fake-provider code (§3.4). The "no backend" decision in §2 is now under review, because a live model needs a server to hold its API key. No live LLM, backend or deployment is approved until the team records that decision here.
 
+**2026-12-01 update (resolves the 2026-11-02 note).** The team confirmed on 2026-11-30 that the AI guide runs live on OpenAI through the Cloudflare Worker in `worker/`, using the 116-fact approved release. The Worker is the project's only server-side component; everything else stays static on GitHub Pages. §1, the §2 table and §3.4 below are updated to match main `c65e8c1`. Release gates in the dated sections above still apply: real-model acceptance of the newest research flow is pending (`CHANGELOG.md`, 2026-12-01), and Worker deployments, budget changes and paid requests still need explicit owner authorization.
+
 ## 1. Product summary
 
-A web-based, photorealistic, freely-navigable 3D tour of the CORE building's first floor at Rutgers, reconstructed via 3D Gaussian Splatting. Users navigate with WASD + mouse (click-to-move remains a future option), and interactive NPC guides deliver scripted information about rooms and facilities. One AI guide NPC supplements them by answering typed questions from approved knowledge (in development, #47). The deliverable is currently a static website with no backend server; see the §2 note on the AI guide.
+A web-based, photorealistic, freely-navigable 3D tour of the CORE building's first floor at Rutgers, reconstructed via 3D Gaussian Splatting. Users navigate with WASD + mouse (click-to-move remains a future option), and interactive NPC guides deliver scripted information about rooms and facilities. An AI CORE Guide, available from every NPC stop, supplements them by answering typed questions from 116 approved facts, with restricted, verified web research when those don't cover a question (#47). The tour is a static website; the AI guide alone uses a server, a Cloudflare Worker (see §2).
 
 ## 2. The locked stack
 
@@ -89,8 +116,8 @@ A web-based, photorealistic, freely-navigable 3D tour of the CORE building's fir
 | Delivery format | **SuperSplat Compressed PLY** (confirmed in Spark 2.1.0), target **< 50 MB per zone** | .sog / .ksplat, supported by renderer. **Not .spz** — see §3.5 |
 | Web renderer | **Spark** (`@sparkjsdev/spark`) on Three.js + WebGL2 | mkkellogg GaussianSplats3D |
 | NPC visuals | **2D character portraits + dialogue box overlay** (visual-novel style) | Simple 3D billboard sprites in-scene |
-| Dialogue logic | **Frontend JSON** for scripted NPCs. AI guide supplement: approved-only retrieval + Worker handler + OpenAI Responses adapter, offline only; live hosting/provider **undecided** | — |
-| Hosting | **GitHub Pages**, via `.github/workflows/deploy.yml` (Settings → Pages → Source: GitHub Actions). Live at https://jl42r.github.io/rutgers-tour/ | Cloudflare Pages, or Vercel/Netlify free tier |
+| Dialogue logic | **Frontend JSON** for scripted NPCs. AI CORE Guide supplement: **Cloudflare Worker** (`worker/`) calling the **OpenAI Responses API** with pinned models (`gpt-5.4-2026-03-05`; `gpt-5.4-mini-2026-03-17` for search), grounded in `worker/knowledge/approved.v1.json` | Scripted dialogue alone (the tour works with the Guide disabled) |
+| Hosting | **GitHub Pages** for the tour, via `.github/workflows/deploy.yml` (Settings → Pages → Source: GitHub Actions). Live at https://jl42r.github.io/rutgers-tour/. The AI Worker is deployed separately; CI does not deploy it | Cloudflare Pages, or Vercel/Netlify free tier |
 | Build tooling | Vite + vanilla JS (or TS) | — |
 
 ### Why these choices
@@ -101,7 +128,7 @@ A web-based, photorealistic, freely-navigable 3D tour of the CORE building's fir
 
 **2D NPC overlay as primary (not fallback):** Photoreal environment + low-poly 3D character = uncanny mismatch (we noted this ourselves in the report). A polished 2D portrait + dialogue box reads as an intentional art direction. It uses a DOM interface with keyboard controls and opt-in Web Speech narration. Actual screen-reader acceptance remains unresolved: NVDA failed to announce dialogue/choices (#33). The NPC still has a 3D *presence*: a marker/sprite in the scene at fixed coordinates with a proximity trigger.
 
-**No Python backend:** Scripted dialogue is data, not computation. Storing it as JSON in the frontend means the whole product is static files → free hosting, zero maintenance, infinite scalability, trivially demoable. This reasoning still holds for scripted dialogue. It does not hold for the AI guide, which faculty direction made required on 2026-11-02 (#47). A live model has to be called from a server, because the provider API key must never appear in browser code. The offline Worker handler in `worker/src/` was built for that role but is not deployed. Choosing the hosting, provider, model, cost limits and key handling is an open team architecture/security decision. Until it is recorded here, the shipped site stays static.
+**No Python backend:** Scripted dialogue is data, not computation. Storing it as JSON in the frontend means the whole product is static files → free hosting, zero maintenance, infinite scalability, trivially demoable. This reasoning still holds for scripted dialogue. It does not hold for the AI guide, which faculty direction made required on 2026-11-02 (#47). A live model has to be called from a server, because the provider API key must never appear in browser code. That server is the Cloudflare Worker in `worker/`: it holds the OpenAI key as a secret, requires a Turnstile challenge on public questions, and enforces worst-case spending reservations in one `GuideBudget` Durable Object (profiles in `worker/src/guide-deployment-policy.js`: professor $9 / 80 attempts, expo $90 / 600). Everything except the AI guide stays static.
 
 ## 3. Architecture
 
@@ -166,7 +193,7 @@ First-person camera at eye height **1.65 m**; WASD/arrow keys move on the ground
 D1 uses X plane **-0.62295043**, configured trigger Z **[4.80, 6.55]**, hallway crossing negative X / return positive X. D3 uses X plane **1.2642833297509717**, radius-safe trigger Z **[16.505667581697203, 17.573909531203245]**, hallway crossing positive X / return negative X. D3 entry advances to local forward **0.60 m**, with at most **11.1 mm** lateral correction at applicable edge entries; camera height/facing and return crossing positions are preserved. Full unchanged measurements and history are in `docs/ZONES.md` and `docs/ROOM116_INTEGRATION.md`.
 
 ### 3.4 NPC & dialogue system
-Each NPC is an entry inside its zone's `npcs` array: `{ id, position [x,y,z], radius, portrait, markerImage, dialogueFile, trackerLabel }`. It renders as a portrait/badge sprite with normal depth/occlusion behavior and a proximity-based "Press E to talk" prompt. Marker scale grows with distance from the player, clamped between 0.32 and 0.65 (PR #46, merged). NPCs without a `markerImage` show a numbered badge (`markerLabel`, e.g. J1–J3 in the printing room, PR #85). Hallway has one replayable welcome guide, printing room has five guides, and Room 116 has six project guides with placeholder dialogue (PR #87; real content is #56). The configured Vishan portrait/marker image is missing (#67). Dialogue JSON is a simple node graph:
+Each NPC is an entry inside its zone's `npcs` array: `{ id, position [x,y,z], radius, portrait, markerImage, dialogueFile, trackerLabel }`. It renders as a portrait/badge sprite with normal depth/occlusion behavior and a proximity-based "Press E to talk" prompt. Marker scale grows with distance from the player, clamped between 0.32 and 0.65 (PR #46, merged). NPCs without a `markerImage` show a numbered badge (`markerLabel`, e.g. J1–J3 in the printing room, PR #85). Hallway has one replayable welcome guide (Dr. Randy Reagan, PR #95), printing room has five guides, and Room 116 has six project guides: P2 (Max Powers) and P3 (Dr. Elsayed) have real dialogue, while P1, P4, P5 and P6 remain "coming soon" placeholders excluded from completion tracking (#56, PR #96). Every portrait referenced in `zones.json` exists (#67 resolved). Dialogue JSON is a simple node graph:
 
 ```json
 {
@@ -185,11 +212,11 @@ Each NPC is an entry inside its zone's `npcs` array: `{ id, position [x,y,z], ra
 
 Dialogue UI is DOM over the canvas: portrait, text and choice buttons. Keyboard focus containment/restoration, shortcuts, opt-in Web Speech narration and terminal completion reporting are implemented. `InteractionTracker` reads configured NPC IDs/labels and persists progress; reaching and closing a terminal conversation counts, and conversations remain replayable. Markup and reported visible-keyboard passes do not prove screen-reader access: the recorded NVDA/Chrome announcement failure remains #33. Existing scripts also require factual/subject-matter approval evidence (#20).
 
-**AI guide (#47).** The AI guide supplements the scripted NPCs and does not replace them. The `ask-ai` choice opens a typed form. `Dialogue.registerQuestionProvider(npcId, provider)` attaches an answer source to an NPC. With no provider registered, `showAIResponse` returns an AI TEST echo; that is still what happens for Johnny Bambu.
+**AI CORE Guide (#47).** The AI guide supplements the scripted NPCs and never speaks as them. Since PR #94, `Dialogue.registerTourQuestionProvider(provider, zones)` makes one hosted CORE Guide available from every NPC stop; the dialogue labels it "CORE Guide (AI)" and shows "Current stop: <NPC> · <room>" as a UI hint, not trusted location. `registerQuestionProvider(npcId, provider)` still attaches a per-NPC source and takes precedence. The browser side is configured in `src/guide-hosted-config.js`; visitors see `GUIDE_RESEARCH_DISCLOSURE` before asking.
 
-The following are merged on main: the matcher (#48), conversation memory (#59), orchestrator (#61), contracts/schema (#70), ingestion (#71), approved-only retrieval (#72), Worker handler (#73/#74), evaluations (#75), OpenAI Responses adapter (#78), localhost bridge (#79) and the hallway-guide development preview (#80). The flow is: validated request → approved knowledge → deterministic retrieval → model picks supported fact IDs → the Worker rebuilds the answer text and citations from those canonical facts. The model's own wording is discarded.
+Flow (main `c65e8c1`; details in [GUIDE_AUTOMATIC_RESEARCH.md](docs/GUIDE_AUTOMATIC_RESEARCH.md) and [GUIDE_LOCAL_AND_EVIDENCE_FIRST.md](docs/GUIDE_LOCAL_AND_EVIDENCE_FIRST.md)): Turnstile check → budget reservation → the full model plans against the 116 approved facts (`worker/knowledge/approved.v1.json`, 29 sources, 33 topics) → **local path:** it drafts from up to four approved facts and a separate full-model call verifies every claim; if the draft fails, that same call may instead approve an exact extract of the selected facts, shown labeled as a rejected AI draft (no extra call; [GUIDE_LOCAL_VERIFIED_EXTRACT.md](docs/GUIDE_LOCAL_VERIFIED_EXTRACT.md)) → **research path,** when approved facts don't cover the question: mini-model search restricted to `rutgers.edu` or the reviewed `TECHNICAL_SOURCE_DOMAINS` (`src/guide-research-policy.js`), bounded page retrieval, a draft written only from fetched excerpts, then independent verification → the answer is shown with citations, or the Guide says it has no verified answer. OpenAI calls use `store: false`. **Nothing is saved or reused:** there is no answer cache, and model output, research results and visitor text never become approved knowledge.
 
-All knowledge is synthetic, the provider is fake, and the preview runs only under `npm run dev` with `?guideMock=1&guideBackend=local`; the production build excludes it. Real CORE knowledge, the live-backend decision, final NPC placement/reach and browser/accessibility acceptance remain open. Details are in `docs/GUIDE_*.md`.
+The earlier offline stages (#48, #59, #61, #70–#80) remain the foundation, and the development previews (`?guideOffline=1`, or `?guideMock=1&guideBackend=local` under `npm run dev`) are still excluded from the production build. Still open: real-model acceptance of the latest research flow, measured latency and cost, and screen-reader acceptance (#33).
 
 ### 3.5 Delivery format: Compressed PLY (resolved 2026-09-15) — and why not .spz
 

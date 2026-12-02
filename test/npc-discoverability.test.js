@@ -114,7 +114,8 @@ test('printing markers preserve main configuration outside NPC labels and portra
   const withoutStudioNPCs = structuredClone(config);
   withoutStudioNPCs.zones.find(z => z.id === 'project-studio').npcs =
     baseline.zones.find(z => z.id === 'project-studio').npcs;
-  // The hallway guide must match the current main configuration.
+  // Assert current faculty presentation, then match the comparison baseline's
+  // presentation fields while retaining all geometry checks.
   const hallwayGuide = withoutStudioNPCs.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
   const baselineGuide = baseline.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');
   assert.equal(hallwayGuide.name, 'Dr. Randy Reagan');
@@ -122,7 +123,10 @@ test('printing markers preserve main configuration outside NPC labels and portra
   assert.equal(hallwayGuide.portrait, './portraits/reagan.jpg');
   assert.equal(hallwayGuide.markerImage, hallwayGuide.portrait);
   assert.deepEqual(hallwayGuide.markerFrame, [0, 0, 676]);
-  assert.deepEqual(hallwayGuide, baselineGuide);
+  for (const field of ['name', 'promptName', 'portrait', 'markerImage', 'markerFrame']) {
+    if (field in baselineGuide) hallwayGuide[field] = baselineGuide[field];
+    else delete hallwayGuide[field];
+  }
   assert.deepEqual(withoutStudioNPCs, baseline);
   const { manager, handlers, dialogue } = setup(t, { failImages: true });
   manager.setNPCs(printing.npcs, printing.id);
@@ -475,7 +479,7 @@ test('hallway keeps E interaction without an NPC arrow and rejects stale foreign
 
 test('indicator advances through completion state and returns after progress reset', t => {
   const completedNpcIds = new Set();
-  const { manager, direction, directionName } = setup(t, { completedNpcIds });
+  const { manager, direction, directionName, directionDistance } = setup(t, { completedNpcIds });
   manager.setNPCs([
     { id: 'first', name: 'First', position: [3, 1.6, 0], radius: 2 },
     { id: 'second', name: 'Second', position: [5, 1.6, 0], radius: 2 },
@@ -491,6 +495,7 @@ test('indicator advances through completion state and returns after progress res
   completedNpcIds.add('second');
   manager.update({ x: 0, z: 0 });
   assert.equal(direction.hidden, true);
+  assert.equal(directionName.textContent, ''); assert.equal(directionDistance.textContent, '');
 
   completedNpcIds.clear();
   manager.update({ x: 0, z: 0 });

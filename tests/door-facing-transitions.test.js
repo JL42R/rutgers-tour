@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
+import { PLAYER_RADIUS } from '../src/collision.js';
 import { PlayerControls } from '../src/controls.js';
 import { allowsDoorTransition } from '../src/door-transition-policy.js';
 import { room116ExitStop, ROOM116_EXIT_CLEARANCE } from '../src/room116-door-stop.js';
 import { room116ArrivalPosition } from '../src/room116-arrival.js';
 import { createRoom116Boundary, isRoom116PositionAllowed, room116Coordinates } from '../src/room116-boundary.js';
+import { joystickPosition } from '../src/touch-navigation.js';
 
 const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
@@ -14,7 +16,7 @@ const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 const switching = main.slice(main.indexOf('let zoneSwitchInProgress = false;'), main.indexOf('// --- Frame loop ---'));
 const frame = main.slice(main.indexOf('  const dt = Math.min(clock.getDelta()'), main.indexOf('  roomNavigation.update(camera.position'));
 const makeLoop = new Function('zones', 'npcs', 'controls', 'console', 'room116ArrivalPosition',
-  'allowsDoorTransition', 'room116ExitStop', 'camera', 'clock', `${switching}\nreturn { frame() {${frame}\n}, switching: () => zoneSwitchInProgress };`);
+  'allowsDoorTransition', 'room116ExitStop', 'camera', 'clock', 'tourCompletion', 'completionReady', `${switching}\nreturn { frame() {${frame}\n}, switching: () => zoneSwitchInProgress };`);
 const active = config.zones.flatMap(zone => zone.transitions.map(door => ({ zone, door })));
 const signOf = door => door.direction === 'positive' ? 1 : -1;
 const yawOf = door => door.axis === 'x' ? -signOf(door) * Math.PI / 2 : door.direction === 'positive' ? Math.PI : 0;
@@ -42,12 +44,105 @@ function setup(zone, door, { keys = ['KeyW'], yaw = yawOf(door), enabled = true,
   };
   const log = { info() {}, warn(message) { assert.fail(message); }, error(error) { assert.fail(String(error)); } };
   const loop = makeLoop(zones, { setNPCs(list, id) { replacements.push(id); } }, controls, log,
-    room116ArrivalPosition, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt });
+    room116ArrivalPosition, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt }, { update() {} }, true);
   return { camera, controls, zones, calls, replacements, loop, release };
 }
 function expectedOrientation(c) {
   return new THREE.Quaternion().setFromEuler(new THREE.Euler(c.pitch, c.yaw, 0, 'YXZ'));
 }
+
+const printing = config.zones.find(zone => zone.id === 'printing-room');
+const printingExit = printing.transitions.find(door => door.id === 'hallway-door');
+// Facing +X from the printing room, the left jamb is the lower-Z wall.
+const [leftJamb, rightJamb] = printingExit.range;
+const leftWall = printing.collision.find(box => box.max[2] === leftJamb);
+const rightWall = printing.collision.find(box => box.min[2] === rightJamb);
+const leftEdge = leftJamb + PLAYER_RADIUS;
+const rightEdge = rightJamb - PLAYER_RADIUS;
+const wallContactX = Math.max(leftWall.min[0], rightWall.min[0]) - PLAYER_RADIUS;
+
+for (const [label, z, keys, yawOffset = 0] of [
+  ['center', (leftEdge + rightEdge) / 2, ['KeyW']],
+  ['left edge', leftEdge, ['KeyW']],
+  ['right edge', rightEdge, ['KeyW']],
+  ['diagonal from the left', leftEdge, ['KeyW'], -Math.PI / 4],
+  ['diagonal from the right', rightEdge, ['KeyW'], Math.PI / 4],
+  ['hugging the left jamb', leftEdge, ['KeyW', 'KeyA']],
+  ['hugging the right jamb', rightEdge, ['KeyW', 'KeyD']],
+]) {
+  test(`D1 exit: ${label} works with keyboard and joystick at normal and capped frame steps`, async () => {
+    for (const dt of [1 / 60, .05, .2]) {
+      for (const touch of [false, true]) {
+        const s = setup(printing, printingExit, { keys: touch ? [] : keys, yaw: yawOf(printingExit) + yawOffset, dt });
+        if (touch) {
+          const x = keys.includes('KeyA') ? -1 : keys.includes('KeyD') ? 1 : 0;
+          s.controls.touchNavigation = {
+            ...joystickPosition(x * 40, -40, 48),
+            setEnabled(enabled) { if (!enabled) { this.x = 0; this.forward = 0; } },
+          };
+        }
+        s.camera.position.z = z;
+        s.loop.frame(); await flush();
+        assert.deepEqual(s.calls, ['hallway']);
+        assert.equal(s.camera.position.y, 1.65);
+        assert(s.camera.quaternion.equals(expectedOrientation(s.controls)));
+        for (let i = 0; i < 4; i++) s.loop.frame();
+        assert.deepEqual(s.calls, ['hallway']);
+      }
+    }
+  });
+}
+
+for (const [side, jamb, edge, inwardSign, inwardKey] of [
+  ['left', leftJamb, leftEdge, 1, 'KeyD'],
+  ['right', rightJamb, rightEdge, -1, 'KeyA'],
+]) {
+  test(`D1 exit: small steps beside the ${side} wall cannot bypass the exit plane`, async () => {
+    const s = setup(printing, printingExit, { dt: .002 });
+    s.camera.position.x = wallContactX - .009;
+    s.camera.position.z = jamb - inwardSign * .01;
+    for (let i = 0; i < 6; i++) s.loop.frame();
+    assert.deepEqual(s.calls, []);
+    const stoppedX = s.camera.position.x;
+
+    // Move along the wall into the doorway, then leave without backing up first.
+    s.controls.keys = new Set([inwardKey]);
+    for (let i = 0; i < 100 && (edge - s.camera.position.z) * inwardSign >= 0; i++) s.loop.frame();
+    assert((s.camera.position.z - edge) * inwardSign > 0, 'player can slide into the opening');
+    assert.deepEqual(s.calls, []);
+    s.controls.keys = new Set(['KeyW']);
+    for (let i = 0; i < 6; i++) s.loop.frame();
+    await flush();
+    assert(s.camera.position.x > printingExit.plane, 'player walked through the exit plane');
+    assert.deepEqual(s.calls, ['hallway']);
+    assert(stoppedX <= printingExit.plane, 'wall must stop the player before the exit check');
+  });
+
+  test(`D1 exit: facing the ${side} jamb outside player clearance does not switch zones`, async () => {
+    const s = setup(printing, printingExit, { dt: .002 });
+    s.camera.position.x = wallContactX - .009;
+    s.camera.position.z = edge - inwardSign * .01;
+    for (let i = 0; i < 6; i++) s.loop.frame();
+    await flush();
+    assert.deepEqual(s.calls, []);
+    assert(s.camera.position.x <= wallContactX);
+  });
+}
+
+test('D1 hallway entry keeps its original plane and accepts the center and both usable edges', async () => {
+  const hallway = config.zones.find(zone => zone.id === 'hallway');
+  const entry = hallway.transitions.find(door => door.id === 'printing-room-door');
+  assert.equal(entry.plane, -0.62295043);
+  assert.deepEqual(entry.range, [leftJamb, rightJamb]);
+  for (const z of [leftEdge, (leftEdge + rightEdge) / 2, rightEdge]) {
+    const s = setup(hallway, entry);
+    s.camera.position.z = z;
+    s.loop.frame(); await flush();
+    assert.deepEqual(s.calls, ['printing-room']);
+    for (let i = 0; i < 4; i++) s.loop.frame();
+    assert.deepEqual(s.calls, ['printing-room']);
+  }
+});
 
 for (const { zone, door } of active) {
   const label = `${zone.id} -> ${door.target}`;

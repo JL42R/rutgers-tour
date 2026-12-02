@@ -22,10 +22,17 @@ export function fakeTechnicalGuideFetch(calls = [], sourceCalls = [], { verify =
         { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
     const body = JSON.parse(init.body); calls.push(body);
+    if (body.text?.format?.name === 'guide_research_draft') {
+      const data = JSON.parse(body.input[1].content[0].text), source = data.externalEvidence[0];
+      const known = Object.values(TECHNICAL_FIXTURE_SOURCES).find(s => s.url === source.url && source.excerpt.includes(s.text));
+      const text = known?.text ?? source.excerpt.slice(0, 400);
+      return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
+        text: JSON.stringify({ answersQuestion: true, sentences: [{ text, evidenceIds: [source.id] }] }) }] }] });
+    }
     if (body.text?.format?.name === 'guide_research_check') {
       const data = JSON.parse(body.input[1].content[0].text);
       return Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', status: 'completed', content: [{ type: 'output_text',
-        text: JSON.stringify({ verified: verify, evidenceIds: data.externalEvidence.map(e => e.id) }) }] }] });
+        text: JSON.stringify({ verified: verify, reason: verify ? 'supported' : 'unsupported_claim', evidenceIds: data.externalEvidence.map(e => e.id) }) }] }] });
     }
     if (body.tools?.length && body.tools[0].filters.allowed_domains.length > 1) {
       const question = JSON.parse(body.input[1].content[0].text).technicalQuestion;

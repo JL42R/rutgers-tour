@@ -9,6 +9,8 @@ import { ZoneManager } from './zones.js';
 import { NPCManager } from './npc.js';
 import { Dialogue } from './dialogue.js';
 import { InteractionTracker } from './interaction-tracker.js';
+import { TourCompletion } from './tour-completion.js';
+import { TourFeedback } from './tour-feedback.js';
 import { RoomNavigation } from './room-navigation.js';
 import { npcGuidance } from './npc-guidance.js';
 import { room116ArrivalPosition } from './room116-arrival.js';
@@ -57,6 +59,17 @@ controls.touchNavigation = new TouchNavigation(
   { onActivate: () => tracker.collapse(), onModeChange: () => dialogue.refreshControlInstructions() }
 );
 const roomNavigation = new RoomNavigation({ controls, dialogue, tracker });
+const tourCompletion = new TourCompletion({ tracker, controls, dialogue, roomNavigation,
+  dialog: document.getElementById('tour-completion'), button: document.getElementById('tour-completion-continue'),
+  confetti: document.getElementById('tour-completion-confetti'),
+  storage: { getItem: key => window.localStorage.getItem(key),
+    setItem: (key, value) => window.localStorage.setItem(key, value),
+    removeItem: key => window.localStorage.removeItem(key) } });
+let completionReady = false;
+const feedback = new TourFeedback({ controls, dialogue, roomNavigation, tourCompletion,
+  dialog: document.getElementById('tour-feedback'), openButton: document.getElementById('feedback-open'),
+  closeButton: document.getElementById('feedback-close'), frame: document.getElementById('feedback-frame'),
+  isSwitching: () => zoneSwitchInProgress || !completionReady });
 const npcs = new NPCManager(scene, dialogue, {
   talkButton: document.getElementById('touch-talk'),
   isCompleted: (npcId) => tracker.completedNpcIds.has(npcId),
@@ -80,7 +93,7 @@ dialogue.onComplete = (npcId) => {
   console.log('[NPC completed]', npcId);
   tracker.complete(npcId);
 };
-tracker.onReset = () => dialogue.completedNpcIds.clear();
+tracker.onReset = () => { dialogue.completedNpcIds.clear(); tourCompletion.reset(); };
 
 // Use one hosted client for all configured stops. The automatic welcome stays scripted.
 function configureTourQuestionProvider(config) {
@@ -165,6 +178,7 @@ async function init() {
       controls.yaw = THREE.MathUtils.degToRad(startZone.spawnYaw);
     }
     await startInitialWelcome(startZone);
+    completionReady = true;
   } catch (err) {
     console.error('World failed to load:', err);
     loadingEl.firstElementChild.textContent = 'Failed to load — check the console (F12).';
@@ -262,7 +276,9 @@ renderer.setAnimationLoop(() => {
     }
   }
 
-  roomNavigation.update(camera.position, controls.yaw, zones.current?.id, zoneSwitchInProgress);
+  roomNavigation.update(camera.position, controls.yaw, zones.current?.id, zoneSwitchInProgress || tourCompletion.isOpen || feedback.isOpen);
+  feedback.update();
+  tourCompletion.update({ ready: completionReady, switching: zoneSwitchInProgress || feedback.isOpen });
   npcs.update(camera.position, controls.yaw, controls.pitch);
   room116Editor?.update?.();
   renderer.render(scene, camera);

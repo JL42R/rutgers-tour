@@ -29,8 +29,8 @@ const create = () => new Miniflare(convertV4MiniflareOptions({ workers: [{ name:
       headers: Object.fromEntries(request.headers), ...(request.method === 'POST' ? { body: await request.text() } : {}) });
   } }], resourcePersistencePath: path, telemetry: { enabled: false } }));
 let runtime = create(), id = 0;
-const ask = (question, proof, context = []) => runtime.dispatchFetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist', {
-  method: 'POST', headers: { Origin: 'https://jl42r.github.io', 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1',
+const ask = (question, proof, context = [], clientIp = '192.0.2.1') => runtime.dispatchFetch('https://rutgers-core-guide.hhe7.workers.dev/guide-assist', {
+  method: 'POST', headers: { Origin: 'https://jl42r.github.io', 'Content-Type': 'application/json', 'CF-Connecting-IP': clientIp,
     ...(proof ? { 'X-Guide-Turnstile': proof } : {}) }, body: JSON.stringify({ request: { schemaVersion: '1.1', requestId: 'technical-' + (++id), question,
       temporaryContext: { topicIds: context, specialistNpcIds: [], destinationZoneIds: [] } }, webConsent: true,
       ...(automatic ? { researchAuthorization: GUIDE_RESEARCH_AUTHORIZATION, previousQuestion: null } : {}) })
@@ -39,20 +39,25 @@ try {
   assert.equal((await ask('Explain Gaussian splatting', null)).status, 403); assert.equal(calls.length, 0);
   const mixed = await (await ask('How does the Room 116 folding machine work? Give a general technical explanation.', 'mixed-proof')).json();
   assert.equal(mixed.status, 'answered'); assert.equal(mixed.approvedLocal.topicId, 'continuous-sheet-folding');
-  assert.equal(calls.length, automatic ? 3 : 2); assert.equal(sourceCalls.length, 1);
-  assert.equal((await ask('Explain Gaussian splatting', 'mixed-proof')).status, 403); assert.equal(calls.length, automatic ? 3 : 2);
+  assert.equal(calls.length, automatic ? 4 : 2); assert.equal(sourceCalls.length, 1);
+  assert.equal((await ask('Explain Gaussian splatting', 'mixed-proof')).status, 403); assert.equal(calls.length, automatic ? 4 : 2);
   await runtime.dispose(); runtime = create();
-  assert.equal((await ask('Explain Gaussian splatting', 'mixed-proof')).status, 403); assert.equal(calls.length, automatic ? 3 : 2);
+  assert.equal((await ask('Explain Gaussian splatting', 'mixed-proof')).status, 403); assert.equal(calls.length, automatic ? 4 : 2);
   for (const question of ['Explain Gaussian splatting', 'Compare PLA and PETG materials for 3D printing.', 'Explain additive manufacturing.']) {
     const result = await (await ask(question, 'technical-' + id)).json(); assert.equal(result.status, 'answered');
     assert.equal(result.verification, 'external-evidence-v1');
   }
   const calendar = await (await ask('When does the Rutgers Spring 2027 academic calendar semester begin?', 'calendar-proof')).json();
   assert.equal(calendar.status, 'answered'); assert.equal(calendar.sourcePolicy, 'rutgers-official-v1');
-  assert.equal(calls.length, automatic ? 15 : 9); assert.equal(sourceCalls.length, automatic ? 5 : 4);
+  assert.equal(calls.length, automatic ? 20 : 9); assert.equal(sourceCalls.length, automatic ? 5 : 4);
   if (automatic) {
     assert.equal(calendar.researchVerification, 'retrieved-evidence-v1');
-    const local = await ask('How does the folding machine operate?', 'local-proof');
+    // Five research questions use this client's unchanged 20-provider/minute
+    // allowance. Confirm it fails closed; test local answers with another visitor.
+    const limited = await ask('How does the folding machine operate?', 'rate-proof');
+    assert.equal(limited.headers.get('X-Guide-Provider-Calls'), '0');
+    assert.equal(limited.headers.get('X-Guide-Failure-Reason'), 'durable_limit');
+    const local = await ask('How does the folding machine operate?', 'local-proof', [], '192.0.2.2');
     assert.equal(local.headers.get('X-Guide-Provider-Calls'), '2');
     assert.equal(local.headers.get('X-Guide-Generation'), 'succeeded');
     assert.equal(local.headers.get('X-Guide-Verification'), 'passed');
