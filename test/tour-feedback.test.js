@@ -48,5 +48,9 @@ test('feedback markup has the approved form, fallback, accessible controls, and 
   assert.match(html, /id="feedback-external"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   assert.match(html, /#tour-feedback[^\n]*100dvh/); assert.match(html, /#feedback-frame[^\n]*flex: 1 1 auto/);
   assert.match(html, /body\[data-touch-navigation\] #feedback-open[^\n]*top:/);
+  assert.match(html, /#feedback-open \{[^\n]*right: 16px; bottom: 16px;[^\n]*font-size: 13px/);
+  assert.match(html, /body:has\(#dialogue\.open\) #feedback-open \{ display: none; \}/);
+  assert.match(html, /body\[data-touch-navigation\]:has\(#room-direction:not\(\[hidden\]\)\) #feedback-open/);
+  assert.match(html, /body\[data-touch-navigation\] #feedback-open[^\n]*min-height: 44px/);
   assert.doesNotMatch(html, /height="1382"/);
 });

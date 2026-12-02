@@ -4,6 +4,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-02
 
+### Feedback button placement
+- Moved the desktop Feedback button to the lower-right HUD and adjusted its styling and touch placement to avoid active overlays.
+
 ### Hallway welcome room selection
 - Let visitors choose either room or independent exploration after Reagan's welcome, and mention the Feedback button in the tour instructions.
 
