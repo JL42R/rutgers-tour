@@ -52,6 +52,38 @@ test('Room 116 sign faces hallway -X, centers on opening and matches existing he
   assert(sign.position[2]+sign.size[0]/2<room.walkingBoundary.doorway.openingZ[1]);
 });
 
+test('Room 116 interior hallway sign faces visitors and uses the existing sign renderer',()=>{
+  assert.equal(room.signs.length,1);
+  const exit=room.signs[0], printingExit=printing.signs.find(s=>s.id==='hallway-exit-sign');
+  assert.equal(exit.id,'project-studio-hallway-exit-sign');
+  assert.equal(exit.title,'HALLWAY');
+  assert.equal(exit.subtitle,'Walk through this door to return to the hallway');
+  assert.deepEqual(exit.size,printingExit.size);
+  assert(exit.position[0]>d3.plane); assert.equal(exit.position[1],sign.position[1]);
+  const midpointZ=(room.walkingBoundary.doorway.openingZ[0]+room.walkingBoundary.doorway.openingZ[1])/2;
+  const midpointX=b.origin.x+(midpointZ-b.origin.z)*b.left.x/b.left.z;
+  const exitLocal=room116Coordinates({x:exit.position[0],z:exit.position[2]},b);
+  const midpointLocal=room116Coordinates({x:midpointX,z:midpointZ},b);
+  near(exitLocal.left,midpointLocal.left,1e-12);
+  near(exitLocal.forward,0.6554043076021322,1e-12);
+  const normal=new THREE.Vector3(0,0,1).applyEuler(new THREE.Euler(...exit.rotation.map(THREE.MathUtils.degToRad)));
+  near(normal.x,1,1e-12);near(normal.z,0,1e-12);
+  const calls=[],previous=globalThis.document, group=new THREE.Group(), before=structuredClone(room);
+  globalThis.document={createElement(){const context={fillRect(...a){calls.push(['fillRect',this.fillStyle,...a]);},strokeRect(...a){calls.push(['strokeRect',this.strokeStyle,...a]);},fillText(...a){calls.push(['text',this.font,...a]);}};return {getContext(){return context;}};}};
+  try {
+    ZoneManager.prototype.buildSigns.call({},group,room);
+    assert.deepEqual(room,before); assert.equal(group.children.length,1);
+    const mesh=group.children[0]; assert.equal(mesh.name,'sign-project-studio-hallway-exit-sign');
+    assert.deepEqual(mesh.position.toArray(),exit.position);assert.equal(mesh.material.side,THREE.FrontSide);
+    assert.equal(mesh.material.depthTest,true);assert.equal(mesh.geometry.parameters.width,printingExit.size[0]);
+    assert.equal(mesh.geometry.parameters.height,printingExit.size[1]);
+    assert(calls.some(c=>c[0]==='fillRect'&&c[1]==='#ffffff'));
+    assert(calls.some(c=>c[0]==='strokeRect'&&c[1]==='#cc0033'));
+    assert(calls.some(c=>c[0]==='text'&&c[1]==='bold 72px system-ui, sans-serif'&&c[2]===exit.title));
+    assert(calls.some(c=>c[0]==='text'&&c[1]==='44px system-ui, sans-serif'&&c[2]===exit.subtitle));
+  } finally {globalThis.document=previous;for(const mesh of group.children){mesh.geometry.dispose();mesh.material.map.dispose();mesh.material.dispose();}}
+});
+
 test('actual existing sign renderer retains white/red styling, fits title and adds no collisions',()=>{
   const calls=[],canvases=[],original=globalThis.document;
   globalThis.document={createElement(tag){assert.equal(tag,'canvas');const context={fillRect(...args){calls.push(['fillRect',this.fillStyle,...args]);},strokeRect(...args){calls.push(['strokeRect',this.strokeStyle,...args]);},fillText(...args){calls.push(['text',this.font,...args]);}};const canvas={getContext(){return context;}};canvases.push(canvas);return canvas;}};
