@@ -1,18 +1,27 @@
-# Room 116 placeholder positioning
+# Room 116 NPC positioning
 
-P1-P6 are temporary project conversations. All six count in Tour Progress
-(12 conversations overall); Room 116 starts at 0/6. Guidance follows Project 1
-through Project 6, skipping completed stops. All six user-reviewed positions are
-now saved in `public/zones.json`, including P6, and load without editor mode.
-P2/P3 are beyond the configured left physical edge, P4 is beyond the far edge;
-P1/P6 are outside the valid player-centre area. All six have reachable E approach
-positions in solver-based checks. Visual wall/splat occlusion still needs Chrome
-review; the user coordinates were preserved exactly.
+All six guides count in Tour Progress (12 conversations overall). Guidance follows
+visible P1 through P6, skipping completed stops. The user-approved editor export
+is saved in `public/zones.json` and loads without editor mode:
+
+| Marker | Guide | Stable ID | Position [x, y, z] |
+| --- | --- | --- | --- |
+| P1 | Max Powers | `room116-project-2` | [5.494041800093888, 1.65, 15.514646759904485] |
+| P2 | Dr. Elsayed | `room116-project-3` | [10.817052145679297, 1.65, 15.187573950030131] |
+| P3 | Dr. Hoang Pham | `room116-project-4` | [12.791565538453803, 1.65, 17.22390431058653] |
+| P4 | Dr. Zhimin Xi | `room116-project-1` | [12.809301118915126, 1.65, 18.508485432130648] |
+| P5 | Yulin Li | `room116-project-5` | [11.359993907018975, 1.75, 20.47323220715301] |
+| P6 | Dr. Tuğrul Özel | `room116-project-6` | [2.9601283961821645, 1.65, 19.289295604117655] |
+
+All six have reachable interaction points in the solver audit. The 2 m radii
+overlap for P2/P3, P2/P4, P3/P4, P3/P5 and P4/P5. In particular, P3/P4 are
+1.285 m apart horizontally; inspect directional targeting and visual occlusion
+in Chrome. The solver audit does not prove visual visibility.
 
 ## Placement targets and archived original coordinates
 
-These equipment descriptions are user-provided placement cues, not verified
-technical specifications or approved dialogue content.
+This historical table records the original editor baseline and old placement
+cues. Its project numbers are stable internal IDs, not current marker numbers.
 
 | NPC | Target | Original position before saved placement [x, y, z] |
 | --- | --- | --- |
@@ -27,7 +36,8 @@ technical specifications or approved dialogue content.
 
 Run `node dev/room116-npc-placement-audit.js` in PowerShell to print each NPC's
 original/corrected arrays, movement distance, reason and reachable approach point.
-The saved report is `docs/ROOM116_NPC_ACCESSIBILITY_REPORT.json`.
+The older saved `docs/ROOM116_NPC_ACCESSIBILITY_REPORT.json` is historical and
+does not describe the current coordinates; use the command for current results.
 
 All six saved markers are accessible under the keep-if-interactable rule, so no
 coordinate correction is necessary. A marker can be outside the player walking
@@ -52,11 +62,11 @@ It uses camera position and yaw, never raycasts against Gaussian splats.
 1. Run `npm.cmd run dev` in PowerShell.
 2. Open the URL Vite prints with `?debugRoom116NPCs=1`, for example
    `http://localhost:5173/?debugRoom116NPCs=1`.
-3. Finish/close the welcome and enter Room 116 normally. Walk near the soccer
-   ball machine and face its green robotic components.
+3. Finish/close the welcome and enter Room 116 normally. Walk near the desired
+   project and face the intended marker location.
 4. Press **O** to open the editor and release the mouse. Alternatively, press
    Escape to release pointer lock, then click **Position Room 116 NPCs (O)**.
-5. Select **P1 - Soccer Ball Machine**. Click **Place 1 m Ahead**. The real P1
+5. Select the desired guide. Click **Place 1 m Ahead**. Its real
    marker immediately moves one metre ahead of your current facing direction,
    initially at eye height. **Place Here** instead uses your standing location.
 6. Click **Forward / Back / Left / Right** to move the marker by 10 cm per click,
@@ -70,9 +80,7 @@ It uses camera position and yaw, never raycasts against Gaussian splats.
    exports all six entries together, so repeat after further changes. **Copy
    Positions** copies the same JSON; if clipboard permission fails, the read-only
    export is selected so Ctrl+C works.
-9. Repeat for P2 (overhead-rail apparatus), P3 (red-frame folding machine),
-   P4 (simulator monitor/seat), P5 (scanner/printer by green panel), and P6
-   (blue arms on the worktable, not chairs). P6 now has a saved marker. If a future draft has a null position, either
+9. Repeat for the other guides. If a future draft has a null position, either
    Place button creates its actual interactive sprite.
 10. Send the final downloaded JSON to Codex after visual review. Codex can apply
     each entry's `position` to its matching NPC ID in `public/zones.json`.
@@ -97,13 +105,8 @@ record to the console as an optional diagnostic; it is not needed for placement.
 
 The saved coordinates are covered by `test/room116-npc-positions.test.js`.
 
-Each placeholder has its own `public/dialogue/room116-project-N.json`. Currently
-its `start` node contains only the agreed placeholder message, giving the normal
-Close button and Escape behavior. When approved content is ready, add `choices`
-arrays with `{ "label": "...", "next": "node-id" }` entries and matching nodes,
-following the existing Johnny/Vishan three-choice format. Preserve each NPC ID
-to retain saved completion and room-local checklist order. Completion of a
-placeholder conversation does not establish approval of future project content.
+Each guide has a scripted dialogue file keyed by its stable NPC ID. Preserve the
+IDs and file paths to retain saved completion and room-local checklist order.
 
 Validate after editing positions:
 

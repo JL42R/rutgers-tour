@@ -228,7 +228,7 @@
           "portrait": "./portraits/room116/max.jpg",
           "markerImage": "./portraits/room116/max.jpg",
           "markerFrame": [0, 0, 676],
-          "position": [2.9760467734269613, 1.75, 16.30298825508666],
+          "position": [5.494041800093888, 1.65, 15.514646759904485],
           "radius": 2.0,
           "dialogueFile": "./dialogue/room116-project-2.json"
         },
@@ -240,7 +240,7 @@
           "portrait": "./portraits/room116/Elsayed.jpg",
           "markerImage": "./portraits/room116/Elsayed.jpg",
           "markerFrame": [-187, -65, 1050, "#16372c"],
-          "position": [6.498525114733146, 1.65, 15.627480887419985],
+          "position": [10.817052145679297, 1.65, 15.187573950030131],
           "radius": 2.0,
           "dialogueFile": "./dialogue/room116-project-3.json"
         },
@@ -253,7 +253,7 @@
           "portrait": "./portraits/room116/pham.jpg",
           "markerImage": "./portraits/room116/pham.jpg",
           "markerFrame": [0, 0, 499],
-          "position": [10.696601570542061, 1.65, 14.787731603294203],
+          "position": [12.791565538453803, 1.65, 17.22390431058653],
           "radius": 2.0,
           "dialogueFile": "./dialogue/room116-project-4.json"
         },
@@ -266,7 +266,7 @@
           "portrait": "./portraits/room116/zhimin.jpg",
           "markerImage": "./portraits/room116/zhimin.jpg",
           "markerFrame": [0, 0, 499],
-          "position": [12.665069684308186, 1.65, 17.297893383059034],
+          "position": [12.809301118915126, 1.65, 18.508485432130648],
           "radius": 2.0,
           "dialogueFile": "./dialogue/room116-project-1.json"
         },

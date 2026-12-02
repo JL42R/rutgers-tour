@@ -4,6 +4,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-02
 
+### Room 116 NPC positioning
+- Saved the user-approved P1–P4 marker positions exported from the placement editor; P5 and P6 remain unchanged.
+
 ### Room 116 project order
 - Reordered the six project displays and existing marker positions while keeping NPC IDs, dialogue paths, and saved completion identities stable.
 
