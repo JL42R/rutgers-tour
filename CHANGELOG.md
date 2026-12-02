@@ -13,6 +13,9 @@ Newest entry first. This records what changed and when — for schedule and gate
 ### Room 116 collaborative robotics guide
 - Replaced the P6 dialogue and identity with the approved Dr. Tuğrul Özel conversation, retaining its existing portrait and placement.
 
+### Room 116 hallway sign
+- Added an interior hallway exit sign at the Room 116 doorway using the existing doorway sign renderer.
+
 ## 2026-12-01
 
 ### Room 116 collaborative robotics guide
