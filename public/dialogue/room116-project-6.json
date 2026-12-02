@@ -1,11 +1,477 @@
 {
   "npc": "room116-project-6",
-  "name": "Room 116 Project 6",
+  "name": "Dr. Tuğrul Özel",
   "nodes": {
     "start": {
-      "text": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!",
-      "completion": false,
-      "completionOnClose": true
+      "text": "Hello! It's nice to meet you. I'm Dr. Tuğrul Özel, a professor here in the Industrial and Systems Engineering department.",
+      "choices": [
+        {
+          "label": "What does your research focus on?",
+          "next": "research"
+        },
+        {
+          "label": "Could you tell me about these robots?",
+          "next": "main"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "research": {
+      "text": "My research focuses on advanced manufacturing, automation, and computational modeling. I also direct the Manufacturing and Automation Research Laboratory here at Rutgers.",
+      "choices": [
+        {
+          "label": "What kind of work do you do there?",
+          "next": "research2"
+        },
+        {
+          "label": "How does your research relate to these robots?",
+          "next": "main"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "research2": {
+      "text": "Much of my work involves understanding how we can use technology to make manufacturing processes more efficient, precise, and reliable.",
+      "choices": [
+        {
+          "label": "How does that apply to these robotic arms?",
+          "next": "main"
+        },
+        {
+          "label": "How is AI used in manufacturing?",
+          "next": "ai"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "main": {
+      "text": "The robotic arms you see here are a good example of how manufacturing and automation come together. There's quite a bit of engineering behind even a seemingly simple robotic movement.",
+      "choices": [
+        {
+          "label": "How are robotic arms used in manufacturing?",
+          "next": "applications"
+        },
+        {
+          "label": "What makes these robots collaborative?",
+          "next": "collaboration"
+        },
+        {
+          "label": "How does this relate to ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "applications": {
+      "text": "Robotic arms are commonly used for assembly, material handling, welding, and inspection. They're particularly valuable in processes that require a high degree of precision and repeatability.",
+      "choices": [
+        {
+          "label": "Could you give me an example?",
+          "next": "precision"
+        },
+        {
+          "label": "Why not automate everything?",
+          "next": "automation"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "precision": {
+      "text": "Of course. Consider assembling an electronic component. A very small error in its placement could affect the performance of the entire product.",
+      "choices": [
+        {
+          "label": "How would a robot help with that?",
+          "next": "precision2"
+        },
+        {
+          "label": "How do engineers decide what to automate?",
+          "next": "decision"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "precision2": {
+      "text": "A properly configured robot can repeat that movement with very little variation. This helps manufacturers maintain consistent quality across thousands of products.",
+      "choices": [
+        {
+          "label": "Does that eliminate defects?",
+          "next": "quality"
+        },
+        {
+          "label": "Is automation always worth the investment?",
+          "next": "automation"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "quality": {
+      "text": "Not entirely. A robot can repeat an incorrect movement just as consistently as a correct one. That's an important distinction.",
+      "choices": [
+        {
+          "label": "How do engineers prevent that?",
+          "next": "quality2"
+        },
+        {
+          "label": "That's an interesting way to think about it.",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "quality2": {
+      "text": "We still need to understand the process, monitor its performance, and identify sources of variation. Automation and quality control are most effective when they work together.",
+      "choices": [
+        {
+          "label": "How does AI help with that?",
+          "next": "ai"
+        },
+        {
+          "label": "What other factors do engineers consider?",
+          "next": "decision"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "automation": {
+      "text": "That's a very good question. Automation is not necessarily the best solution for every manufacturing process.",
+      "choices": [
+        {
+          "label": "When would manual work be better?",
+          "next": "automation2"
+        },
+        {
+          "label": "How do engineers make that decision?",
+          "next": "decision"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "automation2": {
+      "text": "For example, if you're producing thousands of identical components, investing in automation may make sense. If you're producing a small number of highly customized products, manual assembly may offer greater flexibility.",
+      "choices": [
+        {
+          "label": "How would a company evaluate that investment?",
+          "next": "decision"
+        },
+        {
+          "label": "Could people and robots work together instead?",
+          "next": "collaboration"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "decision": {
+      "text": "We evaluate the investment cost, production volume, labor requirements, quality, and expected improvements. A technically impressive solution is not always the most economically practical one.",
+      "choices": [
+        {
+          "label": "Is that something industrial engineers specialize in?",
+          "next": "ise"
+        },
+        {
+          "label": "That's really interesting!",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "collaboration": {
+      "text": "Traditional industrial robots often operate in isolated workspaces. Collaborative robotic applications, on the other hand, are designed to allow people and robots to work together under appropriate conditions.",
+      "choices": [
+        {
+          "label": "What would that look like in manufacturing?",
+          "next": "collaboration2"
+        },
+        {
+          "label": "How is safety considered?",
+          "next": "safety"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "collaboration2": {
+      "text": "Imagine an assembly workstation where a robot positions a heavy component while a person performs a more delicate operation that requires judgment and dexterity.",
+      "choices": [
+        {
+          "label": "What are the advantages of working together?",
+          "next": "collaboration3"
+        },
+        {
+          "label": "Wouldn't working near a robot be dangerous?",
+          "next": "safety"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "collaboration3": {
+      "text": "Rather than replacing the person entirely, we're combining the strengths of both. The robot provides consistency, while the person provides adaptability and decision-making.",
+      "choices": [
+        {
+          "label": "How do engineers ensure everyone's safety?",
+          "next": "safety"
+        },
+        {
+          "label": "How do we measure whether this improves production?",
+          "next": "ise"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "safety": {
+      "text": "Safety is fundamental. Engineers must consider the robot's movements, speed, forces, tooling, and the environment in which it operates.",
+      "choices": [
+        {
+          "label": "Are all collaborative robots automatically safe?",
+          "next": "safety2"
+        },
+        {
+          "label": "How does this relate to industrial engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "safety2": {
+      "text": "Simply calling a robot collaborative does not make every application safe. The entire workstation must be evaluated before people and robots can work together safely.",
+      "choices": [
+        {
+          "label": "How do engineers evaluate the entire system?",
+          "next": "ise"
+        },
+        {
+          "label": "That makes a lot of sense.",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "Industrial engineering is particularly interesting because we look beyond the individual machine. We study how that machine interacts with the rest of the production system.",
+      "choices": [
+        {
+          "label": "Could you give me an example?",
+          "next": "bottleneck"
+        },
+        {
+          "label": "How is AI used in manufacturing?",
+          "next": "ai"
+        },
+        {
+          "label": "How do engineers choose what to automate?",
+          "next": "decision"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck": {
+      "text": "Suppose a robotic arm completes an operation every five seconds, but the following workstation requires twenty seconds to process the same component.",
+      "choices": [
+        {
+          "label": "What if we made the robot even faster?",
+          "next": "bottleneck2"
+        },
+        {
+          "label": "Which operation should we improve?",
+          "next": "bottleneck3"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck2": {
+      "text": "Even if we improve the robot's cycle time to three seconds, the overall production rate will remain limited by the slower workstation, assuming those are the two limiting operations.",
+      "choices": [
+        {
+          "label": "So speeding up the robot doesn't help?",
+          "next": "bottleneck3"
+        },
+        {
+          "label": "Why is that important for industrial engineers?",
+          "next": "bottleneck4"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck3": {
+      "text": "Exactly. We may simply accumulate more inventory between the two operations. In this case, improving the bottleneck would be a more effective use of our resources.",
+      "choices": [
+        {
+          "label": "Is that why we study entire production systems?",
+          "next": "bottleneck4"
+        },
+        {
+          "label": "Can technology help identify these issues?",
+          "next": "ai"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bottleneck4": {
+      "text": "This is why understanding the system as a whole is so important. Improving individual components does not necessarily result in an improvement in overall system performance.",
+      "choices": [
+        {
+          "label": "How can AI help engineers?",
+          "next": "ai"
+        },
+        {
+          "label": "That's really interesting!",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ai": {
+      "text": "Modern manufacturing systems generate an enormous amount of data. Sensors can measure temperature, vibration, production rates, and other indicators of process performance.",
+      "choices": [
+        {
+          "label": "How is that data used?",
+          "next": "ai2"
+        },
+        {
+          "label": "Can that improve product quality?",
+          "next": "quality2"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ai2": {
+      "text": "Using computational models and machine learning, we can identify patterns that may be difficult to recognize through conventional observation alone.",
+      "choices": [
+        {
+          "label": "Could you give me an example?",
+          "next": "ai3"
+        },
+        {
+          "label": "What are the benefits for manufacturers?",
+          "next": "ai4"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ai3": {
+      "text": "Certainly. A change in a machine's vibration pattern might indicate that a component is beginning to wear, even before a visible defect or equipment failure occurs.",
+      "choices": [
+        {
+          "label": "How would that help a manufacturer?",
+          "next": "ai4"
+        },
+        {
+          "label": "That's fascinating!",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ai4": {
+      "text": "Identifying these changes early can help engineers plan maintenance, reduce downtime, and maintain product quality. These are some of the ideas behind smart manufacturing.",
+      "choices": [
+        {
+          "label": "How does that affect the overall production system?",
+          "next": "ise"
+        },
+        {
+          "label": "That's something I'd like to learn more about!",
+          "next": "encourage"
+        },
+        {
+          "label": "I'd like to keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "encourage": {
+      "text": "I'm glad you find it interesting. Manufacturing is a constantly evolving field, and there are many opportunities to bring together engineering, mathematics, and emerging technologies.",
+      "choices": [
+        {
+          "label": "Could you tell me more about the robotic arms here?",
+          "next": "main"
+        },
+        {
+          "label": "What else can industrial engineers do?",
+          "next": "ise"
+        },
+        {
+          "label": "Thank you! I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "text": "It was a pleasure speaking with you. I hope you enjoy exploring the other projects and seeing the different ways industrial engineering can be applied.",
+      "completion": true
     }
   }
 }

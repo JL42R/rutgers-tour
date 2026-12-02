@@ -1,11 +1,303 @@
 {
   "npc": "room116-project-1",
-  "name": "Room 116 Project 1",
+  "name": "Dr. Zhimin Xi",
   "nodes": {
     "start": {
-      "text": "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!",
-      "completion": false,
-      "completionOnClose": true
+      "text": "Hello! I'm Dr. Zhimin Xi, an Associate Professor and Graduate Director here in the ISE department. My research focuses on reliability engineering, particularly in autonomous vehicles and robotic systems.",
+      "choices": [
+        {
+          "label": "It's nice to meet you, Professor.",
+          "next": "introduction"
+        },
+        {
+          "label": "What does your research involve?",
+          "next": "research"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "introduction": {
+      "text": "Have you seen a robot like this before? This is Spot, developed by Boston Dynamics. An interesting question to consider is why engineers would design a robot with four legs rather than simply using wheels.",
+      "choices": [
+        {
+          "label": "Why would legs be better than wheels?",
+          "next": "legs"
+        },
+        {
+          "label": "What is Spot designed to do?",
+          "next": "applications"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "research": {
+      "text": "I study how autonomous systems can perform reliably under uncertain conditions. Designing a robot that works is one thing. Designing one that continues to work when its environment changes is an entirely different problem.",
+      "choices": [
+        {
+          "label": "How does that relate to this robot?",
+          "next": "introduction"
+        },
+        {
+          "label": "What makes autonomous systems unreliable?",
+          "next": "failure"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "legs": {
+      "text": "Wheels are very efficient on a flat surface. But what happens when the robot encounters stairs, debris, or uneven terrain? Four legs provide greater flexibility, although they also introduce more complexity into the system.",
+      "choices": [
+        {
+          "label": "How does it maintain its balance?",
+          "next": "balance"
+        },
+        {
+          "label": "Is a four-legged robot always better?",
+          "next": "tradeoffs"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "applications": {
+      "text": "Spot is a mobile robotic platform that can carry sensors, navigate difficult environments, and collect information. Rutgers researchers have explored its use in infrastructure inspection and maintenance.",
+      "choices": [
+        {
+          "label": "Why use a robot for inspections?",
+          "next": "safety"
+        },
+        {
+          "label": "Can it operate on its own?",
+          "next": "autonomy"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "balance": {
+      "text": "The robot uses feedback from its sensors to continuously adjust its movement. Think about walking yourself. You make small corrections without even noticing. A robot must make those corrections through its control system.",
+      "choices": [
+        {
+          "label": "What happens if a sensor fails?",
+          "next": "failure"
+        },
+        {
+          "label": "How does it navigate autonomously?",
+          "next": "autonomy"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "tradeoffs": {
+      "text": "Not necessarily. You have to consider the environment, energy consumption, cost, and reliability. A more advanced design is not always a better engineering solution.",
+      "choices": [
+        {
+          "label": "How would you compare the designs?",
+          "next": "metrics"
+        },
+        {
+          "label": "Where would Spot be useful?",
+          "next": "applications"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "safety": {
+      "text": "Imagine inspecting a damaged bridge or entering an unsafe construction site. Rather than exposing a person to those conditions, a robot could carry inspection equipment and collect data.",
+      "choices": [
+        {
+          "label": "What kind of data can it collect?",
+          "next": "data"
+        },
+        {
+          "label": "Does automation completely replace the worker?",
+          "next": "human_role"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "autonomy": {
+      "text": "Spot can perform certain tasks autonomously, but autonomy does not mean it can handle every possible situation. Engineers still need to consider how it responds when something unexpected happens.",
+      "choices": [
+        {
+          "label": "What could go wrong?",
+          "next": "failure"
+        },
+        {
+          "label": "How would you test its autonomy?",
+          "next": "testing"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "failure": {
+      "text": "Suppose one sensor gives incorrect information. Does the robot recognize the error, or does it continue making decisions based on that information? A system can appear to be working while making the wrong decision.",
+      "choices": [
+        {
+          "label": "How could engineers prevent that?",
+          "next": "reliability"
+        },
+        {
+          "label": "How would you test its reliability?",
+          "next": "testing"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "metrics": {
+      "text": "First, decide what the robot needs to accomplish. Then compare factors such as task completion time, energy usage, failure rates, and operating costs. Without defining the objective, how can you decide which design is better?",
+      "choices": [
+        {
+          "label": "Is that where ISE comes in?",
+          "next": "ise"
+        },
+        {
+          "label": "How would you collect those measurements?",
+          "next": "testing"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "data": {
+      "text": "Depending on its configuration, Spot can carry cameras, thermal imaging equipment, and other inspection sensors. But collecting more data is not necessarily useful unless that data helps you make a better decision.",
+      "choices": [
+        {
+          "label": "How does that connect to industrial engineering?",
+          "next": "ise"
+        },
+        {
+          "label": "What happens if the data is inaccurate?",
+          "next": "failure"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "human_role": {
+      "text": "Not every task needs to be fully automated. The question is which tasks the robot can perform better or more safely, and which still require human judgment. We need to design the entire system, not just the robot.",
+      "choices": [
+        {
+          "label": "How do engineers make that decision?",
+          "next": "metrics"
+        },
+        {
+          "label": "What is the role of ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "testing": {
+      "text": "I would not test it only under ideal conditions. Change the terrain, introduce obstacles, and repeat the same task under different circumstances. One successful demonstration does not establish reliability.",
+      "choices": [
+        {
+          "label": "How could we improve its reliability?",
+          "next": "reliability"
+        },
+        {
+          "label": "What can ISE students learn from this?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "reliability": {
+      "text": "Engineers can incorporate fault detection, redundant information, and strategies for responding safely to unexpected conditions. Of course, every additional component introduces its own cost and potential failure modes.",
+      "choices": [
+        {
+          "label": "So there is always a tradeoff?",
+          "next": "tradeoffs"
+        },
+        {
+          "label": "How does this relate to ISE?",
+          "next": "ise"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "ise": {
+      "text": "As industrial and systems engineers, we look beyond whether the robot can move. We consider whether the entire system is reliable, efficient, safe, and capable of meeting its intended objective. Automation is only one part of that problem.",
+      "choices": [
+        {
+          "label": "What's the most important thing to remember?",
+          "next": "takeaway"
+        },
+        {
+          "label": "Can we revisit how Spot works?",
+          "next": "applications"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "takeaway": {
+      "text": "When you look at an automated system, don't just ask what it can do. Ask under what conditions it can do it, how consistently it can do it, and what happens when those conditions change. Those are the questions that lead to better engineering.",
+      "choices": [
+        {
+          "label": "Thank you, Professor!",
+          "next": "end"
+        },
+        {
+          "label": "I'd like to learn more about its reliability.",
+          "next": "failure"
+        },
+        {
+          "label": "Thanks, Professor. I'll keep exploring.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "text": "Of course. As you explore the other projects, think about why each system was designed the way it was. Enjoy the rest of your tour.",
+      "completion": true
+    },
+    "end": {
+      "text": "You're welcome. Stay curious, and don't be afraid to question whether something can be done better.",
+      "completion": true
     }
   }
 }

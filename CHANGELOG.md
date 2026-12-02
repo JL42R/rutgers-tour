@@ -4,10 +4,38 @@ Newest entry first. This records what changed and when — for schedule and gate
 
 ## 2026-12-02
 
+### Room 116 NPC positioning
+- Saved the user-approved P1–P4 marker positions exported from the placement editor; P5 and P6 remain unchanged.
+
+### Room 116 project order
+- Reordered the six project displays and existing marker positions while keeping NPC IDs, dialogue paths, and saved completion identities stable.
+
+### Room 116 faculty portraits
+- Added the provided portraits for Dr. Zhimin Xi, Dr. Hoang Pham, and Dr. Tuğrul Özel to their dialogue and NPC markers.
+
+### Room 116 collaborative robotics guide
+- Replaced the P6 dialogue and identity with the approved Dr. Tuğrul Özel conversation, retaining its existing portrait and placement.
+
 ### Room 116 hallway sign
 - Added an interior hallway exit sign at the Room 116 doorway using the existing doorway sign renderer.
 
 ## 2026-12-01
+
+### Room 116 collaborative robotics guide
+- Added the approved Dr. Farzad Yousefian dialogue at P6, preserving the existing portrait, placement, radius, and tour behavior.
+
+
+### Room 116 MEshape guide
+- Added the approved Yulin Li scanner dialogue at P5, preserving the existing portrait, placement, radius, and tour functionality.
+
+
+### Room 116 driving simulator guide
+- Added the approved Dr. Hoang Pham scripted dialogue at P4, retaining its portrait, position, radius, and existing tour behavior.
+
+
+### Room 116 Spot guide
+- Replaced the P1 placeholder with the approved scripted Dr. Zhimin Xi guide and Spot dialogue, retaining its position and completion tracking.
+- Retained the existing P1 portrait pending a later portrait update.
 
 ### Explicit answer completeness and selected research evidence prepared locally
 - Integrated PR #100 at `f25a98f`, retaining its exact `DESIGN.md` and PR #99

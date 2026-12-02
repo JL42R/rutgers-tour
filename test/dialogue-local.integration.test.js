@@ -305,6 +305,169 @@ test('Bambu dialogue is independently accessible and its endings complete it', a
   assert.deepEqual(completed, [npc.id]);
 });
 
+test('Room 116 display order preserves stable identities, saved progress, and guidance', t => {
+  const { storage } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const npcs = config.zones.find(z => z.id === 'project-studio').npcs;
+  const expected = [
+    ['room116-project-2', 'Max Powers', 'max.jpg'],
+    ['room116-project-3', 'Dr. Elsayed', 'Elsayed.jpg'],
+    ['room116-project-4', 'Dr. Hoang Pham', 'pham.jpg'],
+    ['room116-project-1', 'Dr. Zhimin Xi', 'zhimin.jpg'],
+    ['room116-project-5', 'Yulin Li', 'yulin.jpeg'],
+    ['room116-project-6', 'Dr. Tuğrul Özel', 'ozel.jpg'],
+  ];
+  assert.equal(new Set(npcs.map(n => n.id)).size, 6);
+  npcs.forEach((npc, index) => {
+    const [id, name, image] = expected[index];
+    assert.equal(npc.id, id); assert.equal(npc.name, name); assert.equal(npc.markerLabel, `P${index + 1}`);
+    assert.equal(npc.dialogueFile, `./dialogue/${id}.json`);
+    assert.equal(npc.portrait, `./portraits/room116/${image}`); assert.equal(npc.markerImage, npc.portrait);
+    const script = JSON.parse(readFileSync(new URL('../public/' + npc.dialogueFile.slice(2), import.meta.url)));
+    assert.equal(script.npc, id); assert.equal(script.name, name);
+  });
+  storage.set(TOUR_PROGRESS_STORAGE_KEY, JSON.stringify(['room116-project-1', 'room116-project-3']));
+  const tracker = new InteractionTracker(); tracker.setConfig(config);
+  assert.deepEqual([...tracker.completedNpcIds].sort(), ['room116-project-1', 'room116-project-3']);
+  const room = tracker.zones.find(z => z.id === 'project-studio');
+  assert.deepEqual(room.npcs.map(n => n.id), expected.map(([id]) => id));
+  for (const [id] of expected.filter(([id]) => !tracker.completedNpcIds.has(id))) {
+    assert.equal(tracker.getNextUnfinishedNpcInZone('project-studio').npcId, id);
+    assert.equal(tracker.complete(id), true); assert.equal(tracker.complete(id), false);
+  }
+  assert.equal(tracker.getNextUnfinishedNpcInZone('project-studio'), null);
+  tracker.reset(); assert.equal(tracker.getNextUnfinishedNpcInZone('project-studio').npcId, expected[0][0]);
+});
+
+test('Dr. Xi Spot dialogue has a complete reachable graph and both endings award completion', async t => {
+  const { dialogue, doc } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const npc = config.zones.find(z => z.id === 'project-studio').npcs.find(n => n.id === 'room116-project-1');
+  const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-1.json', import.meta.url)));
+  assert.equal(npc.id, 'room116-project-1'); assert.equal(npc.name, 'Dr. Zhimin Xi');
+  assert.equal(npc.promptName, 'Dr. Xi'); assert.equal(npc.trackerLabel, 'Boston Dynamics Spot');
+  assert.equal(script.npc, npc.id); assert.equal(script.name, npc.name);
+  assert.equal(Object.keys(script.nodes).length, 19);
+  const visited = new Set(), queue = ['start'];
+  while (queue.length) {
+    const id = queue.shift(); if (visited.has(id)) continue;
+    assert.ok(script.nodes[id], id); visited.add(id);
+    for (const choice of script.nodes[id].choices ?? []) { assert.ok(script.nodes[choice.next], choice.next); queue.push(choice.next); }
+  }
+  assert.equal(visited.size, 19);
+  for (const [id, node] of Object.entries(script.nodes)) {
+    if (['bye', 'end'].includes(id)) { assert.equal(node.completion, true); continue; }
+    assert.equal(node.choices.length, 3); assert.equal(node.choices[2].next, 'bye');
+    assert.equal(node.choices[2].label, "Thanks, Professor. I'll keep exploring.");
+  }
+  const completed = []; dialogue.onComplete = id => completed.push(id);
+  dialogue.cache.set(npc.dialogueFile, script);
+  await dialogue.start(npc); doc.emitKey({ key: 'Escape', code: 'Escape' }); assert.deepEqual(completed, []);
+  await dialogue.start(npc); dialogue.showNode('bye'); dialogue.choicesEl.firstElementChild.click(); assert.deepEqual(completed, [npc.id]);
+  dialogue.completedNpcIds.clear(); completed.length = 0;
+  await dialogue.start(npc); dialogue.showNode('end'); dialogue.choicesEl.firstElementChild.click(); assert.deepEqual(completed, [npc.id]);
+});
+
+test('Dr. Pham driving simulator dialogue is reachable and both exits complete P3', async t => {
+  const { dialogue, doc } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const npc = config.zones.find(z => z.id === 'project-studio').npcs.find(n => n.id === 'room116-project-4');
+  const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-4.json', import.meta.url)));
+  assert.equal(npc.name, 'Dr. Hoang Pham'); assert.equal(npc.promptName, 'Dr. Pham');
+  assert.equal(npc.trackerLabel, 'Driving Simulation Platform'); assert.equal(script.npc, npc.id); assert.equal(script.name, npc.name);
+  assert.equal(Object.keys(script.nodes).length, 24);
+  const seen = new Set(), queue = ['start'];
+  while (queue.length) { const id = queue.shift(); if (seen.has(id)) continue; assert.ok(script.nodes[id], id); seen.add(id);
+    for (const choice of script.nodes[id].choices ?? []) { assert.ok(script.nodes[choice.next], choice.next); queue.push(choice.next); } }
+  assert.equal(seen.size, 24);
+  for (const [id, node] of Object.entries(script.nodes)) {
+    if (['bye', 'end'].includes(id)) { assert.equal(node.completion, true); continue; }
+    assert.equal(node.choices.length, 3); assert.equal(node.choices[2].next, 'bye');
+    assert.equal(node.choices[2].label, "Thanks, Professor. I'll keep exploring.");
+  }
+  const tracker = new InteractionTracker(); tracker.setConfig(config); const completed = [];
+  dialogue.onComplete = id => { completed.push(id); tracker.complete(id); }; dialogue.cache.set(npc.dialogueFile, script);
+  await dialogue.start(npc); doc.emitKey({ key: 'Escape', code: 'Escape' }); assert.deepEqual(completed, []);
+  await dialogue.start(npc); dialogue.choicesEl.children[2].click(); dialogue.choicesEl.firstElementChild.click();
+  assert.deepEqual(completed, [npc.id]); assert.equal(tracker.completedNpcIds.has(npc.id), true);
+  dialogue.completedNpcIds.clear(); completed.length = 0;
+  await dialogue.start(npc); dialogue.showNode('end'); dialogue.choicesEl.firstElementChild.click(); assert.deepEqual(completed, [npc.id]);
+});
+
+test('Yulin MEshape dialogue is reachable and both exits complete P5', async t => {
+  const { dialogue, doc } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const npc = config.zones.find(z => z.id === 'project-studio').npcs.find(n => n.id === 'room116-project-5');
+  const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-5.json', import.meta.url)));
+  assert.equal(npc.name, 'Yulin Li'); assert.equal(npc.promptName, 'Yulin Li');
+  assert.equal(npc.trackerLabel, 'MEshape 3D Scanner'); assert.equal(script.npc, npc.id); assert.equal(script.name, npc.name);
+  assert.equal(Object.keys(script.nodes).length, 26);
+  const seen = new Set(), queue = ['start'];
+  while (queue.length) { const id = queue.shift(); if (seen.has(id)) continue; assert.ok(script.nodes[id], id); seen.add(id);
+    for (const choice of script.nodes[id].choices ?? []) { assert.ok(script.nodes[choice.next], choice.next); queue.push(choice.next); } }
+  assert.equal(seen.size, 26);
+  for (const [id, node] of Object.entries(script.nodes)) {
+    if (['bye', 'end'].includes(id)) { assert.equal(node.completion, true); continue; }
+    assert.equal(node.choices.length, 3); assert.equal(node.choices[2].next, 'bye');
+    assert.equal(node.choices[2].label, "Thanks, Yulin! I'll keep exploring.");
+  }
+  const tracker = new InteractionTracker(); tracker.setConfig(config); const completed = [];
+  dialogue.onComplete = id => { completed.push(id); tracker.complete(id); }; dialogue.cache.set(npc.dialogueFile, script);
+  await dialogue.start(npc); doc.emitKey({ key: 'Escape', code: 'Escape' }); assert.deepEqual(completed, []);
+  await dialogue.start(npc); dialogue.choicesEl.children[2].click(); dialogue.choicesEl.firstElementChild.click();
+  assert.deepEqual(completed, [npc.id]); assert.equal(tracker.completedNpcIds.has(npc.id), true);
+  dialogue.completedNpcIds.clear(); completed.length = 0;
+  await dialogue.start(npc); dialogue.showNode('end'); dialogue.choicesEl.firstElementChild.click(); assert.deepEqual(completed, [npc.id]);
+});
+
+test('all Room 116 dialogue nodes and choices are reachable with completing endings', () => {
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  for (const npc of config.zones.find(z => z.id === 'project-studio').npcs) {
+    const script = JSON.parse(readFileSync(new URL('../public/' + npc.dialogueFile.slice(2), import.meta.url)));
+    assert.equal(script.npc, npc.id); const seen = new Set(), queue = ['start'];
+    while (queue.length) { const id = queue.shift(); if (seen.has(id)) continue; assert.ok(script.nodes[id], `${npc.id}: ${id}`); seen.add(id);
+      const node = script.nodes[id]; if (node.next) queue.push(node.next);
+      for (const choice of node.choices ?? []) if (choice.next) queue.push(choice.next); }
+    assert.equal(seen.size, Object.keys(script.nodes).length, npc.id);
+    if (npc.id !== 'room116-project-6') assert.equal(script.nodes.end.completion, true, npc.id);
+    assert.equal(script.nodes.bye.completion, true, npc.id);
+  }
+});
+
+test('Dr. Özel collaborative robotics graph and completion routes are valid', async t => {
+  const { dialogue, doc } = setup(t);
+  const config = JSON.parse(readFileSync(new URL('../public/zones.json', import.meta.url)));
+  const npc = config.zones.find(z => z.id === 'project-studio').npcs.find(n => n.id === 'room116-project-6');
+  const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-6.json', import.meta.url)));
+  assert.equal(npc.name, 'Dr. Tuğrul Özel'); assert.equal(npc.promptName, 'Dr. Özel');
+  assert.equal(npc.trackerLabel, 'Dr. Tuğrul Özel'); assert.equal(npc.dialogueFile, './dialogue/room116-project-6.json');
+  assert.equal(script.npc, npc.id); assert.equal(script.name, npc.name);
+  assert.equal(Object.keys(script.nodes).length, 28);
+  const reachable = (start, target) => {
+    const seen = new Set(), queue = [start];
+    while (queue.length) { const id = queue.shift(); if (seen.has(id)) continue; seen.add(id);
+      for (const choice of script.nodes[id].choices ?? []) { assert.ok(script.nodes[choice.next], `${id} -> ${choice.next}`); queue.push(choice.next); }
+    }
+    return target ? seen.has(target) : seen;
+  };
+  assert.equal(reachable('start').size, 28);
+  for (const [id, node] of Object.entries(script.nodes)) {
+    if (id === 'bye') { assert.equal(node.completion, true); continue; }
+    assert.ok(node.choices.some(choice => choice.next === 'bye' && /keep exploring/i.test(choice.label)), id);
+    assert.ok(node.choices.filter(choice => choice.next !== 'bye').length >= 2, id);
+    assert.ok(reachable(id, 'main'), `${id} cannot return to main discussion`);
+  }
+  const tracker = new InteractionTracker(); tracker.setConfig(config); const completed = [];
+  dialogue.onComplete = id => { completed.push(id); tracker.complete(id); }; dialogue.cache.set(npc.dialogueFile, script);
+  await dialogue.start(npc); doc.emitKey({ key: 'Escape', code: 'Escape' }); assert.deepEqual(completed, []);
+  await dialogue.start(npc); dialogue.choicesEl.children[2].click(); dialogue.choicesEl.firstElementChild.click();
+  assert.deepEqual(completed, [npc.id]); assert.equal(tracker.completedNpcIds.has(npc.id), true);
+  dialogue.completedNpcIds.clear(); completed.length = 0;
+  await dialogue.start(npc); dialogue.showNode('encourage'); dialogue.choicesEl.children[2].click();
+  assert.deepEqual(completed, []); dialogue.choicesEl.firstElementChild.click(); assert.deepEqual(completed, [npc.id]);
+  assert.equal(tracker.complete(npc.id), false);
+});
+
 test('Project 2 collector branches and completion preserve early exits', async t => {
   const { dialogue, doc } = setup(t);
   const script = JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-2.json', import.meta.url)));
@@ -400,7 +563,7 @@ test('Room 116 projects share terminal completion, ordered guidance, persistence
   assert.equal(manager.group.parent, manager.scene);
   const expectedText = "Hi! I'll be showing you one of the student projects in Room 116. More information about this project is coming soon!";
   for (const [i, npc] of studio.npcs.filter(npc => npc.position).entries()) {
-    assert.equal(npc.id, `room116-project-${i + 1}`);
+    assert.equal(npc.id, ['room116-project-2', 'room116-project-3', 'room116-project-4', 'room116-project-1', 'room116-project-5', 'room116-project-6'][i]);
     assert.equal(npc.markerLabel, `P${i + 1}`);
     assert.equal(npc.availability, undefined);
     assert.equal(npc.portrait, npc.markerImage);
@@ -420,9 +583,9 @@ test('Room 116 projects share terminal completion, ordered guidance, persistence
     assert.equal(manager.directionEl.hidden, true);
     doc.emitKey({ code: 'KeyE' }); await tick();
     assert.equal(dialogue.activeNpcId, npc.id);
-    assert.equal(dialogue.textEl.textContent, [ 'room116-project-2', 'room116-project-3' ].includes(npc.id) ? script.nodes.start.text : expectedText);
+    assert.equal(dialogue.textEl.textContent, [ 'room116-project-1', 'room116-project-2', 'room116-project-3', 'room116-project-4', 'room116-project-5', 'room116-project-6' ].includes(npc.id) ? script.nodes.start.text : expectedText);
     assert.equal(dialogue.isOpen, true);
-    if ([ 'room116-project-2', 'room116-project-3' ].includes(npc.id)) dialogue.showNode('end');
+    if ([ 'room116-project-1', 'room116-project-2', 'room116-project-3', 'room116-project-4', 'room116-project-5', 'room116-project-6' ].includes(npc.id)) dialogue.showNode(npc.id === 'room116-project-6' ? 'bye' : 'end');
     if (i % 2 && !script.nodes.start.completionOnClose) doc.emitKey({ key: 'Escape', code: 'Escape' });
     else dialogue.choicesEl.firstElementChild.click();
     assert.equal(dialogue.isOpen, false);
@@ -466,7 +629,7 @@ test('Room 116 projects share terminal completion, ordered guidance, persistence
   assert.equal(tracker.getNextUnfinishedNpcInZone(studio.id).npcId, studio.npcs[0].id);
   await dialogue.start(studio.npcs[0]);
   assert.equal(tracker.completedNpcIds.size, 0); // Reaching the terminal alone is insufficient.
-  dialogue.choicesEl.firstElementChild.click();
+  dialogue.showNode('bye'); dialogue.choicesEl.firstElementChild.click();
   assert.equal(tracker.completedNpcIds.size, 1);
 
 });
@@ -593,7 +756,7 @@ test('Project 6 stays unplaced until measured and shares completion, persistence
   dialogue.cache.set(sixth.dialogueFile, JSON.parse(readFileSync(new URL('../public/dialogue/room116-project-6.json', import.meta.url))));
   await dialogue.start(sixth);
   assert.equal(tracker.completedNpcIds.has(sixth.id), false);
-  dialogue.choicesEl.firstElementChild.click();
+  dialogue.showNode('bye'); dialogue.choicesEl.firstElementChild.click();
   assert.equal(tracker.complete(sixth.id), false);
   assert.match(tracker.zonesEl.children[2].children[0].textContent, /6\/6/);
   assert.equal(tracker.zonesEl.children[2].children[1].children[5].children[2].textContent, 'Completed');
@@ -627,6 +790,8 @@ test('live Room 116 editor places actual P6, nudges P1, exports originals and pr
   assert(panel.open); assert.equal(controls.enabled, false); assert.equal(controls.keys.size, 0);
   assert.equal(controls.unlocked, true);
   assert.equal(select.children.length, 6);
+  assert.deepEqual(select.children.map(option => option.value), studio.npcs.map(npc => npc.id));
+  assert.deepEqual(select.children.map(option => option.textContent), studio.npcs.map(npc => `${npc.markerLabel} - ${npc.trackerLabel ?? npc.name}`));
   const firstSprite = manager.npcs[0].sprite;
   click('Place 1 m Ahead'); click('Higher'); click('Right');
   assert.equal(manager.npcs[0].sprite, firstSprite);
@@ -1218,7 +1383,7 @@ test('room-local guidance preserves global checklist, saved progress, room trans
   assert(storage.has(TOUR_PROGRESS_STORAGE_KEY));
   tracker = new InteractionTracker(); tracker.setConfig(config); check('johnny-stratasys');
   enter('hallway'); manager.update(position); assert.equal(manager.directionEl.hidden, true);
-  enter('project-studio'); check('room116-project-1');
+  enter('project-studio'); check('room116-project-2');
   enter('printing-room'); check('johnny-stratasys');
   tracker.complete('johnny-stratasys'); check('johnny-sca');
   tracker.complete('johnny-sca');
@@ -1230,7 +1395,7 @@ test('room-local guidance preserves global checklist, saved progress, room trans
   assert.equal(tracker.npcIds.size, 12); // All rooms still appear in global progress.
   tracker.reset(); check('johnny-bambu'); assert.equal(storage.has(TOUR_PROGRESS_STORAGE_KEY), false);
   enter('hallway'); manager.update(position); assert.equal(manager.directionEl.hidden, true);
-  enter('project-studio'); check('room116-project-1');
+  enter('project-studio'); check('room116-project-2');
   enter('printing-room'); check('johnny-bambu');
   // Other room ordering never changes this room's recommendation.
   const changed = structuredClone(config); changed.zones.reverse();

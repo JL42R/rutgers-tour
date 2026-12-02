@@ -1,8 +1,4 @@
 // Loaded only through the opt-in development recorder. No splat raycasting.
-const TARGETS = [
-  'Soccer Ball Machine', 'Small Trailer Movement System', 'Folding Machine',
-  'Car Simulator', '3D Scanner and Printer', 'Cobots',
-];
 const copyPosition = position => position ? [...position] : null;
 
 export function cameraOffset(position, yaw, forward = 0, right = 0) {
@@ -81,12 +77,17 @@ export function installRoom116NPCEditor({ camera, controls, zones, dialogue, npc
   add('p', 'Walk and face a machine, press O, then place and adjust. Directions follow your current facing.');
   const label = add('label', 'Choose NPC ');
   const select = document.createElement('select'); label.appendChild(select);
-  TARGETS.forEach((name, index) => {
-    const option = document.createElement('option');
-    option.value = `room116-project-${index + 1}`;
-    option.textContent = `P${index + 1} - ${name}`; select.appendChild(option);
-  });
-  select.value = 'room116-project-1';
+  const refreshOptions = () => {
+    const entries = placement.entries(), selected = select.value;
+    select.replaceChildren();
+    for (const npc of entries) {
+      const option = document.createElement('option');
+      option.value = npc.id;
+      option.textContent = `${npc.markerLabel} - ${npc.trackerLabel ?? npc.name}`;
+      select.appendChild(option);
+    }
+    select.value = entries.some(npc => npc.id === selected) ? selected : entries[0]?.id ?? '';
+  };
   const status = add('p', ''); status.setAttribute('role', 'status');
   const readout = add('p', '');
   const refresh = () => {
@@ -147,7 +148,7 @@ export function installRoom116NPCEditor({ camera, controls, zones, dialogue, npc
   panel.addEventListener('close', close);
   function open() {
     if (zones.current?.id !== 'project-studio' || dialogue.isOpen || !controls.enabled || panel.open) return;
-    placement.capture(); controls.keys.clear(); controls.unlock();
+    placement.capture(); refreshOptions(); controls.keys.clear(); controls.unlock();
     controls.enabled = false; paused = true;
     panel.showModal(); refresh(); select.focus();
   }
