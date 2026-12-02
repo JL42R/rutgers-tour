@@ -221,7 +221,9 @@
     #tour-completion-confetti .tour-confetti-piece { position: absolute; top: -18px; left: var(--x); width: 9px; height: 15px; background: var(--color); opacity: 0; animation: completion-confetti 2.5s ease-out both; }
     @keyframes completion-confetti { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift), 85vh, 0) rotate(720deg); } }
     @media (prefers-reduced-motion: reduce) { #tour-completion-confetti { display: none; } #tour-completion-confetti .tour-confetti-piece { animation: none; } }
-    #feedback-open { position: fixed; left: 16px; bottom: 64px; z-index: 3; }
+    #feedback-open { position: fixed; right: 16px; bottom: 16px; z-index: 3; padding: 6px 10px; font-size: 13px; background: rgba(20,20,24,.8); border-color: #777; }
+    #feedback-open:hover, #feedback-open:focus-visible { background: rgba(20,20,24,.9); border-color: var(--scarlet); }
+    body:has(#dialogue.open) #feedback-open { display: none; }
     #feedback-open:disabled { opacity: .5; cursor: default; }
     #feedback-open:focus-visible, #feedback-close:focus-visible, #feedback-external:focus-visible { outline: 3px solid white; outline-offset: 3px; }
     #tour-feedback { box-sizing: border-box; width: min(700px, calc(100vw - 24px)); height: min(820px, calc(100vh - 24px)); height: min(820px, calc(100dvh - 24px)); max-width: none; max-height: none; padding: 0; border: 1px solid var(--scarlet); border-radius: 12px; color: var(--text); background: #101014; overflow: hidden; }
@@ -234,7 +236,9 @@
     #feedback-external { display: inline-block; margin-top: 8px; color: #fff; }
     #feedback-frame { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: white; }
     @media (max-height: 480px) { #feedback-header { padding: 6px 12px; } #feedback-header p { font-size: 13px; } }
-    body[data-touch-navigation] #feedback-open { left: var(--touch-left); bottom: auto; top: calc(var(--touch-top) + 54px); min-height: 44px; }
+    body[data-touch-navigation] #feedback-open { right: auto; left: var(--touch-left); bottom: auto; top: calc(var(--touch-top) + 54px); min-height: 44px; }
+    body[data-touch-navigation]:has(#room-direction:not([hidden])) #feedback-open,
+    body[data-touch-navigation]:has(#tour-progress:not(.collapsed)) #feedback-open { display: none; }
     #room-selector {
       background: #101014; color: var(--text); border: 1px solid var(--scarlet);
       border-top-width: 3px; border-radius: 12px; padding: 24px;
