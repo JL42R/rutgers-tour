@@ -5,7 +5,14 @@
     "start": {
       "text": "Hi! I'm Dr. Randy Reagan, the Undergraduate Program Director for Industrial and Systems Engineering here at Rutgers. Welcome to our virtual tour of the CoRE Building!",
       "touchText": "Welcome to the Rutgers CORE Virtual Tour! This virtual faculty guide represents Randy A. Reagan of Rutgers Industrial & Systems Engineering. Use the joystick to move and swipe to look around. Explore the hallway, 3D Printing Room, and Room 116. Approach a guide and tap Talk. You can ask the CORE Guide AI assistant during any guide conversation.",
-      "next": "controls"
+      "next": "ise_offer"
+    },
+    "ise_offer": {
+      "text": "Would you like to learn about Industrial and Systems Engineering before we get started?",
+      "choices": [
+        { "label": "Continue to tour instructions", "next": "controls" },
+        { "label": "What is Industrial and Systems Engineering?", "next": "ise" }
+      ]
     },
     "controls": {
       "text": "Use WASD or your arrow keys to move, your mouse to look around, and E to speak with NPCs. Press ESC to release your mouse.",
@@ -13,20 +20,15 @@
       "next": "progress"
     },
     "progress": {
-      "text": "The Tour Progress tracker in the top-right corner shows who you've met and who you still have left to visit.",
+      "text": "The Tour Progress tracker in the top-right corner shows who you've met and who you still have left to visit. If you have any feedback during or after your tour, you can also use the Feedback button to let us know about your experience.",
       "next": "where_to_start"
     },
     "where_to_start": {
-      "text": "I recommend starting in the 3D Printing Room, but you're welcome to explore in any order. The directional arrow will help guide you throughout the tour.",
+      "text": "Now that you know how to navigate the tour, where would you like to start?",
       "choices": [
-        {
-          "label": "What is Industrial and Systems Engineering?",
-          "next": "ise"
-        },
-        {
-          "label": "Let's start exploring!",
-          "next": "goodbye"
-        }
+        { "label": "Explore the 3D Printing Room", "action": "select-room", "destination": "printing-room" },
+        { "label": "Explore the Project Studio (Room 116)", "action": "select-room", "destination": "project-studio" },
+        { "label": "I'd like to explore on my own", "action": "select-room", "destination": null }
       ]
     },
     "ise": {
@@ -37,8 +39,8 @@
           "next": "ise_application"
         },
         {
-          "label": "Let's start exploring!",
-          "next": "goodbye"
+          "label": "Continue to tour instructions",
+          "next": "controls"
         }
       ]
     },
@@ -46,13 +48,10 @@
       "text": "You'll see how our students apply what they learn through hands-on projects, manufacturing, automation, and technology.",
       "choices": [
         {
-          "label": "Let's start exploring!",
-          "next": "goodbye"
+          "label": "Continue to tour instructions",
+          "next": "controls"
         }
       ]
-    },
-    "goodbye": {
-      "text": "Enjoy the tour, and feel free to explore at your own pace!"
     }
   }
 }

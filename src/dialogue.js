@@ -270,6 +270,13 @@ export class Dialogue {
   }
 
   handleChoice(choice) {
+    if (this.activeNpcId === 'hallway-guide' && choice.action === 'select-room' &&
+        [null, 'printing-room', 'project-studio'].includes(choice.destination)) {
+      this.selectedWelcomeDestination = choice.destination;
+      this.completionEligible = true;
+      this.close();
+      return;
+    }
     if (choice.next) {
       this.showNode(choice.next);
       return;
@@ -525,7 +532,10 @@ export class Dialogue {
       npcId: this.activeNpcId,
       initialWelcome: this.initialWelcome === true,
       reachedEnding: this.completionEligible,
+      ...(this.completionEligible && this.selectedWelcomeDestination !== undefined
+        ? { selectedWelcomeDestination: this.selectedWelcomeDestination } : {}),
     };
+    this.selectedWelcomeDestination = undefined;
     this.initialWelcome = false;
     const completedNpcId = !this.activeNpcComingSoon && this.completionEligible && this.activeNpcId &&
       !this.completedNpcIds.has(this.activeNpcId)
