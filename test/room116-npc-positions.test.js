@@ -19,7 +19,8 @@ test('saved Room 116 coordinates are exact, unique, reloadable and interactable 
   assert.equal(new Set(ids).size, 12);
   assert.equal(studio.npcs.length, 6);
   studio.npcs.forEach((npc, index) => {
-    assert.equal(npc.id, `room116-project-${index + 1}`);
+    assert.equal(npc.id, ['room116-project-2', 'room116-project-3', 'room116-project-4', 'room116-project-1', 'room116-project-5', 'room116-project-6'][index]);
+    assert.equal(npc.markerLabel, `P${index + 1}`);
     assert.deepEqual(npc.position, expected[index]);
   });
   assert.deepEqual(load().zones.find(zone => zone.id === studio.id).npcs, studio.npcs);

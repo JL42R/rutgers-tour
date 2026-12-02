@@ -2,6 +2,17 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-12-02
+
+### Room 116 project order
+- Reordered the six project displays and existing marker positions while keeping NPC IDs, dialogue paths, and saved completion identities stable.
+
+### Room 116 faculty portraits
+- Added the provided portraits for Dr. Zhimin Xi, Dr. Hoang Pham, and Dr. Tuğrul Özel to their dialogue and NPC markers.
+
+### Room 116 collaborative robotics guide
+- Replaced the P6 dialogue and identity with the approved Dr. Tuğrul Özel conversation, retaining its existing portrait and placement.
+
 ## 2026-12-01
 
 ### Room 116 collaborative robotics guide

@@ -85,7 +85,7 @@ test('prompt uses configured short names and falls back to the NPC name', t => {
   const cases = [
     [printing.npcs[0], 'Dr. Ezzat'], [printing.npcs[1], 'Hamza'],
     [printing.npcs[2], 'Johnny'], [printing.npcs[3], 'Rhea'],
-    [printing.npcs[4], 'Vishan'], [studio.npcs[1], 'Max Powers'],
+    [printing.npcs[4], 'Vishan'], [studio.npcs[0], 'Max Powers'],
   ];
   for (const [npc, expected] of cases) {
     manager.setNPCs([{ ...npc, position: [0, 1.65, -1] }]);
@@ -332,8 +332,8 @@ test('hallway Reagan portrait uses a centered face frame and circular marker', t
 test('six Room 116 source portraits map correctly and render square face frames with circular clipping', t => {
   const { manager, drawCalls } = setup(t);
   const studio = config.zones.find(zone => zone.id === 'project-studio');
-  const files = ['hamza.png', 'max.jpg', 'Elsayed.jpg', 'rhea.jpeg', 'yulin.jpeg', 'vishan.jpeg'];
-  const dimensions = [[800, 800], [676, 902], [676, 902], [800, 800], [692, 692], [200, 200]];
+  const files = ['max.jpg', 'Elsayed.jpg', 'pham.jpg', 'zhimin.jpg', 'yulin.jpeg', 'ozel.jpg'];
+  const dimensions = [[676, 902], [676, 902], [499, 665], [499, 665], [692, 692], [499, 665]];
   let next = 0;
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, loaded) => {
     const [width, height] = dimensions[next++];
@@ -343,7 +343,8 @@ test('six Room 116 source portraits map correctly and render square face frames 
   manager.setNPCs(studio.npcs, studio.id);
   assert.equal(drawCalls.length, 6);
   studio.npcs.forEach((npc, index) => {
-    assert.equal(npc.id, `room116-project-${index + 1}`);
+    assert.equal(npc.id, ['room116-project-2', 'room116-project-3', 'room116-project-4', 'room116-project-1', 'room116-project-5', 'room116-project-6'][index]);
+    assert.equal(npc.markerLabel, `P${index + 1}`);
     assert.equal(npc.portrait, `./portraits/room116/${files[index]}`);
     assert.equal(npc.markerImage, npc.portrait);
     assert(fs.statSync(new URL('../public/' + npc.portrait.slice(2), import.meta.url)).size > 0);
@@ -363,6 +364,11 @@ test('six Room 116 source portraits map correctly and render square face frames 
     assert.deepEqual(manager.npcs[index].sprite.position.toArray(), npc.position);
   });
   assert.deepEqual(studio, before);
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const file of ['zhimin.jpg', 'pham.jpg', 'ozel.jpg']) {
+    assert.ok(html.includes(`img[src="./portraits/room116/${file}"]`));
+  }
+  assert.match(html, /ozel\.jpg"\] \{ object-position: center top; \}/);
 });
 
 test('missing Vishan image retains circular mask on the existing V badge', t => {
