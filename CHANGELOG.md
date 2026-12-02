@@ -2,6 +2,11 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-12-02
+
+### Room 116 hallway sign
+- Added an interior hallway exit sign at the Room 116 doorway using the existing doorway sign renderer.
+
 ## 2026-12-01
 
 ### Explicit answer completeness and selected research evidence prepared locally
