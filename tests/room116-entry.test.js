@@ -3,31 +3,36 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
 import {PlayerControls} from '../src/controls.js';
+import {PLAYER_RADIUS} from '../src/collision.js';
 import {ZoneManager} from '../src/zones.js';
-import {room116ArrivalPosition} from '../src/room116-arrival.js';
+import {room116ArrivalPosition,hallwayArrivalFromRoom116,ARRIVAL_FORWARD} from '../src/room116-arrival.js';
 import {createRoom116Boundary,room116Coordinates,isRoom116PositionAllowed,resolveRoom116Movement} from '../src/room116-boundary.js';
 
 const config=JSON.parse(fs.readFileSync(new URL('../public/zones.json',import.meta.url)));
 const room=config.zones.find(z=>z.id==='project-studio'),hall=config.zones.find(z=>z.id==='hallway'),printing=config.zones.find(z=>z.id==='printing-room');
 const b=createRoom116Boundary(room),d3=hall.transitions.find(t=>t.id==='project-studio-door');
+const exitD3=room.transitions.find(t=>t.id==='hallway-door');
+const signExit=room.transitions.find(t=>t.id==='hallway-door-sign');
 const sign=hall.signs.find(s=>s.id==='project-studio-entry-sign');
 const near=(a,c,t=1e-8)=>assert(Math.abs(a-c)<=t,`${a} != ${c}`);
 const main=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 const source=main.slice(main.indexOf('let zoneSwitchInProgress = false;'),main.indexOf('// --- Frame loop ---'));
-const makeLogic=new Function('zones','npcs','controls','console','room116ArrivalPosition',`${source}\nreturn {switchZone,crossedTransition};`);
+const makeLogic=new Function('zones','npcs','controls','console','room116ArrivalPosition','hallwayArrivalFromRoom116',`${source}\nreturn {switchZone,crossedTransition};`);
 const control=()=>Object.assign(Object.create(PlayerControls.prototype),{camera:new THREE.PerspectiveCamera(70,16/9,.05,200),enabled:true,keys:new Set(['KeyW']),yaw:0,pitch:0});
 function setup(current=hall){
   const c=control(),zones={current,async loadZone(id){await Promise.resolve();this.current=config.zones.find(z=>z.id===id);return this.current;}};
-  const logic=makeLogic(zones,{setNPCs(){}},c,{info(){},warn(...a){throw Error(a.join(' '));},error(...a){throw Error(a.join(' '));}},room116ArrivalPosition);
+  const logic=makeLogic(zones,{setNPCs(){}},c,{info(){},warn(...a){throw Error(a.join(' '));},error(...a){throw Error(a.join(' '));}},room116ArrivalPosition,hallwayArrivalFromRoom116);
   return {c,zones,logic};
 }
 function safeArrival(before,after){
   const q=room116Coordinates(after,b),old=room116Coordinates(before,b);
-  near(q.forward,.6,1e-12);assert(isRoom116PositionAllowed(after,b));
+  near(q.forward,ARRIVAL_FORWARD,1e-12);assert(isRoom116PositionAllowed(after,b));
+  // Land room-side of the sign-line exit so walking straight back out crosses it.
+  assert(after.x>signExit.plane);
   assert(after.z>=b.portalMinZ&&after.z<=b.portalMaxZ);
-  const minW=(b.origin.z+b.forward.z*.6-b.portalMaxZ)/(-b.left.z);
+  const minW=(b.origin.z+b.forward.z*ARRIVAL_FORWARD-b.portalMaxZ)/(-b.left.z);
   near(q.left,Math.max(old.left,minW),1e-12);
-  assert(q.left-old.left>=-1e-12&&q.left-old.left<=.011100);
+  assert(q.left-old.left>=-1e-12&&q.left-old.left<=.021400);
   const reached=resolveRoom116Movement(before,{x:after.x-before.x,z:after.z-before.z},b);
   near(reached.x,after.x);near(reached.z,after.z);
 }
@@ -47,7 +52,7 @@ test('Room 116 sign faces hallway -X, centers on opening and matches existing he
   const print=hall.signs.find(s=>s.id==='printing-room-entry-sign');
   assert.deepEqual(sign.size,print.size);assert.equal(sign.position[1],print.position[1]);
   near(sign.position[2],(room.walkingBoundary.doorway.openingZ[0]+room.walkingBoundary.doorway.openingZ[1])/2,1e-12);
-  assert(sign.position[0]<d3.plane);assert(sign.position[0]>0);
+  assert(sign.position[0]>d3.plane);assert(sign.position[0]<exitD3.plane);
   assert(sign.position[2]-sign.size[0]/2>room.walkingBoundary.doorway.openingZ[0]);
   assert(sign.position[2]+sign.size[0]/2<room.walkingBoundary.doorway.openingZ[1]);
 });
@@ -101,7 +106,9 @@ test('actual existing sign renderer retains white/red styling, fits title and ad
 });
 
 test('sign does not change approved outer boundary, exclusions, D3 or hallway startup',()=>{
-  assert.equal(config.startZone,'hallway');assert.equal(d3.plane,1.2642833297509717);
+  assert.equal(config.startZone,'hallway');assert.equal(d3.plane,1.02);
+  // Past the hallway trigger, both jamb boxes (inflated by the player radius) must keep Z inside the D3 range.
+  for(const jamb of hall.collision.filter(box=>box.max[0]>1&&box.min[0]<2&&(box.max[2]<=d3.range[0]||box.min[2]>=d3.range[1])))assert(d3.plane>=jamb.min[0]-PLAYER_RADIUS);assert.equal(exitD3.plane,1.2642833297509717);
   assert.deepEqual(d3.range,[16.505667581697203,17.573909531203245]);
   assert.deepEqual(room.walkingBoundary.exclusions,[{id:'entrance-right',forward:[0,1.9],left:[.3,4.236812761805356]},{id:'right-wall-strip',forward:[1.9,11.049],left:[0,1.2192]}]);
   assert.equal(room.walkingBoundary.width,6.096);assert.equal(room.walkingBoundary.depth,11.049);
@@ -109,21 +116,21 @@ test('sign does not change approved outer boundary, exclusions, D3 or hallway st
   assert(main.includes('switchZone(transition.target, transition, previousPosition)'));
 });
 
-test('center landing is forward .60 with exact original local lateral position and forward heading',()=>{
+test('center landing is forward ARRIVAL_FORWARD with exact original local lateral position and forward heading',()=>{
   const p={x:d3.plane+.02,z:(d3.range[0]+d3.range[1])/2},arrival=room116ArrivalPosition(p,room);
   safeArrival(p,arrival);
-  const amount=.6-room116Coordinates(p,b).forward;
+  const amount=ARRIVAL_FORWARD-room116Coordinates(p,b).forward;
   near(arrival.x-p.x,amount*b.forward.x,1e-12);near(arrival.z-p.z,amount*b.forward.z,1e-12);
 });
 
 test('right-edge minimal lateral correction prevents a blocked straight-back return',()=>{
-  const p={x:d3.plane+1e-9,z:d3.range[1]},old=room116Coordinates(p,b),amount=.6-old.forward;
+  const p={x:d3.plane+1e-9,z:d3.range[1]},old=room116Coordinates(p,b),amount=ARRIVAL_FORWARD-old.forward;
   const raw={x:p.x+amount*b.forward.x,z:p.z+amount*b.forward.z};
   assert(raw.z>b.portalMaxZ);assert(isRoom116PositionAllowed(raw,b));
   let blocked=raw;for(let i=0;i<20;i++)blocked=resolveRoom116Movement(blocked,{x:-.11,z:0},b);
   assert(blocked.x>d3.plane,'The uncorrected example should demonstrate the front-wall obstruction.');
   const next=room116ArrivalPosition(p,room);safeArrival(p,next);assert.equal(next.z,b.portalMaxZ);
-  let out=next;for(let i=0;i<10&&out.x>=d3.plane;i++)out=resolveRoom116Movement(out,{x:-.11,z:0},b);
+  let out=next;for(let i=0;i<14&&out.x>=d3.plane;i++)out=resolveRoom116Movement(out,{x:-.11,z:0},b);
   assert(out.x<d3.plane);
 });
 
@@ -134,6 +141,19 @@ test('all 1,028 continuous-envelope samples land safely and can reverse directly
     let out=arrival;for(let n=0;n<12&&out.x>=d3.plane;n++){out=resolveRoom116Movement(out,{x:-.11,z:0},b);assert(isRoom116PositionAllowed(out,b));}
     assert(out.x<d3.plane,'Could not return through D3');
   }
+});
+
+test('D3 hallway arrival lands hallway-side of the hallway trigger and outside hallway walls',()=>{
+  for(let zi=0;zi<=64;zi++)for(const x of [exitD3.plane-1e-9,exitD3.plane-.11,d3.plane+.001]){
+    const p={x,z:exitD3.range[0]+(exitD3.range[1]-exitD3.range[0])*zi/64},h=hallwayArrivalFromRoom116(p,hall);
+    assert(h);near(h.x,d3.plane-.05,1e-12);assert.equal(h.z,p.z);
+    for(const box of hall.collision)assert(!(h.x>box.min[0]-PLAYER_RADIUS&&h.x<box.max[0]+PLAYER_RADIUS&&h.z>box.min[2]-PLAYER_RADIUS&&h.z<box.max[2]+PLAYER_RADIUS));
+    assert(h.x<d3.plane); // walking forward from here crosses the hallway trigger again
+  }
+  // Already hallway-side of the clearance: keep the crossing position.
+  assert.deepEqual(hallwayArrivalFromRoom116({x:.5,z:17},hall),{x:.5,z:17});
+  assert.equal(hallwayArrivalFromRoom116({x:1.2,z:17},room),null);
+  assert.equal(hallwayArrivalFromRoom116({x:1.2,z:d3.range[1]+.01},hall),null);
 });
 
 test('unsafe/irrelevant helper targets are rejected; no interior relocation through an obstacle',()=>{
@@ -166,7 +186,7 @@ test('84,810 actual-context crossings apply safe inward entry only; return posit
   const {c,zones,logic}=setup();let crossings=0,adjustments=0,largestLateralChange=0;
   for(const direction of [1,-1])for(const dt of [1/120,1/60,.05])for(let zi=0;zi<=256;zi++)for(const deg of [-89,-75,-60,-45,-15,0,15,45,60,75,89])for(const phase of [1e-9,.001,.25,.5,.999999]){
     const z=d3.range[0]+(d3.range[1]-d3.range[0])*zi/256,angle=deg*Math.PI/180,vx=direction*Math.cos(angle),vz=Math.sin(angle),dx=2.2*dt*vx;
-    c.camera.position.set(d3.plane-dx*phase,1.65,z);c.yaw=Math.atan2(-vx,-vz);c.pitch=.12;c.enabled=true;
+    c.camera.position.set((direction>0?d3:exitD3).plane-dx*phase,1.65,z);c.yaw=Math.atan2(-vx,-vz);c.pitch=.12;c.enabled=true;
     const zone=direction>0?hall:room;zones.current=zone;
     const previous=c.camera.position.clone();c.update(dt,zone.collision,zone);
     const t=zone.transitions.find(t=>logic.crossedTransition(previous,c.camera.position,t));assert(t);
@@ -174,10 +194,10 @@ test('84,810 actual-context crossings apply safe inward entry only; return posit
     await logic.switchZone(t.target,t,previous);
     assert.equal(c.camera.position.y,1.65);assert.equal(c.yaw,yaw);assert.equal(c.pitch,pitch);assert(c.camera.quaternion.equals(facing));
     if(direction>0){safeArrival(crossed,c.camera.position);const lateral=room116Coordinates(c.camera.position,b).left-room116Coordinates(crossed,b).left;largestLateralChange=Math.max(largestLateralChange,lateral);adjustments++;}
-    else assert(crossed.equals(c.camera.position));
+    else{const h=hallwayArrivalFromRoom116(crossed,hall);assert(h);assert.equal(c.camera.position.x,h.x);assert.equal(c.camera.position.z,crossed.z);assert(h.x<d3.plane);}
     assert(!zones.current.transitions.some(t=>logic.crossedTransition(c.camera.position,c.camera.position,t)));crossings++;
   }
-  assert.equal(crossings,84810);assert.equal(adjustments,42405);assert(largestLateralChange<=.011100);
+  assert.equal(crossings,84810);assert.equal(adjustments,42405);assert(largestLateralChange<=.021400);
 });
 
 test('150 repeated full D3 entry/landing/backward-return crossings remain stable',async()=>{
@@ -189,7 +209,7 @@ test('150 repeated full D3 entry/landing/backward-return crossings remain stable
       for(let frame=0;frame<800&&Math.abs(c.camera.position.x-target)>2.2*dt;frame++){
         const previous=c.camera.position.clone();c.update(dt,zones.current.collision,zones.current);
         const t=zones.current.transitions.find(t=>logic.crossedTransition(previous,c.camera.position,t));
-        if(t){const crossed=c.camera.position.clone(),q=c.camera.quaternion.clone();await logic.switchZone(t.target,t,previous);assert(q.equals(c.camera.quaternion));if(t.target==='project-studio')safeArrival(crossed,c.camera.position);else assert(crossed.equals(c.camera.position));crossings++;}
+        if(t){const crossed=c.camera.position.clone(),q=c.camera.quaternion.clone();await logic.switchZone(t.target,t,previous);assert(q.equals(c.camera.quaternion));if(t.target==='project-studio')safeArrival(crossed,c.camera.position);else{const h=hallwayArrivalFromRoom116(crossed,hall);assert.equal(c.camera.position.x,h.x);assert.equal(c.camera.position.z,crossed.z);}crossings++;}
       }
       assert(Math.abs(c.camera.position.x-target)<=2.2*dt+1e-8,'Repeated route trapped');assert.equal(c.camera.position.y,1.65);
     }

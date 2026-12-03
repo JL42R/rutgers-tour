@@ -2,6 +2,28 @@
 
 Newest entry first. This records what changed and when — for schedule and gates see `docs/PLAN.md`, for architecture see `DESIGN.md`, for task state see GitHub Issues.
 
+## 2026-12-03
+
+### D3 doorway clipping in both directions (local review)
+- Separated the two D3 triggers, which shared `x = 1.264` inside the wall, so the camera
+  passed through splat wall before switching zones.
+- Hallway → Room 116: the hallway's `project-studio-door` plane moves to `1.02`, before the
+  hallway wall face (`1.07`). `1.02` is the smallest value at which both inflated jamb
+  boxes keep every post-trigger position inside the D3 range.
+- Room 116 → hallway: new `hallway-door-sign` trigger 0.10 m room-side of the interior
+  HALLWAY sign (`x = 2.0198`, local forward ≈ 0.755), so the camera switches before it
+  reaches the sign and the door's low-quality splat behind it. The original `hallway-door` trigger stays as a backstop and still defines the
+  approved doorway corridor, so the walking boundary and exclusions are unchanged.
+- Room 116 inward arrival moves from local forward 0.60 to 0.90 so it lands room-side of
+  the sign trigger. The disallowed-exit stop moves from 0.40 to just room-side of the
+  trigger (≈ 0.815) so backing toward the door still stops and slides instead of freezing.
+- Added `hallwayArrivalFromRoom116`: leaving Room 116 lands 0.05 m hallway-side of the
+  hallway trigger (`x = 0.97`) instead of inside the wall. Z, height and facing are kept.
+- Updated D3 tests for per-zone triggers, the new arrival depth and stop line, and the
+  larger worst-case entry nudge (0.0213 m). Full suite: 1,346/1,350; the 3 CRLF hash tests
+  and `npc-discoverability`'s diff-against-`main` guard fail until merge. Build passes.
+  Rendered browser acceptance is pending.
+
 ## 2026-12-02
 
 ### Johnny's Rutgers Formula Racing dialogue

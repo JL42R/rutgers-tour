@@ -4,6 +4,17 @@ import { room116Coordinates, resolveRoom116Movement } from './room116-boundary.j
 // Extra room-side clearance beyond the existing, once-applied player radius.
 export const ROOM116_EXIT_CLEARANCE = 0.05;
 
+// Local depth of the stop line: just room-side of the earliest exit line across the
+// whole doorway band. That is the sign-line trigger when configured, otherwise the
+// corridor entrance inset.
+export function room116ExitStopForward(zone, boundary) {
+  const signExit = zone.transitions?.find(door => door.id === 'hallway-door-sign'
+    && door.target === 'hallway' && door.axis === 'x' && door.direction === 'negative');
+  if (!signExit) return boundary.minForward + ROOM116_EXIT_CLEARANCE;
+  return Math.max(...[boundary.portalMinZ, boundary.portalMaxZ].map(z =>
+    room116Coordinates({ x: signExit.plane + ROOM116_EXIT_CLEARANCE, z }, boundary).forward));
+}
+
 export function room116ExitStop({ zone, boundary, previous, current, movementEnabled, keys, forwardInput, yaw }) {
   if (zone?.id !== 'project-studio' || !boundary) return current;
   const transition = zone.transitions?.find(door => door.id === zone.walkingBoundary?.doorway?.transitionId
@@ -11,7 +22,7 @@ export function room116ExitStop({ zone, boundary, previous, current, movementEna
   if (!transition) return current;
   const before = room116Coordinates(previous, boundary).forward;
   const after = room116Coordinates(current, boundary).forward;
-  const stop = boundary.minForward + ROOM116_EXIT_CLEARANCE;
+  const stop = room116ExitStopForward(zone, boundary);
   if (after >= before || after >= stop
     || Math.max(previous.z, current.z) < boundary.portalMinZ
     || Math.min(previous.z, current.z) > boundary.portalMaxZ
