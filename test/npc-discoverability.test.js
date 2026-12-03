@@ -114,6 +114,19 @@ test('printing markers preserve main configuration outside NPC labels and portra
   const withoutStudioNPCs = structuredClone(config);
   withoutStudioNPCs.zones.find(z => z.id === 'project-studio').npcs =
     baseline.zones.find(z => z.id === 'project-studio').npcs;
+  // The furniture and wall insets have their own collision tests. Compare all
+  // other geometry, including wall faces not affected by the insets.
+  for (const comparedConfig of [withoutStudioNPCs, baseline]) {
+    const room = comparedConfig.zones.find(z => z.id === 'printing-room');
+    room.collision = room.collision.filter(box => !/^(chair-(positive|negative)-[xz]-\d{2}$|table-)/.test(box.id ?? ''))
+      .map(box => {
+        if (!box.wallInset) return box;
+        const original = { min: [...box.min], max: [...box.max] };
+        const { axis, face, original: coordinate } = box.wallInset;
+        original[face][axis === 'x' ? 0 : 2] = coordinate;
+        return original;
+      });
+  }
   // Assert current faculty presentation, then match the comparison baseline's
   // presentation fields while retaining all geometry checks.
   const hallwayGuide = withoutStudioNPCs.zones.find(z => z.id === 'hallway').npcs.find(n => n.id === 'hallway-guide');

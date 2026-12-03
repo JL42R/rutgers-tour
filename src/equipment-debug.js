@@ -9,7 +9,7 @@ export function installEquipmentDebug({ camera, controls, zones, dialogue }) {
   if (!debugEquipment) return;
   const recordSample = createEquipmentEditor({ camera, controls, zones, dialogue });
 
-  console.info('[Equipment debug] Enter the printing room, then press P for world coordinates. Cyan boxes show existing collisions.');
+  console.info('[Equipment debug] Enter the printing room, then press P for world coordinates. Open the equipment panel to inspect overlays.');
   document.addEventListener('keydown', (event) => {
     const target = event.target;
     if (event.code !== 'KeyP' || event.repeat || event.isComposing

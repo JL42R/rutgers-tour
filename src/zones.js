@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { SplatMesh } from '@sparkjsdev/spark';
+import { PLAYER_RADIUS } from './collision.js';
 
 export class ZoneManager {
   constructor(scene, { debugEquipment = false, equipmentPlaceholder = false } = {}) {
@@ -47,7 +48,7 @@ export class ZoneManager {
     this.equipmentDrafts = boxes;
     this.testEquipmentCollisions = testCollisions;
     this.equipmentDraftGroup = new THREE.Group();
-    this.buildCollisionDebug(this.equipmentDraftGroup, { collision: boxes }, 0xff9900);
+    this.buildCollisionDebug(this.equipmentDraftGroup, { collision: boxes }, 0xffc25d);
     this.currentGroup.add(this.equipmentDraftGroup);
   }
 
@@ -142,8 +143,11 @@ export class ZoneManager {
       this.buildPlaceholder(group, zone);
     }
 
-    if (zone.debugCollision || (this.debugEquipment && zone.id === 'printing-room')) {
-      this.buildCollisionDebug(group, zone);
+    if (import.meta.env?.DEV && this.debugEquipment && zone.id === 'printing-room') {
+      this.buildPrintingRoomOverlays(group, zone);
+    } else if (zone.debugCollision || (this.debugEquipment && zone.id === 'printing-room')) {
+      const collision = zone.collision?.filter(box => !/^(chair|table)-/.test(box.id ?? ''));
+      this.buildCollisionDebug(group, { collision });
     }
     this.buildSigns(group, zone);
     this.scene.add(group);
@@ -202,6 +206,35 @@ export class ZoneManager {
         THREE.MathUtils.degToRad(rz)
       );
       group.add(mesh);
+    }
+  }
+
+  buildPrintingRoomOverlays(group, zone) {
+    const addOverlay = (name, collision, color, visible = true) => {
+      const overlay = new THREE.Group();
+      overlay.name = name;
+      overlay.visible = visible;
+      this.buildCollisionDebug(overlay, { collision }, color);
+      group.add(overlay);
+    };
+    const chairs = zone.collision.filter(box => box.id?.startsWith('chair-'));
+    const tables = zone.collision.filter(box => box.id?.startsWith('table-'));
+    const walls = zone.collision.filter(box => box.wallInset);
+    const originalWalls = walls.map(({ id, min, max, wallInset }) => {
+      const original = { id, min: [...min], max: [...max] };
+      original[wallInset.face][wallInset.axis === 'x' ? 0 : 2] = wallInset.original;
+      return original;
+    });
+    addOverlay('equipment-chairs', chairs, 0x00ffff);
+    addOverlay('equipment-tables', tables, 0xff752c);
+    addOverlay('equipment-adjusted-walls', walls, 0x55aaff);
+    addOverlay('equipment-original-walls', originalWalls, 0xea8aff, false);
+    const door = zone.transitions.find(transition => transition.id === 'hallway-door');
+    if (door) {
+      addOverlay('equipment-d1-clearance', [{ id: 'd1-player-centre-band',
+        min: [door.plane - 0.85, 0.02, door.range[0] + PLAYER_RADIUS],
+        max: [door.plane, 0.04, door.range[1] - PLAYER_RADIUS],
+      }], 0xacff65, false);
     }
   }
 

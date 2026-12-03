@@ -59,7 +59,6 @@ const leftWall = printing.collision.find(box => box.max[2] === leftJamb);
 const rightWall = printing.collision.find(box => box.min[2] === rightJamb);
 const leftEdge = leftJamb + PLAYER_RADIUS;
 const rightEdge = rightJamb - PLAYER_RADIUS;
-const wallContactX = Math.max(leftWall.min[0], rightWall.min[0]) - PLAYER_RADIUS;
 
 for (const [label, z, keys, yawOffset = 0] of [
   ['center', (leftEdge + rightEdge) / 2, ['KeyW']],
@@ -93,12 +92,16 @@ for (const [label, z, keys, yawOffset = 0] of [
   });
 }
 
-for (const [side, jamb, edge, inwardSign, inwardKey] of [
-  ['left', leftJamb, leftEdge, 1, 'KeyD'],
-  ['right', rightJamb, rightEdge, -1, 'KeyA'],
+for (const [side, jamb, edge, inwardSign, inwardKey, wall] of [
+  ['left', leftJamb, leftEdge, 1, 'KeyD', leftWall],
+  ['right', rightJamb, rightEdge, -1, 'KeyA', rightWall],
 ]) {
-  test(`D1 exit: small steps beside the ${side} wall cannot bypass the exit plane`, async () => {
-    const s = setup(printing, printingExit, { dt: .002 });
+  const wallContactX = wall.min[0] - PLAYER_RADIUS;
+  test(`D1 exit: small steps beside the bare ${side} wall cannot bypass the exit plane`, async () => {
+    // Repeat the PR #101 wall-only approach relative to the adjusted jamb.
+    // The last chair also has a separate integrated route test.
+    const wallsOnly = { ...printing, collision: printing.collision.filter(box => box.wallInset) };
+    const s = setup(wallsOnly, printingExit, { dt: .002 });
     s.camera.position.x = wallContactX - .009;
     s.camera.position.z = jamb - inwardSign * .01;
     for (let i = 0; i < 6; i++) s.loop.frame();
@@ -111,7 +114,7 @@ for (const [side, jamb, edge, inwardSign, inwardKey] of [
     assert((s.camera.position.z - edge) * inwardSign > 0, 'player can slide into the opening');
     assert.deepEqual(s.calls, []);
     s.controls.keys = new Set(['KeyW']);
-    for (let i = 0; i < 6; i++) s.loop.frame();
+    for (let i = 0; i < 40 && !s.calls.length; i++) s.loop.frame();
     await flush();
     assert(s.camera.position.x > printingExit.plane, 'player walked through the exit plane');
     assert.deepEqual(s.calls, ['hallway']);
