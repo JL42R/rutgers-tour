@@ -236,6 +236,9 @@ test('Stratasys dialogue supports independent exploration and completion', async
   dialogue.cache.set(npc.dialogueFile, script);
   assert.equal(script.npc, 'johnny_stratasys');
   assert.equal(script.name, 'Johnny Lago');
+  assert.equal(Object.keys(script.nodes).length, 26);
+  assert.deepEqual(script.nodes.start.choices.find(choice => choice.label === 'Nice to meet you!'),
+    { label: 'Nice to meet you!', next: 'intro_rfr' });
   assert.equal(script.nodes.early_exit.completion, true);
   assert.equal(script.nodes.finish.completion, true);
   const seen = new Set(), queue = ['start'];
@@ -253,6 +256,12 @@ test('Stratasys dialogue supports independent exploration and completion', async
   assert(seen.has('finish'));
   await dialogue.start(npc);
   assert.equal(dialogue.currentNodeId, 'start');
+  dialogue.choicesEl.firstElementChild.click(); assert.equal(dialogue.currentNodeId, 'intro_rfr');
+  dialogue.choicesEl.firstElementChild.click(); assert.equal(dialogue.currentNodeId, 'rfr');
+  dialogue.choicesEl.children[0].click(); assert.equal(dialogue.currentNodeId, 'rfr_roles');
+  dialogue.choicesEl.children[1].click(); assert.equal(dialogue.currentNodeId, 'rfr_join');
+  dialogue.choicesEl.children[0].click(); assert.equal(dialogue.currentNodeId, 'rfr_encourage');
+  dialogue.choicesEl.children[0].click(); assert.equal(dialogue.currentNodeId, 'printer');
   doc.emitKey({ key: 'Escape', code: 'Escape' });
   assert.deepEqual(completed, []);
   await dialogue.start(npc);
