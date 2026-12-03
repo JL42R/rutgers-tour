@@ -3,8 +3,12 @@
   "name": "Johnny Lago",
   "nodes": {
     "start": {
-      "text": "Hi! I'm Johnny Lago, an Industrial and Systems Engineering student at Rutgers. I love getting hands-on and finding out how things actually work.",
+      "text": "Hey! I'm Johnny Lago, an Industrial and Systems Engineering student here at Rutgers. I love getting hands-on and figuring out how things actually work!",
       "choices": [
+        {
+          "label": "Nice to meet you!",
+          "next": "intro_rfr"
+        },
         {
           "label": "What's this printer?",
           "next": "printer"
@@ -321,14 +325,116 @@
       ]
     },
     "finish": {
-      "text": "Thanks for stopping by! Feel free to explore the printers in any order. If you're curious about post-processing, look for the support-cleaning machine too.",
+      "text": "Thanks for stopping by! Keep exploring, stay curious, and don't be afraid to try something new. That's where the fun begins!",
       "end": true,
       "completion": true
     },
     "early_exit": {
-      "text": "Of course! Enjoy looking around, and come back if you want to keep talking about the uPrint.",
+      "text": "Of course! Enjoy looking around, and feel free to come back if you have any questions!",
       "end": true,
       "completion": true
+    },
+    "intro_rfr": {
+      "text": "I'm also involved in Rutgers Formula Racing! I've been a Junior Chassis Leader, an executive board member, and even a welder. Pretty cool, right?",
+      "choices": [
+        {
+          "label": "Could you tell me more about RFR?",
+          "next": "rfr"
+        },
+        {
+          "label": "What's this printer?",
+          "next": "printer"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
+    },
+    "rfr": {
+      "text": "Rutgers Formula Racing, or RFR, is a student-run team where we design, manufacture, and compete with a formula-style race car. How cool is that?",
+      "choices": [
+        {
+          "label": "What was your role on the team?",
+          "next": "rfr_roles"
+        },
+        {
+          "label": "How does that relate to ISE?",
+          "next": "rfr_ise"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
+    },
+    "rfr_roles": {
+      "text": "I've gotten to experience both leadership and hands-on manufacturing. Who would've thought that studying ISE would lead to me welding parts of a race car?",
+      "choices": [
+        {
+          "label": "How does that relate to ISE?",
+          "next": "rfr_ise"
+        },
+        {
+          "label": "Could I get involved too?",
+          "next": "rfr_join"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
+    },
+    "rfr_ise": {
+      "text": "Think about everything that goes into building a race car! You've got manufacturing, design, resource management, scheduling, and a whole team working together.",
+      "choices": [
+        {
+          "label": "Could I get involved too?",
+          "next": "rfr_join"
+        },
+        {
+          "label": "What was your role?",
+          "next": "rfr_roles"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
+    },
+    "rfr_join": {
+      "text": "Absolutely! You don't have to be a mechanical engineer to build a race car. Don't let your major stop you from trying something new!",
+      "choices": [
+        {
+          "label": "That's really cool!",
+          "next": "rfr_encourage"
+        },
+        {
+          "label": "Could you tell me more about RFR?",
+          "next": "rfr"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
+    },
+    "rfr_encourage": {
+      "text": "That's what I love about ISE! It's so versatile. Explore your interests, get involved, and you might discover something you never thought you'd enjoy.",
+      "choices": [
+        {
+          "label": "I'd love to learn about the printer!",
+          "next": "printer"
+        },
+        {
+          "label": "Could you tell me more about RFR?",
+          "next": "rfr"
+        },
+        {
+          "label": "Thanks, I'll keep exploring.",
+          "next": "early_exit"
+        }
+      ]
     }
   }
 }
