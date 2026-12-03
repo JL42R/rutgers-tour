@@ -13,7 +13,7 @@ import { TourCompletion } from './tour-completion.js';
 import { TourFeedback } from './tour-feedback.js';
 import { RoomNavigation } from './room-navigation.js';
 import { npcGuidance } from './npc-guidance.js';
-import { room116ArrivalPosition } from './room116-arrival.js';
+import { room116ArrivalPosition, hallwayArrivalFromRoom116 } from './room116-arrival.js';
 import { allowsDoorTransition } from './door-transition-policy.js';
 import { room116ExitStop } from './room116-door-stop.js';
 import { debugEquipment, equipmentPlaceholder, installEquipmentDebug } from './equipment-debug.js';
@@ -211,6 +211,19 @@ async function switchZone(zoneId, transition = null, previousPosition = null) {
         controls.camera.position.z = arrival.z;
       } else {
         console.warn('D3 inward arrival was unsafe; retaining the original crossing position.');
+      }
+    } else if (oldZoneId === 'project-studio' && newZone.id === 'hallway'
+      && (transition?.id === 'hallway-door-sign' || transition?.id === 'hallway-door')
+      && transition.target === newZone.id
+      && sourceZone.transitions?.includes(transition) && previousPosition
+      && crossedTransition(previousPosition, crossingPosition, transition)) {
+      // The room-side trigger sits inside the shared wall; land on the hallway side of it.
+      const arrival = hallwayArrivalFromRoom116(crossingPosition, newZone);
+      if (arrival) {
+        controls.camera.position.x = arrival.x;
+        controls.camera.position.z = arrival.z;
+      } else {
+        console.warn('D3 hallway arrival was unsafe; retaining the original crossing position.');
       }
     }
     npcs.setNPCs(newZone.npcs ?? [], newZone.id);

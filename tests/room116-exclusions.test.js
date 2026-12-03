@@ -187,7 +187,9 @@ test('84,810 updated-runtime D3 crossings: every sampled Z, both endpoints, diag
   let count=0;
   for(const direction of [1,-1])for(const dt of [1/120,1/60,.05])for(let zi=0;zi<=256;zi++)for(const deg of [-89,-75,-60,-45,-15,0,15,45,60,75,89])for(const phase of [1e-9,.001,.25,.5,.999999]){
     const z=b.portalMinZ+(b.portalMaxZ-b.portalMinZ)*zi/256,angle=deg*Math.PI/180,vx=direction*Math.cos(angle),vz=Math.sin(angle),dx=2.2*dt*vx;
-    c.camera.position.set(b.portalPlaneX-dx*phase,1.65,z);c.enabled=true;c.yaw=Math.atan2(-vx,-vz);
+    // Each direction starts at its own zone's trigger: hallway entry and room exit are separate planes.
+    const plane=direction>0?hall.transitions.find(t=>t.id==='project-studio-door').plane:b.portalPlaneX;
+    c.camera.position.set(plane-dx*phase,1.65,z);c.enabled=true;c.yaw=Math.atan2(-vx,-vz);
     const zone=direction>0?hall:studio;zones.current=zone;
     const previous=c.camera.position.clone();c.update(dt,zone.collision,zone);
     const transition=zone.transitions.find(t=>logic.crossedTransition(previous,c.camera.position,t));

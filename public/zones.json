@@ -155,7 +155,7 @@
           "id": "project-studio-door",
           "target": "project-studio",
           "axis": "x",
-          "plane": 1.2642833297509717,
+          "plane": 1.02,
           "direction": "positive",
           "range": [16.505667581697203, 17.573909531203245]
         }
@@ -308,6 +308,14 @@
         }
       ],
       "transitions": [
+        {
+          "id": "hallway-door-sign",
+          "target": "hallway",
+          "axis": "x",
+          "plane": 2.0197681985634665,
+          "direction": "negative",
+          "range": [16.505667581697203, 17.573909531203245]
+        },
         {
           "id": "hallway-door",
           "target": "hallway",

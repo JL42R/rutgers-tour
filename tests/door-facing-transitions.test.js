@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { PLAYER_RADIUS } from '../src/collision.js';
 import { PlayerControls } from '../src/controls.js';
 import { allowsDoorTransition } from '../src/door-transition-policy.js';
-import { room116ExitStop, ROOM116_EXIT_CLEARANCE } from '../src/room116-door-stop.js';
-import { room116ArrivalPosition } from '../src/room116-arrival.js';
+import { room116ExitStop, room116ExitStopForward, ROOM116_EXIT_CLEARANCE } from '../src/room116-door-stop.js';
+import { room116ArrivalPosition, hallwayArrivalFromRoom116, ARRIVAL_FORWARD } from '../src/room116-arrival.js';
 import { createRoom116Boundary, isRoom116PositionAllowed, room116Coordinates } from '../src/room116-boundary.js';
 import { joystickPosition } from '../src/touch-navigation.js';
 
@@ -15,7 +15,7 @@ const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 // Execute the production switch functions AND frame decision, not a copied policy loop.
 const switching = main.slice(main.indexOf('let zoneSwitchInProgress = false;'), main.indexOf('// --- Frame loop ---'));
 const frame = main.slice(main.indexOf('  const dt = Math.min(clock.getDelta()'), main.indexOf('  roomNavigation.update(camera.position'));
-const makeLoop = new Function('zones', 'npcs', 'controls', 'console', 'room116ArrivalPosition',
+const makeLoop = new Function('zones', 'npcs', 'controls', 'console', 'room116ArrivalPosition', 'hallwayArrivalFromRoom116',
   'allowsDoorTransition', 'room116ExitStop', 'camera', 'clock', 'tourCompletion', 'completionReady', `${switching}\nreturn { frame() {${frame}\n}, switching: () => zoneSwitchInProgress };`);
 const active = config.zones.flatMap(zone => zone.transitions.map(door => ({ zone, door })));
 const signOf = door => door.direction === 'positive' ? 1 : -1;
@@ -44,7 +44,7 @@ function setup(zone, door, { keys = ['KeyW'], yaw = yawOf(door), enabled = true,
   };
   const log = { info() {}, warn(message) { assert.fail(message); }, error(error) { assert.fail(String(error)); } };
   const loop = makeLoop(zones, { setNPCs(list, id) { replacements.push(id); } }, controls, log,
-    room116ArrivalPosition, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt }, { update() {} }, true);
+    room116ArrivalPosition, hallwayArrivalFromRoom116, allowsDoorTransition, room116ExitStop, camera, { getDelta: () => dt }, { update() {} }, true);
   return { camera, controls, zones, calls, replacements, loop, release };
 }
 function expectedOrientation(c) {
@@ -177,14 +177,16 @@ for (const { zone, door } of active) {
         assert.deepEqual(s.replacements, [door.target]);
         const target = config.zones.find(candidate => candidate.id === door.target);
         const arrival = zone.id === 'hallway' && target.id === 'project-studio'
-          ? room116ArrivalPosition(raw.camera.position, target) : raw.camera.position;
+          ? room116ArrivalPosition(raw.camera.position, target)
+          : zone.id === 'project-studio' && target.id === 'hallway'
+            ? hallwayArrivalFromRoom116(raw.camera.position, target) : raw.camera.position;
         assert(Math.hypot(s.camera.position.x - arrival.x, s.camera.position.z - arrival.z) < 1e-12);
         assert.equal(s.camera.position.y, 1.65);
         assert(s.camera.quaternion.equals(expectedOrientation(s.controls)));
         if (target.id === 'project-studio') {
           const boundary = createRoom116Boundary(target);
           assert(isRoom116PositionAllowed(s.camera.position, boundary));
-          assert(Math.abs(room116Coordinates(s.camera.position, boundary).forward - .6) < 1e-12);
+          assert(Math.abs(room116Coordinates(s.camera.position, boundary).forward - ARRIVAL_FORWARD) < 1e-12);
         }
       }
     });
@@ -323,7 +325,10 @@ for (const [label, keys, angle] of [
       }
       assert.deepEqual(s.calls, []);
       const local = room116Coordinates(s.camera.position, boundary);
-      assert(Math.abs(local.forward - .4) < 1e-10);
+      // The stop line sits just room-side of the sign-line exit trigger across the doorway.
+      const stopForward = room116ExitStopForward(studio, boundary);
+      assert(stopForward > room116Coordinates({ x: exit.plane, z: exit.range[1] }, boundary).forward);
+      assert(Math.abs(local.forward - stopForward) < 1e-10);
       if (label === 'backward diagonal') {
         assert(Math.abs(local.left - room116Coordinates(start, boundary).left) > .1);
       }
@@ -334,7 +339,7 @@ for (const [label, keys, angle] of [
       s.controls.yaw += .2; s.loop.frame(); assert(s.camera.position.equals(stopped));
       // Inward movement is free, then turning toward the hallway permits exit.
       s.controls.yaw = yawOf(exit) + Math.PI; s.controls.keys = new Set(['KeyW']);
-      s.loop.frame(); assert(room116Coordinates(s.camera.position, boundary).forward > .4);
+      s.loop.frame(); assert(room116Coordinates(s.camera.position, boundary).forward > stopForward);
       s.controls.yaw = yawOf(exit);
       for (let i = 0; i < 30 && !s.calls.length; i++) s.loop.frame();
       await flush(); assert.deepEqual(s.calls, ['hallway']);
