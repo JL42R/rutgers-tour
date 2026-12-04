@@ -331,7 +331,15 @@ export class Dialogue {
     cancelButton.addEventListener('click', () => this.returnToScriptedDialogue());
 
     actions.append(askButton, cancelButton);
-    form.append(input, actions);
+    form.append(input);
+    if (expandablePrivacy) {
+      const notice = document.createElement('p');
+      notice.id = 'dlg-ai-submission-notice';
+      notice.textContent = 'Ask sends your question and a previous question to the AI provider and may research public sources. Do not enter personal or confidential information.';
+      input.setAttribute('aria-describedby', [this.activeTourGuideStop && this.guideContextEl?.id, notice.id].filter(Boolean).join(' '));
+      form.appendChild(notice);
+    }
+    form.appendChild(actions);
     if (expandablePrivacy) {
       const privacy = document.createElement('details');
       privacy.className = 'dlg-ai-privacy';

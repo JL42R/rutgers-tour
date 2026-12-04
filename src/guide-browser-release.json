@@ -1,5 +1,5 @@
 {
-  "knowledgeVersion": "core-production-2026-11-28-v1",
+  "knowledgeVersion": "core-production-2026-12-03-a1-v1",
   "catalog": {
     "topicIds": [
       "rutgers-ise-overview",
@@ -34,13 +34,24 @@
       "folding-materials-quality",
       "folding-applications",
       "folding-history",
-      "room116-project-overview"
+      "room116-project-overview",
+      "final-carla-driving-simulator",
+      "final-spot-robot",
+      "final-meshape-scanner",
+      "final-collaborative-robotics",
+      "final-rutgers-formula-racing"
     ],
     "specialistNpcIds": [
-      "room116-project-3"
+      "room116-project-3",
+      "room116-project-4",
+      "room116-project-1",
+      "room116-project-5",
+      "room116-project-6",
+      "johnny-stratasys"
     ],
     "zoneIds": [
-      "project-studio"
+      "project-studio",
+      "printing-room"
     ],
     "factIds": [
       "fact-ise-definition",
@@ -158,7 +169,17 @@
       "fact-folding-applications",
       "fact-folding-history-2010",
       "fact-folding-edison-2011",
-      "fact-room116-confirmed-projects"
+      "fact-room116-confirmed-projects",
+      "fact-final-carla-driving-simulator-stop",
+      "fact-final-carla-driving-simulator-description",
+      "fact-final-spot-robot-stop",
+      "fact-final-spot-robot-description",
+      "fact-final-meshape-scanner-stop",
+      "fact-final-meshape-scanner-description",
+      "fact-final-collaborative-robotics-stop",
+      "fact-final-collaborative-robotics-description",
+      "fact-final-rutgers-formula-racing-discussion",
+      "fact-final-rutgers-formula-racing-definition"
     ],
     "sourceIds": [
       "source-rutgers-ise-admissions",
@@ -189,10 +210,15 @@
       "source-public-ezzat-expertise",
       "source-public-engineering-introduction",
       "source-folding-patent-2010",
-      "source-current-tour-content"
+      "source-current-tour-content",
+      "source-final-script-room116-project-4",
+      "source-final-script-room116-project-1",
+      "source-final-script-room116-project-5",
+      "source-final-script-room116-project-6",
+      "source-final-script-johnny-stratasys"
     ],
     "knowledgeVersions": [
-      "core-production-2026-11-28-v1"
+      "core-production-2026-12-03-a1-v1"
     ],
     "factSourceIds": {
       "fact-ise-definition": "source-rutgers-ise-admissions",
@@ -310,24 +336,71 @@
       "fact-folding-applications": "source-folding-patent-2010",
       "fact-folding-history-2010": "source-folding-patent-2010",
       "fact-folding-edison-2011": "source-public-elsayed-expertise",
-      "fact-room116-confirmed-projects": "source-current-tour-content"
+      "fact-room116-confirmed-projects": "source-current-tour-content",
+      "fact-final-carla-driving-simulator-stop": "source-final-script-room116-project-4",
+      "fact-final-carla-driving-simulator-description": "source-final-script-room116-project-4",
+      "fact-final-spot-robot-stop": "source-final-script-room116-project-1",
+      "fact-final-spot-robot-description": "source-final-script-room116-project-1",
+      "fact-final-meshape-scanner-stop": "source-final-script-room116-project-5",
+      "fact-final-meshape-scanner-description": "source-final-script-room116-project-5",
+      "fact-final-collaborative-robotics-stop": "source-final-script-room116-project-6",
+      "fact-final-collaborative-robotics-description": "source-final-script-room116-project-6",
+      "fact-final-rutgers-formula-racing-discussion": "source-final-script-johnny-stratasys",
+      "fact-final-rutgers-formula-racing-definition": "source-final-script-johnny-stratasys"
     },
     "specialistRoutes": {
       "room116-project-3": {
         "destinationZoneId": "project-studio",
-        "specialistName": "Dr. Elsayed — Continuous Folding Machine (P3)",
+        "specialistName": "Dr. Elsayed — Continuous Folding Machine (P2)",
         "destinationZoneName": "Room 116 — Project Studio",
-        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and look for Dr. Elsayed’s P3 Continuous Folding Machine guide."
+        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop."
+      },
+      "room116-project-4": {
+        "destinationZoneId": "project-studio",
+        "specialistName": "Dr. Hoang Pham — CARLA Driving Simulator (P3)",
+        "destinationZoneName": "Room 116 — Project Studio",
+        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop."
+      },
+      "room116-project-1": {
+        "destinationZoneId": "project-studio",
+        "specialistName": "Dr. Zhimin Xi — Boston Dynamics Spot (P4)",
+        "destinationZoneName": "Room 116 — Project Studio",
+        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop."
+      },
+      "room116-project-5": {
+        "destinationZoneId": "project-studio",
+        "specialistName": "Yulin Li — MEshape 3D Scanner (P5)",
+        "destinationZoneName": "Room 116 — Project Studio",
+        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop."
+      },
+      "room116-project-6": {
+        "destinationZoneId": "project-studio",
+        "specialistName": "Dr. Tuğrul Özel — Collaborative Robotics (P6)",
+        "destinationZoneName": "Room 116 — Project Studio",
+        "canonicalDirections": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop."
+      },
+      "johnny-stratasys": {
+        "destinationZoneId": "printing-room",
+        "specialistName": "Johnny Lago",
+        "destinationZoneName": "Printing Room",
+        "canonicalDirections": "From the hallway, enter the printing room through its existing doorway and look for Johnny Lago’s J2 guide."
       }
     },
     "specialistNames": {
-      "room116-project-3": "Dr. Elsayed — Continuous Folding Machine (P3)"
+      "room116-project-3": "Dr. Elsayed — Continuous Folding Machine (P2)",
+      "room116-project-4": "Dr. Hoang Pham — CARLA Driving Simulator (P3)",
+      "room116-project-1": "Dr. Zhimin Xi — Boston Dynamics Spot (P4)",
+      "room116-project-5": "Yulin Li — MEshape 3D Scanner (P5)",
+      "room116-project-6": "Dr. Tuğrul Özel — Collaborative Robotics (P6)",
+      "johnny-stratasys": "Johnny Lago"
     },
     "zoneNames": {
-      "project-studio": "Room 116 — Project Studio"
+      "project-studio": "Room 116 — Project Studio",
+      "printing-room": "Printing Room"
     },
     "zoneDirections": {
-      "project-studio": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and look for Dr. Elsayed’s P3 Continuous Folding Machine guide."
+      "project-studio": "From the hallway, enter Room 116 (Project Studio) through its existing doorway and use the guide’s numbered marker to find the scripted stop.",
+      "printing-room": "From the hallway, enter the printing room through its existing doorway and look for Johnny Lago’s J2 guide."
     }
   },
   "sources": {
@@ -473,8 +546,33 @@
     },
     "source-current-tour-content": {
       "title": "Current Rutgers CORE tour and confirmed Room 116 guides",
-      "reference": "https://github.com/JL42R/rutgers-tour/tree/4b9ffab0c10e64b024be8e491f98ecc541e9126b",
-      "location": "public/zones.json; P2/P3 dialogues"
+      "reference": "https://github.com/JL42R/rutgers-tour/tree/1f7084f715d615db9ac745f056682d6c8644e4ec",
+      "location": "public/zones.json; public/dialogue/room116-project-2.json and public/dialogue/room116-project-3.json (stable filenames, not visible P labels)"
+    },
+    "source-final-script-room116-project-4": {
+      "title": "Dr. Hoang Pham finalized scripted guide (attributed dialogue only)",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/1f7084f715d615db9ac745f056682d6c8644e4ec/public/dialogue/room116-project-4.json",
+      "location": "nodes.simulator.text; public/zones.json: project-studio.npcs[id=room116-project-4] (name, markerLabel, dialogueFile)"
+    },
+    "source-final-script-room116-project-1": {
+      "title": "Dr. Zhimin Xi finalized scripted guide (attributed dialogue only)",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/1f7084f715d615db9ac745f056682d6c8644e4ec/public/dialogue/room116-project-1.json",
+      "location": "nodes.introduction.text; nodes.applications.text; public/zones.json: project-studio.npcs[id=room116-project-1] (name, markerLabel, dialogueFile)"
+    },
+    "source-final-script-room116-project-5": {
+      "title": "Yulin Li finalized scripted guide (attributed dialogue only)",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/1f7084f715d615db9ac745f056682d6c8644e4ec/public/dialogue/room116-project-5.json",
+      "location": "nodes.overview.text; public/zones.json: project-studio.npcs[id=room116-project-5] (name, markerLabel, dialogueFile)"
+    },
+    "source-final-script-room116-project-6": {
+      "title": "Dr. Tuğrul Özel finalized scripted guide (attributed dialogue only)",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/1f7084f715d615db9ac745f056682d6c8644e4ec/public/dialogue/room116-project-6.json",
+      "location": "nodes.collaboration.text; public/zones.json: project-studio.npcs[id=room116-project-6] (name, markerLabel, dialogueFile)"
+    },
+    "source-final-script-johnny-stratasys": {
+      "title": "Johnny Lago finalized scripted guide (attributed dialogue only)",
+      "reference": "https://github.com/JL42R/rutgers-tour/blob/1f7084f715d615db9ac745f056682d6c8644e4ec/public/dialogue/johnny-stratasys.json",
+      "location": "nodes.intro_rfr.text; nodes.rfr.text; public/zones.json: printing-room.npcs[id=johnny-stratasys] (name, markerLabel, dialogueFile)"
     }
   }
 }

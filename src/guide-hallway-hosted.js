@@ -21,7 +21,7 @@ export function createHostedHallwayQuestionProvider(config) {
     disclosure: enabled ? (config.automaticResearch ? GUIDE_RESEARCH_DISCLOSURE : 'Answers use approved tour knowledge. Questions are sent to the AI provider. Live web information is separate and requires your consent.') : inactiveMessage,
     prompt: 'What would you like to know about Rutgers ISE, this tour, or the engineering behind the equipment?',
     inputLabel: 'Question for the CORE Guide', inputPlaceholder: 'Ask about the tour, equipment or engineering',
-    validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Checking the CORE Guide…', errorMessage,
+    validationMessage: 'Enter a question of 1–300 characters.', pendingMessage: 'Your question is waiting or being checked. Keep this open; a busy Guide can take up to two minutes.', errorMessage,
     reset: () => { client.reset(); challenge?.clear(); },
     ...(challenge ? { mountQuestionForm: (form, button) => challenge.mount(form, button) } : {}),
     async ask(question, options) {

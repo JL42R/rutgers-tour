@@ -14,6 +14,7 @@ import { fakeReleasedGuideFetch } from '../test-support/guide-production-fixture
 import releasedKnowledge from '../worker/knowledge/approved.v1.json' with { type: 'json' };
 import retrievalProfile from '../worker/knowledge/approved.profile.v1.json' with { type: 'json' };
 import browserRelease from '../src/guide-browser-release.json' with { type: 'json' };
+import { fixtureBrowserRelease } from '../test-support/guide-assistant-fixtures.js';
 import { NPCManager } from '../src/npc.js';
 import { InteractionTracker, TOUR_PROGRESS_STORAGE_KEY } from '../src/interaction-tracker.js';
 import { RoomNavigation, RoomRoute } from '../src/room-navigation.js';
@@ -964,7 +965,7 @@ function hostedSetup(t, overrides = {}) {
     answerMode: 'grounded', enableWebSearch: true, allowedOrigins: ['https://jl42r.github.io'],
     getApiKey: () => 'fake-only', fetchImpl: fakeReleasedGuideFetch(calls) });
   const p = createHostedHallwayQuestionProvider({ enabled: true, endpoint: 'https://guide.example.test/guide-assist',
-    pageOrigin: 'https://jl42r.github.io', release: browserRelease,
+    pageOrigin: 'https://jl42r.github.io', release: fixtureBrowserRelease(releasedKnowledge),
     fetchImpl: (url, init) => runtime.handleAssistantRequest(new Request(url, {
       ...init, headers: { ...init.headers, Origin: 'https://jl42r.github.io' } })), ...overrides });
   ui.dialogue.registerQuestionProvider(guide.id, p);
@@ -1159,7 +1160,9 @@ test('Hosted hallway: expandable privacy stays keyboard-accessible before unchan
     requests.push({ question, ...options }); return { response: 'Approved response.' };
   } });
   await dialogue.start(guide); dialogue.showAIQuestionForm();
-  const form = dialogue.choicesEl.firstElementChild, [input, actions, privacy] = form.children;
+  const form = dialogue.choicesEl.firstElementChild, [input, notice, actions, privacy] = form.children;
+  assert.match(notice.textContent, /sends your question.*AI provider/);
+  assert.match(input.getAttribute('aria-describedby'), /dlg-ai-submission-notice/);
   const [ask, cancel] = actions.children, summary = privacy.firstElementChild;
   assert.equal(dialogue.textEl.textContent, 'What would you like to know about Rutgers ISE, this tour, or the engineering behind the equipment?');
   assert.equal(dialogue.currentText, dialogue.textEl.textContent);
@@ -1176,7 +1179,7 @@ test('Hosted hallway: expandable privacy stays keyboard-accessible before unchan
   input.value = '  How does it operate?  ';
   await dialogue.submitAIQuestion(input, ask, cancel);
   assert.deepEqual(requests, [{ question: 'How does it operate?', webConsent: true }]);
-  dialogue.showAIQuestionForm(); dialogue.choicesEl.firstElementChild.children[1].children[1].click();
+  dialogue.showAIQuestionForm(); dialogue.choicesEl.firstElementChild.querySelectorAll('button')[1].click();
   assert.equal(dialogue.aiMode, false);
 });
 

@@ -1,5 +1,5 @@
 // Loaded only by the loopback Vite-development guard. No bridge, key or network.
-import { createStaticApprovedKnowledgeLoader } from '../worker/src/approved-knowledge.js';
+import { createStaticApprovedKnowledgeLoader, prepareApprovedKnowledge } from '../worker/src/approved-knowledge.js';
 import { createGuideHandler } from '../worker/src/guide-handler.js';
 import { createGuideAssistantHandler } from '../worker/src/guide-assistant.js';
 import knowledge from '../worker/knowledge/approved.v1.json' with { type: 'json' };
@@ -25,6 +25,11 @@ export function createOfflineHallwayQuestionProvider(options) {
   const inMemoryRequest = request => ({ url: request.url, method: request.method,
     headers: new Headers({ Origin: origin, 'Content-Type': 'application/json' }), body: request.body, signal: request.signal });
   const loadKnowledge = createStaticApprovedKnowledgeLoader(knowledge, { retrievalProfile });
+  // This development-only transport serves local data, independently of the
+  // browser catalog published for the separately deployed hosted Worker.
+  const prepared = prepareApprovedKnowledge(knowledge, { retrievalProfile });
+  const localRelease = { knowledgeVersion: prepared.knowledgeVersion, catalog: prepared.catalog,
+    sources: Object.fromEntries(prepared.approved.sources.map(s => [s.id, { title: s.title, reference: s.reference, location: s.location }])) };
   const handleRequest = createGuideHandler({ loadKnowledge, allowedOrigins: [origin], answerMode: 'grounded',
     // Use the production context-aware retrieval, but always reject generated
     // prose so the handler displays its evidence-bound canonical fallback.
@@ -37,6 +42,7 @@ export function createOfflineHallwayQuestionProvider(options) {
   const handleAssistantRequest = createGuideAssistantHandler({ loadKnowledge,
     handleRequest: request => handleRequest(inMemoryRequest(request)), allowedOrigins: [origin] });
   const provider = createHostedHallwayQuestionProvider({ ...HOSTED_GUIDE_CONFIG, enabled: true,
+    release: localRelease,
     automaticResearch: false,
     publicAccess: false, development: true, pageOrigin: origin, endpoint,
     fetchImpl: (url, init) => {

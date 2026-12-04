@@ -37,6 +37,24 @@ test('trusted endpoint, origin and release catalog must match before activation'
     { pageOrigin: 'https://attacker.example' }, { release: { ...config.release, knowledgeVersion: 'stale' } },
     { endpoint: 'https://user:pass@guide.example.test/guide-assist' }]) assert.throws(() => createHostedGuideClient({ ...config, ...change }));
 });
+
+test('owner Access cookies are opt-in and restricted to the exact production origin and endpoint', async () => {
+  let count = 0;
+  const { config } = setup();
+  const owner = { ...config, endpoint: 'https://rutgers-core-guide.hhe7.workers.dev/guide-assist',
+    publicAccess: true, ownerAccess: true, getChallengeToken: () => 'synthetic-local-proof',
+    fetchImpl: async (url, init) => { count++; assert.equal(init.credentials, 'include'); assert.equal(init.redirect, 'error');
+      assert.equal(init.headers['X-Guide-Turnstile'], 'synthetic-local-proof');
+      return Response.json({error:{code:'guide_disabled'}},{status:503}); } };
+  assert.equal((await createHostedGuideClient(owner).ask('What is ISE?')).kind, 'disabled');
+  assert.equal(count, 1);
+  const local = createHostedGuideClient({...owner,publicAccess:false,fetchImpl:async(url,init)=>{
+    assert.equal(init.credentials,'omit');return Response.json({error:{code:'guide_disabled'}},{status:503});}});
+  assert.equal((await local.ask('What is ISE?')).kind,'disabled');
+  for (const change of [{ownerAccess:'true'}, {endpoint:'https://other.example/guide-assist'},
+    {pageOrigin:'https://other.example'}])
+    assert.throws(() => createHostedGuideClient({...owner,...change}));
+});
 test('browser-to-runtime local answers retain citations and ID-only follow-up context', async () => {
   const s = setup(); const value = await s.client.ask('How do folded machines move?');
   assert.equal(value.response.outcome, 'answered'); assert.equal(value.response.factReferences.length, 1);
